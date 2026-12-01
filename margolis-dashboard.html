@@ -128,6 +128,7 @@
   .djd-check li{padding:6px 0;font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:baseline}
   .djd-check li.done{color:var(--ink)}
   .djd-check .mk{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--green)}
+  .ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.15em;flex:none}
   .djd-check li:not(.done) .mk{color:#A03A2E}
   .djd-task{border-top:1px dashed var(--line);padding:14px 0}
   .djd-task h4{font-size:14.5px;margin:0 0 10px}
@@ -610,6 +611,19 @@
   });
 
   const AUTH_URL = "https://jubyr.tools/margolis-dj-auth.php";
+  /* Outline icons, never emoji (Ruby, 2026-12-01: "dont use emojis
+     anywhere on any of my software. always use an icon"). Stroke only,
+     currentColor, 1em, like the home icon in the bar. */
+  const ICO = (() => {
+    const svg = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    return {
+      clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+      lock:  svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+      check: svg('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+      x:     svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+      music: svg('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+    };
+  })();
   const DASH_URL = "https://jubyr.tools/margolis-dj-dashboard.php";
   /* VIEW AS (Ruby, 2026-11-16: "a view as host screen where i can see
      what every person sees"). ?as=<accountId> draws this page as that
@@ -873,7 +887,7 @@
         minimum, minimumFrom:from, met: net!=null && minimum!=null ? net>=minimum : null,
         shortBy: net!=null && minimum!=null && net<minimum ? minimum-net : null, cancelled:false}, extra||{});
       const nights = [
-        n("2026-11-27","Kingspy Rhythm Nation",5320,5000,"ladder",{door:1480, doorFee:39.22, res:{priority:14, priorityIn:12, couches:4, couchGuests:15, couchIn:13}}),
+        n("2026-11-27","Kingspy Rhythm Nation",5320,5000,"ladder",{door:1480, doorFee:39.22, doorPayments:41, doorTickets:74, res:{priority:14, priorityIn:12, couches:4, couchGuests:15, couchIn:13}}),
         n("2026-11-13","Kingspy Rhythm Nation",4650,5000,"ladder",{door:1240, doorFee:32.86}),
         n("2026-10-09","Kingspy Rhythm Nation",4100,5000,"ladder"),
         n("2026-09-20","Sunday Sermon",1820,1500,"ladder",{role:"partner", with:["DJ Aura"]}),
@@ -1022,7 +1036,7 @@
         const out = await api(AUTH_URL, {action:"saveGuestList", names: list});
         renderGuestList(out.account);
         const b2 = document.getElementById("glSave");
-        b2.innerHTML = "Saved <svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:-.14em'><path d='M20 6 9 17l-5-5'/></svg>"; setTimeout(() => { b2.innerHTML = 'Save lifetime list <span class="arw" aria-hidden="true">&gt;</span>'; }, 1600);
+        b2.innerHTML = `Saved ${ICO.check}`; setTimeout(() => { b2.innerHTML = 'Save lifetime list <span class="arw" aria-hidden="true">&gt;</span>'; }, 1600);
         render();
       }catch(e){ errEl.textContent = typeof e === "string" ? e : "Couldn't save. Try again."; btn.disabled = false; }
     });
@@ -1152,7 +1166,7 @@
         : `Profile completion <span class="djd-bar"><i style="width:${p}%"></i></span> <span style="font-family:'IBM Plex Mono',monospace;font-size:13px">${p}%</span>`}</summary>
       <div class="djd-prof__body">
         ${!complete?`<p class="djd-note" style="margin:0 0 14px"><strong>All payouts are held until this hits 100%.</strong> We need your W9 to file taxes.</p>`:""}
-        ${editing?`<ul class="djd-check">${items.filter(([done])=>!done || profileEditMode).map(([done,label])=>`<li class="${done?"done":""}"><span class="mk">${done?"<svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:-.14em'><path d='M20 6 9 17l-5-5'/></svg>":"&#8226;"}</span>${label}</li>`).join("")}</ul>`:""}
+        ${editing?`<ul class="djd-check">${items.filter(([done])=>!done || profileEditMode).map(([done,label])=>`<li class="${done?"done":""}"><span class="mk">${done?ICO.check:"&#8226;"}</span>${label}</li>`).join("")}</ul>`:""}
         ${claim?`<p class="djd-note" style="margin:0 0 4px"><strong>Residency:</strong> ${
           claim.status==="locked"
             ? `${esc(claim.title)} — <span style="color:var(--green)">locked in</span>`
@@ -1530,7 +1544,7 @@
         <div class="evt__pane ft ${tab==="lineup"?"on":""}" data-gate data-pane="lineup">
           ${gatedBody("lineup", s.lineup, i, k, "Your lineup wasn't approved.", `
           ${(lineupDraft[k]||[]).length?`<ul class="djd-check" style="margin-bottom:14px">${lineupDraft[k].map((a,ai)=>
-            `<li class="done"><span class="mk"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>${esc(a.name)}${a.instagram?` <a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener" style="color:var(--muted)">@${esc(a.instagram)}</a>`:(a.fromFlyer?` <button type="button" class="djd-readmore" data-lu-fix="${ai}" data-i="${i}">+ Instagram</button>`:"")}${a.fromFlyer?` <span style="color:var(--muted);font-size:12px">· from flyer${a.known?"":" · new"}</span>`:""}
+            `<li class="done"><span class="mk">${ICO.music}</span>${esc(a.name)}${a.instagram?` <a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener" style="color:var(--muted)">@${esc(a.instagram)}</a>`:(a.fromFlyer?` <button type="button" class="djd-readmore" data-lu-fix="${ai}" data-i="${i}">+ Instagram</button>`:"")}${a.fromFlyer?` <span style="color:var(--muted);font-size:12px">· from flyer${a.known?"":" · new"}</span>`:""}
              <button type="button" class="djd-readmore" data-lu-rm="${ai}" data-i="${i}" style="margin-left:8px">remove</button></li>`).join("")}</ul>`:""}
           ${flyerNote[k]?`<p class="evt__status">${esc(flyerNote[k])}</p>`:""}
           <div class="ifield"><label>DJ name <span class="req">*</span></label>
@@ -1596,7 +1610,7 @@
   function guestPane(ev, s, i, k){
     const extras = egExtras(s, k);
     const life = LIFETIME.map(n=>`<div style="display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)">
-        <span style="flex:1;font-size:15px">${esc(n)}</span><span class="mono" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Lifetime</span></div>`).join("");
+        <span style="flex:1;font-size:15px">${esc(n)}</span><span class="mono" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">${ICO.lock} Lifetime</span></div>`).join("");
     const rows = extras.map((n, ix)=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
         <input type="text" data-eg="${ix}" data-k="${esc(k)}" value="${esc(n)}" placeholder="+1 · Full name" maxlength="80" autocomplete="off" style="flex:1;min-width:0">
         <button type="button" class="djd-readmore" data-eg-rm="${ix}" data-k="${esc(k)}" style="margin:0">remove</button></div>`).join("");
@@ -1695,7 +1709,7 @@
         </div>
         <div class="evt__body" style="display:block">
           <ul class="djd-check">
-            ${r.dates.map(d=>`<li class="${d.status==="approved"?"done":""}"><span class="mk">${d.status==="approved"?"<svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:-.14em'><path d='M20 6 9 17l-5-5'/></svg>":d.status==="declined"?"<svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:-.14em'><path d='M18 6 6 18M6 6l12 12'/></svg>":"&#8226;"}</span>${esc(d.date)} &mdash; ${dreqStatusPill(d.status)}</li>`).join("")}
+            ${r.dates.map(d=>`<li class="${d.status==="approved"?"done":""}"><span class="mk">${d.status==="approved"?ICO.check:d.status==="declined"?ICO.x:"&#8226;"}</span>${esc(d.date)} &mdash; ${dreqStatusPill(d.status)}</li>`).join("")}
           </ul>
         </div>
       </div>`).join("");
@@ -2172,7 +2186,7 @@
   function nsHours(hours){
     if(!(hours||[]).length) return "";
     const top = Math.max(...hours.map(x=>x.net), 1);
-    return `<details class="djd-ns__h"><summary><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2M10 2h4M12 2v3.5"/></svg> By hour</summary><div class="djd-hr">${hours.map(x=>
+    return `<details class="djd-ns__h"><summary>${ICO.clock} By hour</summary><div class="djd-hr">${hours.map(x=>
       `<span>${hr12(x.hour)}</span><i style="width:${Math.max(0, x.net)/top*100}%"></i><span>${payWhole(x.net)}</span>`).join("")}</div></details>`;
   }
   async function renderPayHistory(){
@@ -2191,7 +2205,7 @@
         <strong>Standing balance with Margolis: ${payMoney(bal.balance)}</strong><br>
         When a night falls short of its bar minimum there is no check, and the shortfall
         &times; ${esc(String(bal.factor || 1.34))} is owed. It comes off your next check until it is paid off.
-        ${(bal.nights||[]).length ? `<ul class="djd-check" style="margin:10px 0 0">${bal.nights.map(n => `<li class="done"><span class="mk"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        ${(bal.nights||[]).length ? `<ul class="djd-check" style="margin:10px 0 0">${bal.nights.map(n => `<li class="done"><span class="mk">${ICO.x}</span>
           <span><b>${esc(n.event||"")}</b> &middot; ${esc(payDay(n.date))}<br>
           bar ${n.net!=null?payMoney(n.net):"&mdash;"} vs minimum ${n.minimum!=null?payWhole(n.minimum):"&mdash;"} &middot; short ${n.shortfall!=null?payMoney(n.shortfall):"&mdash;"} &middot; owed ${payMoney(n.owed)}</span></li>`).join("")}</ul>` : ""}
       </div>` : "";
@@ -2233,13 +2247,13 @@
           <div class="djd-ns__d">${esc(payDay(r.date))}</div>
           <div class="djd-ns__v">${nsVerdict(r)}</div>
           ${r.minimum!=null ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="${esc(NS_FROM[r.minimumFrom]||"")}">min ${payWhole(r.minimum)}</div>` : ``}
-          ${r.door!=null ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="Margolis Door Charge rung during your party">door ${payMoney(r.door)}</div>` : ``}
+          ${r.door!=null ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="Margolis Door Charge rung during your party">door ${payMoney(r.door)}${r.doorPayments ? ` &middot; ${r.doorPayments} transaction${r.doorPayments===1?"":"s"} &middot; ${r.doorTickets} ticket${r.doorTickets===1?"":"s"}` : ``}</div>` : ``}
           ${r.door && r.doorFee ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="Square's processing fee on those door charges only">Square fee &minus;${payMoney(r.doorFee)}</div>` : ``}
           ${nsRes(r.res)}
           ${nsCheck(r)}
           ${nsHours(r.hours)}
         </li>`).join("")}</ul>
-        <p class="djd-note" style="margin-top:14px">Margolis nights. Net bar sales off the register: no tax, tips or service charge. Co-hosts see the same figure. Minimums before Aug 28, 2026 only where one was set. Door, from Oct 22, 2026: what was rung as the Margolis Door Charge during your party, and Square's fee on those charges only. Priority and couches, from Nov 25, 2026: guests sold and checked in. Couches are sold for the room, so co-hosts on one night see the same couches. Bar and door count from your start time. All payouts are held until your profile is complete.</p>
+        <p class="djd-note" style="margin-top:14px">Margolis nights. Net bar sales off the register: no tax, tips or service charge. Co-hosts see the same figure. Minimums before Aug 28, 2026 only where one was set. Door, from Oct 22, 2026: what was rung as the Margolis Door Charge during your party, how many Square transactions and tickets that was (an estimate of walk-ins), and Square's fee on those charges only. Priority and couches, from Nov 25, 2026: guests sold and checked in. Couches are sold for the room, so co-hosts on one night see the same couches. Bar and door count from your start time. All payouts are held until your profile is complete.</p>
       </div></details>`;
   }
 
@@ -4672,7 +4686,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
       if(act === "copytext"){
         try{ await navigator.clipboard.writeText(btn.dataset.text); }
         catch(e){ window.prompt("Copy this text:", btn.dataset.text); return; }
-        btn.innerHTML = "Copied <svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:-.14em'><path d='M20 6 9 17l-5-5'/></svg>";
+        btn.innerHTML = `Copied ${ICO.check}`;
         setTimeout(()=>{ btn.textContent = "Copy text"; }, 1800);
         return;
       }
