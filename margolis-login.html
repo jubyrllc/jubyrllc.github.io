@@ -216,7 +216,7 @@
   const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e||"").trim());
 
-  // ---------- phone auto-format: (215)-771-4222 as you type ----------
+  // ---------- phone auto-format: (215)-555-0123 as you type ----------
   function formatPhone(v){
     const d = String(v||"").replace(/\D/g,"").slice(0,10);
     if(d.length<=3) return d.length?`(${d}`:"";
@@ -419,7 +419,7 @@
     if(!pLast) return showErr("Please add your last name.");
     const pStage = document.getElementById("pStageName").value.trim();
     if(!pStage) return showErr("Add your stage name: the name on every flyer.");
-    if(pPhoneVal && !phoneValid(pPhoneVal)) return showErr("Please add a phone number formatted like (215)-771-4222.");
+    if(pPhoneVal && !phoneValid(pPhoneVal)) return showErr("Please add a phone number formatted like (215)-555-0123.");
     if(!profileType) return showErr("Pick DJ, event host, or both.");
     const btn = document.getElementById("btnProfile");
     btn.disabled = true; btn.textContent = "Saving…";
@@ -456,7 +456,7 @@
     if(!firstName) return showErr("Please add your first name.");
     if(!lastName) return showErr("Please add your last name.");
     if(!emailOk(email)) return showErr("Please add a valid email.");
-    if(!phoneValid(phone)) return showErr("Please add a phone number formatted like (215)-771-4222.");
+    if(!phoneValid(phone)) return showErr("Please add a phone number formatted like (215)-555-0123.");
     if(!signupType) return showErr("Pick DJ, event host, or both.");
     if(p1.length < 8) return showErr("Password needs to be at least 8 characters.");
     if(p1 !== p2) return showErr("Those passwords don't match.");
