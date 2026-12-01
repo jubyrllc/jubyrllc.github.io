@@ -195,6 +195,15 @@ $("fGo").addEventListener("click", () => {
   const mail = "mailto:ruby@jubyr.com?subject=" + encodeURIComponent("Signed: Margolis video shoot · " + v.name + " · " + longDate(v.date))
     + "&body=" + encodeURIComponent(lines.join("\n"));
 
+  // Puts the shoot on the Margolis calendar as (Private). Fire and forget:
+  // the signed copy below never waits on it, and a failure emails Ruby.
+  try {
+    fetch("https://jubyr.tools/agreement-signed.php", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ agreement: "margolis-video-shoot", hours: h, total, sig }, v))
+    }).catch(() => {});
+  } catch (e) {}
+
   // The signed copy replaces the form fields; the terms stay on the page so
   // a printed or saved PDF carries exactly what was signed.
   const terms = document.querySelector(".terms").outerHTML;
