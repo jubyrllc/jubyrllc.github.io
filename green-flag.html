@@ -238,36 +238,25 @@
     submitBtn.textContent = 'Submit';
   }
 
-  function subscribeViaMailchimp(data) {
-    return new Promise((resolve, reject) => {
-      const cb = 'mcCallback_' + Date.now();
-      const params = new URLSearchParams({
-        u: MAILCHIMP.u,
-        id: MAILCHIMP.id,
-        f_id: MAILCHIMP.fid,
-        EMAIL: data.EMAIL,
-        FNAME: data.FNAME,
-        LNAME: data.LNAME,
-        INSTAGRAM: data.INSTAGRAM,
-        MESSAGE: data.MESSAGE,
-        c: cb
+  /* Sign-ups go to jubyr.tools (2026-12-01), which keeps the consent
+     record and adds them to the "green-flag" list in SendGrid. Mailchimp is
+     being cancelled. Resolves {result, msg} like the old JSONP call. */
+  const SIGNUP_ENDPOINT = 'https://jubyr.tools/jubyr-signup.php';
+  async function subscribe(data) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(SIGNUP_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+        body: JSON.stringify({
+          form: 'green-flag', firstName: data.FNAME, lastName: data.LNAME, email: data.EMAIL,
+          phone: data.PHONE || '', instagram: data.INSTAGRAM || '', message: data.MESSAGE || '',
+          smsOk: !!data.SMSOK, page: location.pathname
+        })
       });
-      const phone = usPhone(data.PHONE);
-      if (phone) params.set('PHONE', phone);
-      if (MAILCHIMP.gfTagId) params.set('tags', MAILCHIMP.gfTagId);
-      params.set('b_' + MAILCHIMP.u + '_' + MAILCHIMP.id, '');
-      const script = document.createElement('script');
-      const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 12000);
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cb];
-        script.remove();
-      }
-      window[cb] = (res) => { cleanup(); resolve(res); };
-      script.onerror = () => { cleanup(); reject(new Error('network')); };
-      script.src = 'https://' + MAILCHIMP.dc + '.list-manage.com/subscribe/post-json?' + params.toString();
-      document.body.appendChild(script);
-    });
+      const j = await r.json().catch(() => ({}));
+      return r.ok && j.ok ? { result: 'success' } : { result: 'error', msg: j.error || 'Something went wrong.' };
+    } finally { clearTimeout(timer); }
   }
 
   form.addEventListener('submit', async (e) => {
@@ -292,7 +281,7 @@
 
     if (mcConfigured) {
       try {
-        const res = await subscribeViaMailchimp(data);
+        const res = await subscribe(data);
         if (res.result === 'success' || /already subscribed/i.test(res.msg || '')) {
           window.location.href = '/thank-you-green-flag';
         } else {
