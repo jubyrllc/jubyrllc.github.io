@@ -722,7 +722,7 @@
       fetch(ENDPOINT, {method:"POST", mode:"no-cors", body: JSON.stringify(payload)})
         .then(function(){
           var first = val("firstName");
-          form.innerHTML = '<div class="ft-card ft-done"><div class="mark">&#10003;</div><h3>Thank you' +
+          form.innerHTML = '<div class="ft-card ft-done"><div class="mark" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Thank you' +
             (first ? ", " + first.replace(/[<>&]/g,"") : "") + '.</h3>' +
             '<p>Your application is in, and Ruby reads every one herself. ' +
             'You will hear back either way. If it is a fit, the brand kit ' +

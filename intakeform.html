@@ -636,7 +636,7 @@
     progress.hidden = true;
     const first = String(data.firstName || "").trim();
     host.innerHTML = `<div class="intake__done">
-      <div class="mark">&#10003;</div>
+      <div class="mark" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h2>Got it${first ? `, ${esc(first)}` : ""}.</h2>
       <p>That's everything I need to start. I'll read it properly, not skim it,
       and come back to you within a few days with what I'm seeing and what I'd

@@ -470,7 +470,7 @@
     progress.hidden=true;
     const first = String(data.firstName||"").trim();
     host.innerHTML=`<div class="intake__done">
-      <div class="mark">&#10003;</div>
+      <div class="mark" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.14em"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h2>Thank you${first?`, ${esc(first)}`:""}.</h2>
       <p>You're in the book. We'll be in touch when the right project lands
       in our lap. A welcome note is on its way to your inbox.</p>
