@@ -239,8 +239,8 @@
   }
 
   /* Sign-ups go to jubyr.tools (2026-12-01), which keeps the consent
-     record and adds them to the "green-flag" list in SendGrid. Mailchimp is
-     being cancelled. Resolves {result, msg} like the old JSONP call. */
+     record and adds them to our own email list (the "green-flag" form). Mailchimp
+     is being cancelled. Resolves {result, msg} like the old JSONP call. */
   const SIGNUP_ENDPOINT = 'https://jubyr.tools/jubyr-signup.php';
   async function subscribe(data) {
     const ctl = new AbortController();
