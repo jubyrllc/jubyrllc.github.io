@@ -407,6 +407,8 @@
              "Edit profile" in the top bar brings it all back. -->
         <div id="profilePanel"></div>
         <div class="djd-w9" id="w9Box" hidden></div>
+        <!-- Card on file, kept on the profile (2026-12-02). -->
+        <div id="cardBox" hidden></div>
         <p class="djd-err" id="djdErr"></p>
         <!-- More nights (2026-10-22). Two doors onto forms that already
              exist: the date request below, and the residency application
@@ -1078,6 +1080,76 @@
         btn.disabled = false; btn.innerHTML = `Upload my W9 <span class="arw" aria-hidden="true">&gt;</span>`;
         if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
       }
+    });
+  }
+
+  // ---------- card on file, on the profile (2026-12-02) ----------
+  /* Ruby: "have them add card to profile so everytime they request another
+     date, they dont have to put the card down." One card for every date
+     they book. The server sends only brand, last four and when it was
+     added (account.card); the number goes straight from Square's field to
+     Square and never touches this page or our server. Shut until clicked. */
+  const CARD_URL = "https://jubyr.tools/margolis-card.php";
+  function cardAdded(iso){
+    const t = Date.parse(iso||""); if(!t) return "";
+    const d = new Date(t), now = new Date();
+    return d.toLocaleDateString("en-US", {month:"short", day:"numeric", year: d.getFullYear()===now.getFullYear() ? undefined : "numeric", timeZone:"America/New_York"});
+  }
+  function renderCard(account){
+    const box = document.getElementById("cardBox");
+    if(!["dj","host","both"].includes(account.type)){ box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    const c = account.card;
+    const added = c ? cardAdded(c.savedAt) : "";
+    const can = !DEMO && !VIEW_AS;
+    box.innerHTML = `<div class="djd-task ft ft-card">
+      <h4 class="ft-head">Card on file <span class="ft-n">${c ? "··" + esc(c.last4||"") : "None"}</span></h4>
+      <p class="djd-note">${c ? `<b>${esc(c.brand||"Card")} ending ${esc(c.last4||"")}</b>${added ? " · added " + esc(added) : ""}. Covers every date you book. Nothing is charged now.`
+                              : "Add a card once. Every date you book uses it. Nothing is charged now."}</p>
+      <div id="cardForm" hidden>
+        <div id="profCardTarget" style="min-height:90px"></div>
+        <label class="djd-note" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="cardConsent" style="margin-top:3px"> <span id="cardConsentText"></span></label>
+        <p class="djd-err" id="cardErr"></p>
+      </div>
+      ${can ? `<div class="intake__nav"><button type="button" class="btn ${c ? "" : "btn--green"}" id="cardOpen">${c ? "Replace card" : "Add card"} <span class="arw" aria-hidden="true">&gt;</span></button></div>` : ""}
+    </div>`;
+    const open = document.getElementById("cardOpen");
+    if(open) open.addEventListener("click", ()=> startProfileCard(account, open), {once:true});
+  }
+  async function startProfileCard(account, btn){
+    const form = document.getElementById("cardForm");
+    const err = document.getElementById("cardErr");
+    const fail = m => { err.textContent = m; err.classList.add("show"); };
+    form.hidden = false;
+    btn.disabled = true; btn.textContent = "Loading…";
+    let card;
+    try{
+      const cfg = await fetch(CARD_URL + "?config=1&profile=1").then(r=>r.json());
+      if(!cfg || !cfg.ok) throw 0;
+      document.getElementById("cardConsentText").textContent = cfg.consentText || "";
+      if(!window.Square) await new Promise((res, rej)=>{ const sc=document.createElement("script"); sc.src="https://web.squarecdn.com/v1/square.js"; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); });
+      card = await window.Square.payments(cfg.applicationId, cfg.locationId).card();
+      await card.attach("#profCardTarget");
+    }catch(e){ fail("The card form could not load. Try again in a moment."); btn.disabled = false; btn.innerHTML = 'Try again <span class="arw" aria-hidden="true">&gt;</span>'; btn.addEventListener("click", ()=> startProfileCard(account, btn), {once:true}); return; }
+    /* Grey until the authorization is ticked (form standard). */
+    const consent = document.getElementById("cardConsent");
+    const sync = () => { btn.disabled = !consent.checked; };
+    btn.innerHTML = 'Save card · no charge <span class="arw" aria-hidden="true">&gt;</span>';
+    btn.classList.add("btn--green");
+    sync(); consent.addEventListener("change", sync);
+    btn.addEventListener("click", async ()=>{
+      err.classList.remove("show");
+      btn.disabled = true; btn.textContent = "Saving…";
+      const restore = () => { btn.innerHTML = 'Save card · no charge <span class="arw" aria-hidden="true">&gt;</span>'; sync(); };
+      try{
+        const res = await card.tokenize();
+        if(res.status !== "OK"){ restore(); return fail((res.errors && res.errors[0] && res.errors[0].message) || "That card couldn't be read. Check it and try again."); }
+        /* No Content-Type: a CORS "simple" request, like every form here. */
+        const out = await fetch(CARD_URL, {method:"POST", body: JSON.stringify({accountToken: TOKEN, token: res.token, consent: true})}).then(r=>r.json().catch(()=>null));
+        if(!out || !out.ok){ restore(); return fail((out && out.error) || "The card couldn't be saved."); }
+        account.card = {brand: out.brand, last4: out.last4, savedAt: out.savedAt, source: "profile"};
+        renderCard(account);
+      }catch(e){ restore(); fail("Couldn't reach the server. Nothing was saved."); }
     });
   }
 
@@ -2424,6 +2496,7 @@
       renderProfilePanel(me.account);
       renderGuestList(me.account);
       renderW9(me.account);
+      renderCard(me.account);
       openDoItem(me.account);
       const out = await api(DASH_URL, {action:"events"});
       EVENTS = out.events || [];
