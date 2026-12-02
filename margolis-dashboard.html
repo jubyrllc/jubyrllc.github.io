@@ -725,6 +725,20 @@
 
   let TOKEN = localStorage.getItem("margolis-dj-token") || "";
 
+  /* ---------- co-host link (2026-12-02) ----------
+     ?join=<token> is a co-host invite. It is parked in localStorage first,
+     because someone without a session is sent to /margolis-login (and may
+     make a profile there) before landing back here, and that round trip
+     drops the query string. init() redeems it once signed in. */
+  const JOIN_KEY = "margolis-dj-join";
+  (function parkJoin(){
+    const j = (new URLSearchParams(location.search).get("join") || "").replace(/[^a-f0-9]/gi, "");
+    if(!j) return;
+    try{ localStorage.setItem(JOIN_KEY, j); }catch(e){}
+    try{ const q = new URLSearchParams(location.search); q.delete("join"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); }catch(e){}
+  })();
+  let joinNote = "";
+
   /* ---------- arriving from margolis.events ----------
      The profile icon over there signs hosts in against this same account
      system, but margolis.events is a different origin with its own
@@ -926,6 +940,8 @@
     if(payload.action==="saveTicketLink"){ const ev=findEv(); const sub=ensureSub(ev); sub.ticketLink={value:payload.ticketLink,status:"pending"}; demoSave(s); return {ok:true, submission:sub}; }
     if(payload.action==="saveFlyer"){ const ev=findEv(); const sub=ensureSub(ev); sub.flyerFile={value:payload.fileName||"flyer.png",status:"pending"}; demoSave(s); /* demo stand-in for the DJs the server reads off the flyer */ return {ok:true, submission:sub, flyerDjs:[{name:"DJ Aura",instagram:"djaura",known:true},{name:"Kingspy",instagram:"kingspy",known:true},{name:"Nova Reign",instagram:"",known:false}]}; }
     if(payload.action==="saveRsvp"){ const ev=findEv(); const sub=ensureSub(ev); if(payload.rsvpFree) sub.rsvpFree=payload.rsvpFree; if(payload.rsvpSold) sub.rsvpSold=payload.rsvpSold; demoSave(s); return {ok:true, submission:sub}; }
+    if(payload.action==="partnerInvite"){ return {ok:true, scope:payload.scope, url:"https://jubyr.com/margolis-dashboard?join=demo0000000000000" + (payload.scope==="series"?"a":"n")}; }
+    if(payload.action==="acceptPartnerInvite"){ return {ok:true, scope:"night", eventName:"Kingspy Rhythm Nation", nights:1, added:1, host:"Demo Host"}; }
     if(payload.action==="addEventPartner"){
       /* Demo: these two addresses stand in for partners who already
          have profiles; anything else is made new. */
@@ -1326,7 +1342,7 @@
           <ol class="djd-rules">
             <li><strong>Each night needs a lineup, flyer, and ticket link</strong>, due 14 days out. We approve each.</li>
             <li><strong>No ticket link yet?</strong> Your night shows a waitlist, and inquiries go to our Priority Reservation.</li>
-            <li><strong>Partners</strong> are added by their profile code.</li>
+            <li><strong>Co-hosts</strong> join by your invite link or their profile code.</li>
           </ol>
           <div class="djd-w9 djd-w9--warn" style="margin:12px 14px 14px!important">
             <strong>Your bar payout is held until your lineup, flyer, and ticket link are uploaded.</strong><br>
@@ -1614,7 +1630,7 @@
       </div>
       ${archived?"":`<div class="evt__body">
         <div class="evt__tabs">
-          ${[["listing","1 · Descriptions"],["lineup","2 · Lineup"],["flyer","3 · Flyer"],["ticket","4 · Ticket link"],["partners","5 · Partners"],["guests","6 · Guest list"]].map(([tk,label])=>
+          ${[["listing","1 · Descriptions"],["lineup","2 · Lineup"],["flyer","3 · Flyer"],["ticket","4 · Ticket link"],["partners","5 · Co-hosts"],["guests","6 · Guest list"]].map(([tk,label])=>
             `<button type="button" class="evt__tab ${tab===tk?"on":""}" data-tab="${tk}" data-k="${esc(k)}">${label}</button>`).join("")}
         </div>
         <div class="evt__pane ft ${tab==="listing"?"on":""}" data-gate data-pane="listing">${listingPane(ev, i, k)}</div>
@@ -1657,16 +1673,22 @@
              below and the manager view's RSVP line stay, so counts a host
              already entered still show; nothing new can be typed. -->
         <div class="evt__pane ft ${tab==="partners"?"on":""}" data-gate data-pane="partners">
-          <p class="evt__status">Add a partner by <strong>their profile code</strong>. They'll see this night and its sales.</p>
+          <p class="evt__status">Co-hosts see the night and its sales.</p>
           ${partnerNote[keyOf(ev)]?`<p class="evt__status">${esc(partnerNote[keyOf(ev)])}</p>`:""}
           ${(s.partners||[]).length?`<p class="evt__status"><strong>On this night:</strong> ${(s.partners||[]).map(p=>esc(p.name)+(p.instagram?` (@${esc(p.instagram)})`:"")).join(", ")}</p>`:""}
-          ${s.solo?`<div class="evt__collapse"><span class="lbl">No partner — solo night</span><button type="button" class="djd-readmore" data-solo-undo="1" data-i="${i}">Actually, add one</button></div>`:`
+          ${s.solo?`<div class="evt__collapse"><span class="lbl">No co-host — solo night</span><button type="button" class="djd-readmore" data-solo-undo="1" data-i="${i}">Actually, add one</button></div>`:`
           <label class="ft-check" style="margin:0 0 12px">
-            <input type="checkbox" data-f="soloCheck"><span>No partner for this night — I'm running it solo.</span>
+            <input type="checkbox" data-f="soloCheck"><span>No co-host for this night — I'm running it solo.</span>
           </label>
           <div class="intake__nav" style="margin-bottom:20px"><button type="button" class="btn btn--ghost" data-save="solo" data-i="${i}">Confirm solo night</button></div>
-          <div class="ifield"><label>Partner's profile code <span class="req">*</span></label><input type="text" data-req data-f="pcode" placeholder="ABC-234" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase"><p class="help">It's next to their name on their dashboard. No profile? They <a href="https://jubyr.com/margolis-login" target="_blank" rel="noopener">sign up</a> first.</p></div>
-          <div class="intake__nav"><button type="button" class="btn btn--green" data-save="partner" data-i="${i}">Add partner <span class="arw" aria-hidden="true">&gt;</span></button></div>
+          <div class="ifield"><label>Invite link</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn--ghost" data-invite="night" data-i="${i}" style="white-space:normal;max-width:100%">Copy link: this night</button>
+              ${EVENTS.filter(x=>x.eventName.toLowerCase()===ev.eventName.toLowerCase()).length>1?`<button type="button" class="btn btn--ghost" data-invite="series" data-i="${i}" style="white-space:normal;max-width:100%">Copy link: every night of this event</button>`:""}
+            </div>
+            <p class="help" data-invite-out>Text it to your co-host. They sign in or sign up, and they're on.</p></div>
+          <div class="ifield"><label>Or their profile code</label><input type="text" data-req data-f="pcode" placeholder="ABC-234" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase"><p class="help">Next to their name on their dashboard.</p></div>
+          <div class="intake__nav"><button type="button" class="btn btn--green" data-save="partner" data-i="${i}">Add co-host <span class="arw" aria-hidden="true">&gt;</span></button></div>
           `}
         </div>
         <div class="evt__pane ft ${tab==="guests"?"on":""}" data-gate data-pane="guests">${guestPane(ev, s, i, k)}</div>
@@ -1921,6 +1943,7 @@
     // a residency run with a partner never mixes with someone's own events.
     const solo = [], partnered = [];
     EVENTS.forEach((ev,i)=>{ (ev.partnered ? partnered : solo).push([ev,i]); });
+    if(joinNote) html += `<p class="evt__status" style="margin-top:20px"><strong>${esc(joinNote)}</strong></p>`;
     if(!EVENTS.length){
       html += `<p class="djd-note" style="margin-top:20px">No upcoming nights yet. Confirmed bookings and residency dates show up here.</p>`;
     } else if(!partnered.length){
@@ -1931,7 +1954,7 @@
         html += `<div class="djd-section">Your nights</div>`;
         html += solo.map(([ev,i])=>eventCard(ev,i,false)).join("");
       }
-      html += `<div class="djd-section">Partnered nights</div>`;
+      html += `<div class="djd-section">Co-hosted nights</div>`;
       html += partnered.map(([ev,i])=>eventCard(ev,i,false)).join("");
     }
     /* No "Past events" list (Ruby, 2026-11-16: "Past events and your
@@ -2009,6 +2032,25 @@
       openEditPart.add(k + "|" + b.dataset.editPart);
       openCards.add(k); activeTab[k] = b.dataset.editPart;
       render();
+    }));
+    c.querySelectorAll("[data-invite]").forEach(b=>b.addEventListener("click", async ()=>{
+      const ev = EVENTS[+b.dataset.i], scope = b.dataset.invite;
+      const out = b.closest(".ifield").querySelector("[data-invite-out]");
+      const label = b.textContent;
+      b.disabled = true;
+      try{
+        const r = await api(DASH_URL, {action:"partnerInvite", scope, date:ev.date, eventName:ev.eventName});
+        const what = scope === "series" ? `every ${ev.eventName} night` : ev.eventName;
+        const msg = `Join me as co-host on ${what} at Margolis: ${r.url}`;
+        let copied = false;
+        try{ await navigator.clipboard.writeText(msg); copied = true; }catch(e){}
+        out.innerHTML = (copied ? "<strong>Copied.</strong> " : "") + esc(r.url);
+        b.textContent = copied ? "Copied" : label;
+        setTimeout(()=>{ b.textContent = label; b.disabled = false; }, 1600);
+      }catch(e){
+        b.disabled = false;
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+      }
     }));
     c.querySelectorAll("[data-solo-undo]").forEach(b=>b.addEventListener("click", async ()=>{
       const ev = EVENTS[+b.dataset.i];
@@ -2144,9 +2186,9 @@
       /* By their profile code only (Ruby, 2026-11-04). No code, no
          partner: they make a profile first. Instagram comes off it. */
       const code = card.querySelector('[data-f="pcode"]').value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-      if(!code) return showErr("Enter your partner's profile code.");
+      if(!code) return showErr("Enter your co-host's profile code, or copy an invite link.");
       if(code.length !== 6) return showErr("A profile code is 6 characters, like ABC-234.");
-      if(MY_CODE && code === MY_CODE.replace(/-/g,"")) return showErr("That's your own code. Enter your partner's.");
+      if(MY_CODE && code === MY_CODE.replace(/-/g,"")) return showErr("That's your own code. Enter your co-host's.");
       payload = Object.assign({action:"addEventPartner", code}, base);
       btn.disabled = true; btn.textContent = "Adding…";
       try{
@@ -2512,6 +2554,15 @@
       renderW9(me.account);
       renderCard(me.account);
       openDoItem(me.account);
+      let pendingJoin = ""; try{ pendingJoin = localStorage.getItem(JOIN_KEY) || ""; }catch(e){}
+      if(pendingJoin && !VIEW_AS){
+        try{ localStorage.removeItem(JOIN_KEY); }catch(e){}
+        try{
+          const j = await api(DASH_URL, {action:"acceptPartnerInvite", join:pendingJoin});
+          const nn = j.nights === 1 ? "1 night" : `${j.nights} nights`;
+          joinNote = `You're a co-host on ${j.eventName} (${nn})${j.host ? ", with " + j.host : ""}.`;
+        }catch(e){ if(e!=="auth") joinNote = typeof e==="string" ? e : "Couldn't open that co-host link. Try it again."; }
+      }
       const out = await api(DASH_URL, {action:"events"});
       EVENTS = out.events || [];
       ARCHIVE = out.archive || [];
