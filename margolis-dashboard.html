@@ -819,6 +819,7 @@
   async function demoApi(payload){
     const s = demoSeedEvents(demoState());
     const findEv = ()=> s.events.find(e=>e.date===payload.date);
+    if(payload.action==="guestDoor") return {ok:true, live:true, guests:[{name:"Jess Smith", in:new Date(Date.now()-40*60e3).toISOString()},{name:"Mike Lee", in:null},{name:"Mike Lee's guest", in:null}]};
     const ensureSub = ev => {
       if(!ev.submission) ev.submission = {date:ev.date, eventName:ev.eventName, lineup:{value:"",status:""}, flyerFile:{value:"",status:""}, ticketLink:{value:"",status:""}, rsvpFree:"", rsvpSold:"", partners:[], solo:false, fullyApproved:false};
       return ev.submission;
@@ -1607,6 +1608,40 @@
     if(!(k in egDraft)) egDraft[k] = (Array.isArray(s.myGuestExtras) ? s.myGuestExtras : []).slice(0, EG_EXTRA);
     return egDraft[k];
   }
+  /* WHO'S IN, LIVE (2026-12-02). Tonight only: the door's own record of
+     this host's list (guestDoor), refreshed every 15 s while the guest
+     tab is on screen. Cached per night so a re-render paints at once. */
+  const EGDOOR = {}, EGDOOR_AT = {};
+  function egHostToday(){   // the night rolls at 2 AM Eastern, like dj_host_today()
+    const p = new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts(new Date(Date.now() - 2*3600e3));
+    const g = t => p.find(x=>x.type===t).value;
+    return `${g("year")}-${g("month")}-${g("day")}`;
+  }
+  function egDoorHtml(r){
+    if(!r) return `<p class="help" style="margin:0">${ICO.clock} Checking the door</p>`;
+    const g = r.guests || [], n = g.filter(x=>x.in).length;
+    if(!g.length) return "";
+    const t = iso => new Date(iso).toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit", timeZone:"America/New_York"});
+    const rows = g.slice().sort((a,b)=>(!!b.in - !!a.in)).map(x=>`<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)">
+        <span style="flex:1;font-size:15px;${x.in?"":"color:var(--muted)"}">${esc(x.name)}</span>
+        <span class="mono" style="font-size:11px;letter-spacing:.06em;${x.in?"":"color:var(--muted)"}">${x.in ? `${ICO.check} ${esc(t(x.in))}` : "&mdash;"}</span></div>`).join("");
+    return `<p class="lbl mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px">At the door · ${n}/${g.length} in</p>${rows}`;
+  }
+  async function egDoorPoll(){
+    if(document.hidden) return;
+    for(const box of document.querySelectorAll(".evt__pane.on [data-egdoor]")){
+      const k = box.dataset.date + "|" + (box.dataset.name||"").toLowerCase();
+      if(Date.now() - (EGDOOR_AT[k]||0) < 15000) continue;
+      EGDOOR_AT[k] = Date.now();
+      try{
+        const r = await api(DASH_URL, {action:"guestDoor", date: box.dataset.date, eventName: box.dataset.name});
+        EGDOOR[k] = r;
+        document.querySelectorAll(`[data-egdoor]`).forEach(b=>{ if(b.dataset.date===box.dataset.date && b.dataset.name===box.dataset.name) b.innerHTML = egDoorHtml(r); });
+      }catch(e){ if(e==="auth") return; }
+    }
+  }
+  setInterval(egDoorPoll, 2000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) egDoorPoll(); });
   function guestPane(ev, s, i, k){
     const extras = egExtras(s, k);
     const life = LIFETIME.map(n=>`<div style="display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)">
@@ -1614,7 +1649,10 @@
     const rows = extras.map((n, ix)=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
         <input type="text" data-eg="${ix}" data-k="${esc(k)}" value="${esc(n)}" placeholder="+1 · Full name" maxlength="80" autocomplete="off" style="flex:1;min-width:0">
         <button type="button" class="djd-readmore" data-eg-rm="${ix}" data-k="${esc(k)}" style="margin:0">remove</button></div>`).join("");
-    return `<p class="evt__status">Your lifetime list is on every night you host. Add up to ${EG_EXTRA} +1s for this night.</p>
+    const live = ev.date === egHostToday();
+    return `${live ? `<div class="egdoor" data-egdoor data-date="${esc(ev.date)}" data-name="${esc(ev.eventName)}">${egDoorHtml(EGDOOR[k])}</div>` : ""}
+      <p class="evt__status">Your lifetime list is on every night you host. Add up to ${EG_EXTRA} +1s for this night.</p>
+      <p class="help" style="margin:-6px 0 12px">Or text <b>LIST</b> + names to <a href="sms:+12672148882">(267) 214-8882</a> from the phone on your profile.</p>
       ${life ? `<div style="margin:0 0 14px">${life}</div>` : `<p class="djd-note">No lifetime list yet. Add one in Edit profile.</p>`}
       ${rows}
       <p class="help" style="margin:4px 0 12px">${extras.length}/${EG_EXTRA} +1s</p>
