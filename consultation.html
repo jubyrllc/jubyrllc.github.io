@@ -634,6 +634,21 @@
     };
   }
 
+  /* One call per person (Ruby, 2026-12-03): someone who already holds a
+     free call picks Move (that call moves to this time) or Keep. */
+  let moveFor = null;
+  function callChoice(out, mode, errEl) {
+    const have = out.existing || "your booked time";
+    const to = out.to || (dayLabel(selectedSlot.start) + " at " + timeLabel(selectedSlot.start));
+    let box = document.getElementById("callChoice");
+    if (!box) { box = document.createElement("div"); box.id = "callChoice"; errEl.insertAdjacentElement("afterend", box); }
+    box.innerHTML = `<p style="margin:10px 0"><strong>You already have a call on ${esc(have)}.</strong> One call per person.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ft-btn" data-cc="move">Move it to ${esc(to)}</button>
+      <button type="button" class="ft-btn ghost" data-cc="keep">Keep ${esc(have)}</button></div>`;
+    box.querySelector('[data-cc="move"]').addEventListener("click", () => { moveFor = selectedSlot && selectedSlot.start; box.remove(); submit(mode); });
+    box.querySelector('[data-cc="keep"]').addEventListener("click", () => done({ heading: "Keeping your call.", body: "It's still " + esc(have) + ". Nothing changed." }));
+  }
+
   async function submit(mode) {
     const errEl = document.getElementById("fErr");
     const err = m => { errEl.textContent = m; errEl.classList.add("show"); };
@@ -682,12 +697,15 @@
       const res = await fetch(ENDPOINT + "?action=book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, kind, start: selectedSlot.start, end: selectedSlot.end }),
+        body: JSON.stringify({ ...f, kind, start: selectedSlot.start, end: selectedSlot.end,
+                               moveExisting: !!selectedSlot && moveFor === selectedSlot.start }),
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) {
         btn.disabled = false; btn.innerHTML = label;
         const msg = out.error || "That did not go through, try another time.";
+        if (out.code === "has_call") return callChoice(out, mode, errEl);
+        if (out.code === "has_call_locked") return err(msg);
         // 409 means someone took the slot between loading the page and
         // confirming. Pull fresh availability, then say so at the top of
         // the rebuilt scheduler, since the old form is gone by then.
@@ -697,6 +715,7 @@
       // Paid: the time is held for 30 minutes while they pay on Square.
       // It is booked when Square says paid; the page checks on the way back.
       if (out.pay) { btn.textContent = "Opening Square…"; location.href = out.pay; return; }
+      if (out.moved) return done({ heading: "Call moved.", body: "It's now " + esc(out.to) + ". Updated invite sent to your inbox." });
       const when = dayLabel(selectedSlot.start) + " at " + timeLabel(selectedSlot.start);
       done({
         heading: "You're booked.",
