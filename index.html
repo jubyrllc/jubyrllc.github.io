@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&text=J&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/mgl.css?v=4">
-<link rel="stylesheet" href="assets/css/jubyr.css?v=6">
+<link rel="stylesheet" href="assets/css/jubyr.css?v=7">
 <script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/32214a4fe6b97ad520b643c6d/0e9c3508eead05fac799ff222.js");</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jubyr LLC">
@@ -322,26 +322,36 @@
       <span class="tag">Pricing</span>
       <h2>Start free. Go deeper when it&rsquo;s worth it.</h2>
     </div>
-    <div class="menu reveal">
-      <div class="menu__grp menu__grp--start">
-        <span class="menu__h">Start here</span>
-        <a class="mi" href="/consultation"><span class="mi__n">Free call</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">Free</span><span class="mi__l">15 min. Find the problem. Ruby calls you.</span></a>
-        <a class="mi" href="/consultation?type=strategy"><span class="mi__n">Strategy session</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$250</span><span class="mi__l">90 min. Written recap in 48 h. Counts toward any package within 14 days.</span></a>
+    <!-- Shop-the-look layout (Ruby, 2026-11-23, after Brain Dead's lookbook):
+         one photo, a dot on the thing each offering is about, the list beside it.
+         Dot and card share data-i; hovering either lights both (script below).
+         Dot x/y are % of the 4:5 crop; the card thumbnail is the same photo
+         zoomed onto that dot, so photo and list stay one picture. -->
+    <div class="look reveal">
+      <div class="look__pic">
+        <img src="assets/bg-lounge-dark.jpg" alt="Two guests over a chess board by candlelight, a rotary phone and radio on the bookshelf behind them" loading="lazy" decoding="async">
+        <a class="look__dot" href="/consultation" data-i="0" style="left:60.9%;top:43.6%" aria-label="Free call, Free"><span class="look__tip">Free call</span></a>
+        <a class="look__dot" href="/consultation?type=strategy" data-i="1" style="left:38.0%;top:53.0%" aria-label="Strategy session, $250"><span class="look__tip">Strategy session</span></a>
+        <a class="look__dot" href="/consultation" data-i="2" style="left:56.5%;top:78.7%" aria-label="Event production plan, $1,500"><span class="look__tip">Event production plan</span></a>
+        <a class="look__dot" href="/consultation" data-i="3" style="left:86.0%;top:66.0%" aria-label="Day-of production lead, $600 a night"><span class="look__tip">Day-of production lead</span></a>
+        <a class="look__dot" href="/consultation" data-i="4" style="left:76.9%;top:39.0%" aria-label="Venue strategy audit, $2,500"><span class="look__tip">Venue strategy audit</span></a>
+        <a class="look__dot" href="/consultation" data-i="5" style="left:74.8%;top:71.3%" aria-label="Bar profit audit, $1,200"><span class="look__tip">Bar profit audit</span></a>
+        <a class="look__dot" href="/consultation" data-i="6" style="left:65.2%;top:16.7%" aria-label="Party + residency launch, $1,000"><span class="look__tip">Party + residency launch</span></a>
+        <a class="look__dot" href="/consultation" data-i="7" style="left:12.9%;top:46.7%" aria-label="Booking system setup, From $2,000"><span class="look__tip">Booking system setup</span></a>
+        <a class="look__dot" href="/consultation" data-i="8" style="left:93.0%;top:48.0%" aria-label="Retainer, $1,500–$3,000 a month"><span class="look__tip">Retainer</span></a>
       </div>
-      <div class="menu__grp menu__grp--pkg">
-        <span class="menu__h">Packages</span>
-        <a class="mi" href="/consultation"><span class="mi__n">Event production plan</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$1,500</span><span class="mi__l">Run of show, budget + break-even, vendors, staffing, timeline, day-of checklist.</span></a>
-        <a class="mi" href="/consultation"><span class="mi__n">Venue strategy audit</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$2,500</span><span class="mi__l">Calendar audit, bar minimums, private-event packages, deposit + terms, 90-day plan.</span></a>
-        <a class="mi" href="/consultation"><span class="mi__n">Bar profit audit</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$1,200</span><span class="mi__l">Cost of every drink, pour sizes, register check, prices to hit your margin.</span></a>
-        <a class="mi" href="/consultation"><span class="mi__n">Party + residency launch</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$1,000</span><span class="mi__l">Ticket pricing, DJ + host deals, door split, 8-week promo calendar.</span></a>
-        <a class="mi" href="/consultation"><span class="mi__n">Booking system setup</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">From $2,000</span><span class="mi__l">Inquiry form, deposit + terms, card on file, calendar, auto-replies.</span></a>
+      <div class="look__list">
+      <a class="look__card" href="/consultation" data-i="0"><span class="look__th" style="--x:60.9%;--fx:58.6%;--y:43.6%" aria-hidden="true"></span><span class="look__n">Free call</span><span class="look__p">Free</span><span class="look__l">15 min. Find the problem. Ruby calls you.</span></a>
+      <a class="look__card" href="/consultation?type=strategy" data-i="1"><span class="look__th" style="--x:38.0%;--fx:46.4%;--y:53.0%" aria-hidden="true"></span><span class="look__n">Strategy session</span><span class="look__p">$250</span><span class="look__l">90 min. Written recap in 48 h. Counts toward any package within 14 days.</span></a>
+      <a class="look__card" href="/consultation" data-i="2"><span class="look__th" style="--x:56.5%;--fx:56.3%;--y:78.7%" aria-hidden="true"></span><span class="look__n">Event production plan</span><span class="look__p">$1,500</span><span class="look__l">Run of show, budget + break-even, vendors, staffing, timeline, day-of checklist.</span></a>
+      <a class="look__card" href="/consultation" data-i="3"><span class="look__th" style="--x:86.0%;--fx:72.0%;--y:66.0%" aria-hidden="true"></span><span class="look__n">Day-of production lead</span><span class="look__p">$600 a night</span><span class="look__l">Ruby on site running the night, debrief within 3 days.</span></a>
+      <a class="look__card" href="/consultation" data-i="4"><span class="look__th" style="--x:76.9%;--fx:67.2%;--y:39.0%" aria-hidden="true"></span><span class="look__n">Venue strategy audit</span><span class="look__p">$2,500</span><span class="look__l">Calendar audit, bar minimums, private-event packages, deposit + terms, 90-day plan.</span></a>
+      <a class="look__card" href="/consultation" data-i="5"><span class="look__th" style="--x:74.8%;--fx:66.1%;--y:71.3%" aria-hidden="true"></span><span class="look__n">Bar profit audit</span><span class="look__p">$1,200</span><span class="look__l">Cost of every drink, pour sizes, register check, prices to hit your margin.</span></a>
+      <a class="look__card" href="/consultation" data-i="6"><span class="look__th" style="--x:65.2%;--fx:60.9%;--y:16.7%" aria-hidden="true"></span><span class="look__n">Party + residency launch</span><span class="look__p">$1,000</span><span class="look__l">Ticket pricing, DJ + host deals, door split, 8-week promo calendar.</span></a>
+      <a class="look__card" href="/consultation" data-i="7"><span class="look__th" style="--x:12.9%;--fx:32.9%;--y:46.7%" aria-hidden="true"></span><span class="look__n">Booking system setup</span><span class="look__p">From $2,000</span><span class="look__l">Inquiry form, deposit + terms, card on file, calendar, auto-replies.</span></a>
+      <a class="look__card" href="/consultation" data-i="8"><span class="look__th" style="--x:93.0%;--fx:75.8%;--y:48.0%" aria-hidden="true"></span><span class="look__n">Retainer</span><span class="look__p">$1,500–$3,000 a month</span><span class="look__l">10–25 hours a month, regular calls, priority replies. 3-month minimum.</span></a>
+        <a class="look__go link-arrow link-arrow--ink" href="/consultation">Every package starts with a free call <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="menu__grp menu__grp--on">
-        <span class="menu__h">Ongoing</span>
-        <a class="mi" href="/consultation"><span class="mi__n">Day-of production lead</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$600 a night</span><span class="mi__l">Ruby on site running the night, debrief within 3 days.</span></a>
-        <a class="mi" href="/consultation"><span class="mi__n">Retainer</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">$1,500–$3,000 a month</span><span class="mi__l">10–25 hours a month, regular calls, priority replies. 3-month minimum.</span></a>
-      </div>
-      <a class="menu__go link-arrow link-arrow--ink" href="/consultation">Every package starts with a free call <span aria-hidden="true">&rarr;</span></a>
     </div>
     <p class="offers__fine reveal">Extra time $175 an hour &middot; packages 50% to start &middot; +25% if the event is under 3 weeks out</p>
   </section>
@@ -482,5 +492,18 @@
 </script>
 
 <div class="jubyr-credit" style="text-align:center;font-family:'IBM Plex Mono','SF Mono',Menlo,monospace;font-size:10.5px;letter-spacing:.06em;color:#9A9A92;padding:28px 20px 34px;line-height:1.55;">This entire user interface and website design was created by Jubyr LLC.</div>
+<script>
+/* Pricing look: a dot and its card light together. */
+(function(){
+  var root=document.querySelector(".look"); if(!root) return;
+  function set(i){ root.querySelectorAll("[data-i]").forEach(function(el){ el.classList.toggle("on", i!==null && el.dataset.i===i); }); root.classList.toggle("has-on", i!==null); }
+  root.querySelectorAll("[data-i]").forEach(function(el){
+    el.addEventListener("mouseenter",function(){ set(el.dataset.i); });
+    el.addEventListener("focus",function(){ set(el.dataset.i); });
+    el.addEventListener("mouseleave",function(){ set(null); });
+    el.addEventListener("blur",function(){ set(null); });
+  });
+})();
+</script>
 </body>
 </html>

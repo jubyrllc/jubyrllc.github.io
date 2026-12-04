@@ -88,24 +88,32 @@
 /* Pricing as a bar menu (2026-11-23, Ruby picked "A · menu"): serif name,
    dotted leader, mono price, one muted line under it. Start here + Ongoing
    on the left, Packages on the right; one column on a phone in reading order. */
-.menu{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"start pkg" "on pkg" "go go";gap:8px 56px;align-items:start}
-.menu__grp{display:grid;gap:2px}
-.menu__grp--start{grid-area:start}.menu__grp--pkg{grid-area:pkg}.menu__grp--on{grid-area:on;margin-top:22px}
-.menu__h{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:6px}
-.mi{display:grid;grid-template-columns:auto minmax(12px,1fr) auto;grid-template-areas:"n d p" "l l l";column-gap:10px;align-items:baseline;padding:12px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-.mi:last-child{border-bottom:0}
-.mi__n{grid-area:n;font-family:var(--serif);font-size:21px;line-height:1.2}
-.mi__dots{grid-area:d;border-bottom:1.5px dotted color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-5px)}
-.mi__p{grid-area:p;font-family:var(--mono);font-size:13px;white-space:nowrap}
-.mi__l{grid-area:l;margin-top:3px;color:var(--muted);font-size:13.5px;line-height:1.5}
-.mi:hover .mi__n{color:var(--green,#4C6300)}
-.menu__go{grid-area:go;justify-self:start;margin-top:18px}
+/* ---- pricing: shop-the-look (2026-11-23) ----
+   Photo left with dots, cards right: thumbnail, mono name, mono price.
+   Photo is sticky on wide screens while the list scrolls past it. */
+.look{max-width:1040px;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.look__pic{position:sticky;top:84px;aspect-ratio:4/5;overflow:hidden;background:#1a1410}
+.look__pic img{width:100%;height:100%;object-fit:cover;object-position:56% 50%;display:block}
+.look__dot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--look-dot);box-shadow:0 0 0 0 rgba(216,236,122,.55);transition:transform .15s ease,box-shadow .15s ease}
+.look__dot:hover,.look__dot.on{transform:scale(1.35);box-shadow:0 0 0 8px rgba(216,236,122,.28)}
+.look__tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ink);font-family:var(--mono);font-size:11px;padding:4px 7px;opacity:0;pointer-events:none;transition:opacity .12s ease}
+.look__dot:hover .look__tip,.look__dot.on .look__tip{opacity:1}
+.look__list{display:grid;gap:8px}
+.look__card{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-areas:"th n" "th p" "th l";column-gap:16px;align-items:start;padding:14px 16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s ease,opacity .15s ease}
+.look__th{grid-area:th;width:64px;height:64px;background:url(../bg-lounge-dark.jpg) no-repeat;background-size:600% auto;background-position:var(--fx) var(--y)}
+.look__n{grid-area:n;font-family:var(--mono);font-size:13.5px;line-height:1.35}
+.look__p{grid-area:p;font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:4px}
+.look__l{grid-area:l;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:6px}
+.look__card:hover,.look__card.on{border-color:var(--ink)}
+.look.has-on .look__card:not(.on){opacity:.55}
+.look__go{margin-top:10px;justify-self:start}
+:root{--look-dot:#D8EC7A}
+#pricing .jhead,#pricing .offers__fine{max-width:1040px}
 .offers__fine{max-width:var(--maxw);margin:14px auto 0;padding:0 var(--gutter);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 @media (max-width:760px){
-  .menu{grid-template-columns:minmax(0,1fr);grid-template-areas:"start" "pkg" "on" "go";gap:26px}
-  .menu__grp--on{margin-top:0}
-  .mi__n{font-size:19px}
-  .mi{grid-template-columns:minmax(0,auto) minmax(10px,1fr) auto}
+  .look{grid-template-columns:minmax(0,1fr);gap:16px}
+  .look__pic{position:relative;top:0}
+  .look__dot{width:16px;height:16px;margin:-8px 0 0 -8px}
 }
 
 /* founder photo sits a bit higher in the 4:5 frame */
