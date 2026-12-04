@@ -1,0 +1,5 @@
+#!/bin/sh
+# Every ?v= on a page = a hash of the file it loads (tools/stamp-versions.js).
+# No node on this machine: commit anyway, the next commit with node stamps it.
+command -v node >/dev/null 2>&1 || { echo "stamp-versions: node not found, ?v= not stamped" >&2; exit 0; }
+exec node "$(git rev-parse --show-toplevel)/tools/stamp-versions.js"
