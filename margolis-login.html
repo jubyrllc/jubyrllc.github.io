@@ -119,15 +119,31 @@
           <div class="ft-card">
             <div class="ft-head">Log in</div>
             <div class="ifield"><label>Email or mobile <span class="req">*</span></label><input type="text" id="loginEmail" autocomplete="username" inputmode="email" placeholder="you@email.com or (215) 555-1234" data-req></div>
-            <div class="ifield"><label>Password <span class="req">*</span></label><input type="password" id="loginPassword" autocomplete="current-password" data-req></div>
+            <div class="ifield" id="pwField" hidden><label>Password <span class="req">*</span></label><input type="password" id="loginPassword" autocomplete="current-password"></div>
           </div>
           <div class="intake__nav dj-alt" id="faceIdRow" hidden><button type="button" class="btn btn--ghost" id="btnFaceId">Face ID</button></div>
-          <p class="ft-foot"><span style="white-space:nowrap">Temporary password? See your confirmation email.</span><br>
-          <a href="#signup" id="toSignup">Sign up</a> · <a href="/margolis-reset">Reset password</a></p>
+          <p class="ft-foot"><span id="loginLead">No password: we text or email you a code.</span><br>
+          <a href="#password" id="togglePw">Use a password</a> · <a href="#signup" id="toSignup">Sign up</a></p>
           <div class="ft-bar">
             <div class="ft-bar__in">
               <div class="ft-bar__l"><b>Log in</b><small>Your Margolis nights</small></div>
-              <div class="ft-bar__r intake__nav"><button type="button" class="btn btn--green" id="btnLogin">Log in <span class="arw" aria-hidden="true">&gt;</span></button></div>
+              <div class="ft-bar__r intake__nav"><button type="button" class="btn btn--green" id="btnLogin">Send me a code <span class="arw" aria-hidden="true">&gt;</span></button></div>
+            </div>
+          </div>
+        </form>
+
+        <!-- ===== one-time code (Ruby, 2026-12-03: host code sign-in) ===== -->
+        <form id="stepCode" class="ft-col" style="padding:0" hidden>
+          <div class="ft-card">
+            <div class="ft-head">Enter your code</div>
+            <p class="dj-note" id="codeSentNote" style="margin:12px 14px 0"></p>
+            <div class="ifield"><label>Code <span class="req">*</span></label><input type="text" id="loginCode" autocomplete="one-time-code" inputmode="numeric" maxlength="6" data-req></div>
+          </div>
+          <p class="ft-foot"><a href="#resend" id="codeResend">Resend</a> · <a href="#login" id="codeBack">Use a different email or mobile</a></p>
+          <div class="ft-bar">
+            <div class="ft-bar__in">
+              <div class="ft-bar__l"><b>Code</b><small>Works for 10 minutes</small></div>
+              <div class="ft-bar__r intake__nav"><button type="button" class="btn btn--green" id="btnCode">Log in <span class="arw" aria-hidden="true">&gt;</span></button></div>
             </div>
           </div>
         </form>
@@ -241,7 +257,7 @@
   }
   function clearErr(){ errEl.classList.remove("show"); }
   function showStep(id){
-    ["stepSignup","stepLogin","stepSetPassword","stepProfile","stepDone"].forEach(s=>{
+    ["stepSignup","stepLogin","stepCode","stepSetPassword","stepProfile","stepDone"].forEach(s=>{
       document.getElementById(s).hidden = (s !== id);
     });
     clearErr();
@@ -368,22 +384,77 @@
     }));
   }
 
-  document.getElementById("btnLogin").addEventListener("click", async ()=>{
+  /* Code first, password as the fallback (Ruby, 2026-12-03: "Host code
+     sign-in"). Same sendCode / verifyCode the guest panel on
+     margolis.events uses; a mobile gets a text (Twilio Verify), an email
+     an email. The server clears the "set your password" step once a code
+     proves the inbox or phone, so a new host lands straight in. */
+  let usePw = false, codeIdent = "";
+  const btnLoginEl = document.getElementById("btnLogin");
+  const btnLabel = t => t + ' <span class="arw" aria-hidden="true">&gt;</span>';
+  document.getElementById("togglePw").addEventListener("click", e=>{
+    e.preventDefault(); usePw = !usePw; clearErr();
+    document.getElementById("pwField").hidden = !usePw;
+    document.getElementById("togglePw").textContent = usePw ? "Send me a code instead" : "Use a password";
+    document.getElementById("loginLead").innerHTML = usePw ? '<a href="/margolis-reset">Reset password</a>' : "No password: we text or email you a code.";
+    btnLoginEl.innerHTML = btnLabel(usePw ? "Log in" : "Send me a code");
+    if(usePw) document.getElementById("loginPassword").focus();
+  });
+
+  async function sendCode(ident){
+    const out = await api({action:"sendCode", ident});
+    codeIdent = ident;
+    document.getElementById("codeSentNote").textContent =
+      (out.channel === "sms" ? "We texted a 6-digit code to " : "We emailed a 6-digit code to ") + (out.sentTo || ident) + ".";
+    showStep("stepCode");
+    document.getElementById("loginCode").value = "";
+    document.getElementById("loginCode").focus();
+  }
+
+  btnLoginEl.addEventListener("click", async ()=>{
     clearErr();
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
     /* Email or mobile (2026-10-22): profiles made by mobile sign in with it. */
     if(!emailOk(email) && String(email).replace(/\D/g,"").length < 10) return showErr("Please add your email or mobile.");
-    if(!password) return showErr("Please add your password.");
-    const btn = document.getElementById("btnLogin");
-    btn.disabled = true; btn.textContent = "Logging in…";
+    if(usePw && !password) return showErr("Please add your password.");
+    btnLoginEl.disabled = true; btnLoginEl.textContent = usePw ? "Logging in…" : "Sending…";
     try{
-      const out = await api({action:"login", email, password});
-      TOKEN = out.token; localStorage.setItem("margolis-dj-token", TOKEN);
-      afterAuth(out.account);
+      if(usePw){
+        const out = await api({action:"login", email, password});
+        TOKEN = out.token; localStorage.setItem("margolis-dj-token", TOKEN);
+        afterAuth(out.account);
+      } else {
+        await sendCode(email);
+      }
     }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
-    btn.disabled = false; btn.textContent = "Log in";
+    btnLoginEl.disabled = false; btnLoginEl.innerHTML = btnLabel(usePw ? "Log in" : "Send me a code");
   });
+
+  document.getElementById("btnCode").addEventListener("click", async ()=>{
+    clearErr();
+    const code = document.getElementById("loginCode").value.replace(/\D/g,"");
+    if(code.length !== 6) return showErr("Enter the 6-digit code.");
+    const btn = document.getElementById("btnCode");
+    btn.disabled = true; btn.textContent = "Checking…";
+    try{
+      const out = await api({action:"verifyCode", ident: codeIdent, code});
+      if(out.isNew){
+        showStep("stepSignup");
+        showErr("No account for that yet. Sign up below.");
+      } else {
+        TOKEN = out.token; localStorage.setItem("margolis-dj-token", TOKEN);
+        afterAuth(out.account);
+      }
+    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
+    btn.disabled = false; btn.innerHTML = btnLabel("Log in");
+  });
+  document.getElementById("loginCode").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); document.getElementById("btnCode").click(); } });
+  document.getElementById("codeResend").addEventListener("click", async e=>{
+    e.preventDefault(); clearErr();
+    try{ await sendCode(codeIdent); }catch(err){ showErr(typeof err==="string"?err:"Couldn't reach the server — check your connection."); }
+  });
+  document.getElementById("codeBack").addEventListener("click", e=>{ e.preventDefault(); showStep("stepLogin"); });
 
   document.getElementById("btnSetPassword").addEventListener("click", async ()=>{
     clearErr();
