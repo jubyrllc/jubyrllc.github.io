@@ -15,6 +15,7 @@
   .djd-wrap{max-width:680px;margin:0 auto}
   .djd-err{color:#A03A2E;font-size:14px;margin:14px 0;display:none}
   .djd-err.show{display:block}
+  .djd-err--inline{margin:10px 0 0}
   .djd-note{color:var(--muted);font-size:13.5px;line-height:1.55}
   .djd-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
   .djd-hello{font-size:15px;display:flex;align-items:center;gap:10px}
@@ -976,9 +977,41 @@
   const doorData = {};              // date|name -> the night's guest lists, once fetched
   const openEditPart = new Set();   // "date|name|part" keys currently reopened for editing despite being under review
 
+  /* Errors land under the button that was pressed (Ruby, 2026-11-05, shipped 12-03:
+     "fix the other save buttons too"). #djdErr and #mgrErr each sit in
+     one fixed spot, usually off screen from the button, so a refused
+     save read as a dead button. The last button pressed in the last
+     minute gets a message line under its row; anything else (a load
+     failing on its own) still uses the fixed spot, scrolled into view.
+     Shared with the Manager half's showErr through window. */
+  let lastBtn = null, lastBtnAt = 0;
+  document.addEventListener("click", (e)=>{
+    const b = e.target.closest("button, .btn, .mgr-btn");
+    if(b && !b.closest(".mgx-sub")){ lastBtn = b; lastBtnAt = Date.now(); }
+  }, true);
+  window.djdShowErr = function(fixedEl, m){
+    document.querySelectorAll(".djd-err--inline").forEach(x=>x.remove());
+    const b = lastBtn;
+    if(b && b.isConnected && Date.now() - lastBtnAt < 60000 && b.offsetParent){
+      const row = b.closest(".intake__nav, .djd-acts, .mgr-acts") || b;
+      const p = document.createElement("p");
+      p.className = "djd-err djd-err--inline show";
+      p.setAttribute("role", "alert");
+      p.textContent = m;
+      row.insertAdjacentElement("afterend", p);
+      fixedEl.classList.remove("show");
+      return;
+    }
+    fixedEl.textContent = m; fixedEl.classList.add("show");
+    fixedEl.scrollIntoView({behavior:"smooth", block:"nearest"});
+  };
+  window.djdClearErr = function(fixedEl){
+    fixedEl.classList.remove("show");
+    document.querySelectorAll(".djd-err--inline").forEach(x=>x.remove());
+  };
   const errEl = document.getElementById("djdErr");
-  function showErr(m){ errEl.textContent = m; errEl.classList.add("show"); }
-  function clearErr(){ errEl.classList.remove("show"); }
+  function showErr(m){ window.djdShowErr(errEl, m); }
+  function clearErr(){ window.djdClearErr(errEl); }
 
   async function api(url, payload){
     if(DEMO) return demoApi(payload);
@@ -2687,8 +2720,8 @@
   };
 
   /* ---------- plumbing ---------- */
-  function showErr(m){ errEl.textContent = m; errEl.classList.add("show"); }
-  function clearErr(){ errEl.classList.remove("show"); }
+  function showErr(m){ window.djdShowErr(errEl, m); }
+  function clearErr(){ window.djdClearErr(errEl); }
 
   async function mapi(payload){
     /* A fetch that never produced a response rejects with a TypeError,
