@@ -378,6 +378,7 @@
   let configured = false, durationMin = 15, loadError = null;
   let slots = [], byDay = {}, dayKeys = [];
   let selectedDay = null, selectedSlot = null;
+  let moveOk = false;   // told they already hold a call; the next press moves it
   let selectedTopic = "", branch = {};
   let monthCursor = new Date();
 
@@ -720,12 +721,15 @@
       const res = await fetch(ENDPOINT + "?action=book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, start: selectedSlot.start, end: selectedSlot.end }),
+        body: JSON.stringify({ ...f, start: selectedSlot.start, end: selectedSlot.end, moveExisting: moveOk }),
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) {
         btn.disabled = false; btn.innerHTML = label;
         const msg = out.error || "That did not go through, try another time.";
+        /* One call per person (2026-12-02): they already hold a call, so
+           the next press moves it here instead of taking a second slot. */
+        if (out.code === "has_call") { moveOk = true; return err(msg); }
         // 409 means someone took the slot between loading the page and
         // confirming. Pull fresh availability, then say so at the top of
         // the rebuilt scheduler, since the old form is gone by then.
@@ -734,7 +738,7 @@
       }
       const when = dayLabel(selectedSlot.start) + " at " + timeLabel(selectedSlot.start);
       done({
-        heading: "You're booked.",
+        heading: out.moved ? "Your call is moved." : "You're booked.",
         body: "<strong>Ruby will call you at " + esc(out.phone || f.phone) + "</strong> on " + esc(when) +
               ", Eastern time. Nothing to join and no link to click, just have your phone with you. " +
               "The calendar invite is on its way to your inbox and it is on Ruby's calendar too. " +

@@ -76,6 +76,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-0.01em}
   font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:rgba(244,238,228,.85)}
 .sechead.sechead--photo h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,68px);
   line-height:1;letter-spacing:-.02em;max-width:none;margin:0;color:#F4EEE4}
+.cap-j{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 .sechead.sechead--photo p{margin:14px 0 0;max-width:52ch;font-size:15.5px;color:rgba(244,238,228,.82)}
 @media (max-width:600px){
   .sechead.sechead--photo{min-height:260px;padding:90px 20px 26px}

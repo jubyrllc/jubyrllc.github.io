@@ -15,6 +15,7 @@
   .djd-wrap{max-width:680px;margin:0 auto}
   .djd-err{color:#A03A2E;font-size:14px;margin:14px 0;display:none}
   .djd-err.show{display:block}
+  .djd-err--inline{margin:10px 0 0}
   .djd-note{color:var(--muted);font-size:13.5px;line-height:1.55}
   .djd-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
   .djd-hello{font-size:15px;display:flex;align-items:center;gap:10px}
@@ -137,6 +138,17 @@
   .mgr-switch{display:flex;gap:0;margin:0 0 20px;border:1px solid var(--line);border-radius:999px;padding:3px;width:fit-content}
   .mgr-switch__btn{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:none;background:none;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer}
   .mgr-switch__btn.on{background:var(--green);color:#fff}
+  /* View as (2026-11-16): her preview of somebody else's dashboard. */
+  .va-bar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 18px;padding:10px 14px;border-radius:10px;background:#2B2A26;color:#F6F3EA;font-size:14px}
+  .va-bar strong{font-weight:600}
+  .va-bar__tag{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .va-bar a{margin-left:auto;color:#F6F3EA;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .va-pick{margin:-8px 0 20px;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .va-pick input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:transparent;color:inherit}
+  .va-pick ul{list-style:none;margin:8px 0 0;padding:0;max-height:340px;overflow:auto}
+  .va-pick li a{display:flex;gap:10px;align-items:baseline;padding:8px 4px;border-top:1px dashed var(--line);color:inherit;text-decoration:none}
+  .va-pick li a:hover{color:var(--green)}
+  .va-pick__meta{color:var(--muted);font-size:12.5px;margin-left:auto}
   .mgr-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
   .mgr-tab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--line);background:#fff;color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}
   .mgr-tab.on{background:var(--green);border-color:var(--green);border-style:solid;color:#fff}
@@ -197,6 +209,8 @@
   .res-cal{margin-top:5px;opacity:.85}
   .res-cal .res-revert{background:none;border:none;padding:0;font:inherit;cursor:pointer}
   .res-photo{margin-bottom:9px}
+  .djd-logo{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:9px;display:inline-block;background:repeating-conic-gradient(#0000000d 0 25%,#0000 0 50%) 0 0/14px 14px}
+  .djd-logo img{max-width:200px;max-height:110px;display:block}
   .res-photo img{max-width:220px;width:100%;border-radius:9px;border:1px solid var(--line);display:block}
   .res-hidden{opacity:.55}
   .wind-list{margin:8px 0 12px;padding-left:18px;font-size:13.5px;line-height:1.75}
@@ -278,7 +292,7 @@
     text-transform:uppercase;color:var(--muted)}
   .pay-sug__use{margin-left:auto}
 </style>
-<link rel="stylesheet" href="margolis-dashboard-skin.css?v=5">
+<link rel="stylesheet" href="margolis-dashboard-skin.css?v=6">
 </head>
 <body>
 
@@ -345,9 +359,15 @@
             <button class="djd-logout" id="logout">Log out</button>
           </span>
         </div>
+        <div class="va-bar" id="viewAsBar" hidden></div>
         <div class="mgr-switch mono" id="mgrSwitch" hidden>
           <button type="button" class="mgr-switch__btn" data-view="manager">Manager</button>
           <button type="button" class="mgr-switch__btn" data-view="host">My own nights</button>
+          <button type="button" class="mgr-switch__btn" id="viewAsBtn" aria-expanded="false">View as</button>
+        </div>
+        <div class="va-pick" id="viewAsPick" hidden>
+          <input type="search" id="viewAsQ" placeholder="Name, stage name or email" autocomplete="off">
+          <ul id="viewAsList"></ul>
         </div>
         <p class="djd-err" id="mgrErr"></p>
         <div id="mgrView" hidden></div>
@@ -553,6 +573,13 @@
 
   const AUTH_URL = "https://jubyr.tools/margolis-dj-auth.php";
   const DASH_URL = "https://jubyr.tools/margolis-dj-dashboard.php";
+  /* VIEW AS (Ruby, 2026-11-16: "a view as host screen where i can see
+     what every person sees"). ?as=<accountId> draws this page as that
+     person, read only. The server decides everything: it answers as
+     them only for a manager with a live Face ID session, and only the
+     read actions (dj_view_as in margolis-dj-core.php). Saves refuse. */
+  const VIEW_AS = (new URLSearchParams(location.search).get("as") || "").trim();
+  const mgrTokenNow = () => { try { return localStorage.getItem("margolis-mgr-token") || ""; } catch(e) { return ""; } };
   const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   /* 24-hour clock -> the way people say it. Mirrors mgl_time12() in
      margolis-email-lib.php and t12() in the jubyr.tools pages. Display
@@ -739,6 +766,7 @@
     }
     if(payload.action==="saveW9"){ s.account.hasW9 = true; demoPct(s.account); demoSave(s); return {ok:true, account:s.account}; }
     if(payload.action==="savePhoto"){
+      if(payload.kind==="logo"){ s.account.hasLogo=true; demoSave(s); return {ok:true, account:s.account}; }
       s.account.hasFacePhoto=true;
       demoPct(s.account); demoSave(s); return {ok:true, account:s.account};
     }
@@ -759,13 +787,14 @@
         minimum, minimumFrom:from, met: net!=null && minimum!=null ? net>=minimum : null,
         shortBy: net!=null && minimum!=null && net<minimum ? minimum-net : null, cancelled:false}, extra||{});
       const nights = [
+        n("2026-11-13","Kingspy Rhythm Nation",4650,5000,"ladder",{door:1240, doorFee:32.86}),
         n("2026-10-09","Kingspy Rhythm Nation",4100,5000,"ladder"),
         n("2026-09-20","Sunday Sermon",1820,1500,"ladder",{role:"partner", with:["DJ Aura"]}),
         n("2026-09-11","Kingspy Rhythm Nation",5600,5000,"ladder"),
         n("2026-03-13","Kingspy Rhythm Nation",null,null,null,{basis:"shared"}),
         n("2026-01-09","Kingspy Rhythm Nation",4200,null,null),
       ];
-      return {ok:true, from:"2026-01-01", nights, summary:{nights:5, counted:4, total:15720, average:3930, met:2, short:1, noMin:1, gap:1}};
+      return {ok:true, from:"2026-01-01", nights, summary:{nights:6, counted:5, total:20370, average:4074, met:2, short:2, noMin:1, gap:1}};
     }
     if(payload.action==="requestDates"){
       const today = new Date().toISOString().slice(0,10);
@@ -822,13 +851,46 @@
   const doorData = {};              // date|name -> the night's guest lists, once fetched
   const openEditPart = new Set();   // "date|name|part" keys currently reopened for editing despite being under review
 
+  /* Errors land under the button that was pressed (Ruby, 2026-11-05:
+     "fix the other save buttons too"). #djdErr and #mgrErr each sit in
+     one fixed spot, usually off screen from the button, so a refused
+     save read as a dead button. The last button pressed in the last
+     minute gets a message line under its row; anything else (a load
+     failing on its own) still uses the fixed spot, scrolled into view.
+     Shared with the Manager half's showErr through window. */
+  let lastBtn = null, lastBtnAt = 0;
+  document.addEventListener("click", (e)=>{
+    const b = e.target.closest("button, .btn, .mgr-btn");
+    if(b && !b.closest(".mgx-sub")){ lastBtn = b; lastBtnAt = Date.now(); }
+  }, true);
+  window.djdShowErr = function(fixedEl, m){
+    document.querySelectorAll(".djd-err--inline").forEach(x=>x.remove());
+    const b = lastBtn;
+    if(b && b.isConnected && Date.now() - lastBtnAt < 60000 && b.offsetParent){
+      const row = b.closest(".intake__nav, .djd-acts, .mgr-acts") || b;
+      const p = document.createElement("p");
+      p.className = "djd-err djd-err--inline show";
+      p.setAttribute("role", "alert");
+      p.textContent = m;
+      row.insertAdjacentElement("afterend", p);
+      fixedEl.classList.remove("show");
+      return;
+    }
+    fixedEl.textContent = m; fixedEl.classList.add("show");
+    fixedEl.scrollIntoView({behavior:"smooth", block:"nearest"});
+  };
+  window.djdClearErr = function(fixedEl){
+    fixedEl.classList.remove("show");
+    document.querySelectorAll(".djd-err--inline").forEach(x=>x.remove());
+  };
   const errEl = document.getElementById("djdErr");
-  function showErr(m){ errEl.textContent = m; errEl.classList.add("show"); }
-  function clearErr(){ errEl.classList.remove("show"); }
+  function showErr(m){ window.djdShowErr(errEl, m); }
+  function clearErr(){ window.djdClearErr(errEl); }
 
   async function api(url, payload){
     if(DEMO) return demoApi(payload);
-    const r = await fetch(url, {method:"POST", body: JSON.stringify(Object.assign({token: TOKEN}, payload))});
+    const extra = VIEW_AS ? {asAccount: VIEW_AS, mgrToken: mgrTokenNow()} : {};
+    const r = await fetch(url, {method:"POST", body: JSON.stringify(Object.assign({token: TOKEN}, payload, extra))});
     const out = await r.json().catch(()=>({}));
     if(r.status===401){ localStorage.removeItem("margolis-dj-token"); location.href="/margolis-login"; throw "auth"; }
     if(!r.ok) throw (out.error || "Something went wrong — try again.");
@@ -852,6 +914,17 @@
       el.style.backgroundImage = `url(${URL.createObjectURL(blob)})`;
       el.textContent = "";
     }catch(e){ /* fallback initial stays */ }
+  }
+
+  async function loadLogo(){
+    const el = document.getElementById("ppLogoPrev");
+    if(!el || DEMO) return;
+    try{
+      const r = await fetch(AUTH_URL, {method:"POST", body: JSON.stringify({action:"getPhoto", kind:"logo", token: TOKEN})});
+      if(!r.ok) return;
+      el.innerHTML = `<img src="${URL.createObjectURL(await r.blob())}" alt="Your logo">`;
+      el.hidden = false;
+    }catch(e){ /* preview is a nicety */ }
   }
 
   // ---------- W9 upload (gates payouts, not bookings) ----------
@@ -1002,6 +1075,15 @@
           <div class="intake__nav"><button type="button" class="btn btn--green" id="ppSavePhotos">${account.hasFacePhoto?"Replace photo":"Upload photo"} <span class="arw" aria-hidden="true">&gt;</span></button></div>
           <p class="djd-note" id="ppPhotoMsg" style="margin:10px 0 0"></p>
         </div>`:""}
+        <div class="djd-task">
+          <!-- Logo (Ruby, 2026-11-18): optional, never counted in the
+               percent. savePhoto kind:"logo" in margolis-dj-auth.php. -->
+          <h4>Logo <span style="font-weight:400;color:var(--muted)">(optional)</span></h4>
+          <div class="djd-logo" id="ppLogoPrev"${account.hasLogo?"":" hidden"}></div>
+          <input type="file" id="ppLogoFile" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+          <div class="intake__nav"><button type="button" class="btn btn--green" id="ppSaveLogo">${account.hasLogo?"Replace logo":"Upload logo"} <span class="arw" aria-hidden="true">&gt;</span></button></div>
+          <p class="djd-note" id="ppLogoMsg" style="margin:10px 0 0">PNG or JPG. A transparent PNG works best.</p>
+        </div>
         ${(!(account.payableTo && account.zelle) || profileEditMode)?`<div class="djd-task">
           <h4>Payout info</h4>
           <p class="djd-note" style="margin:0 0 12px"><strong>Door payments go through Zelle.</strong></p>
@@ -1094,6 +1176,27 @@
         croppedFace = out;
         await uploadFace(out);
       }catch(e){ faceInput.value = ""; photoMsg(typeof e==="string"?e:"Couldn't open that photo."); }
+    });
+    /* Logo: no crop, uploaded as picked. */
+    const logoInput = document.getElementById("ppLogoFile");
+    const logoBtn = document.getElementById("ppSaveLogo");
+    const logoMsg = m => { const el = document.getElementById("ppLogoMsg"); if(el) el.textContent = m; };
+    if(account.hasLogo) loadLogo();
+    if(logoBtn && logoInput) logoBtn.addEventListener("click", ()=>{ logoInput.value = ""; logoInput.click(); });
+    if(logoInput) logoInput.addEventListener("change", async ()=>{
+      const f = logoInput.files && logoInput.files[0];
+      if(!f) return;
+      if(f.size > 10*1024*1024) return logoMsg("That logo is over 10 MB. Please compress it.");
+      logoBtn.disabled = true; logoBtn.textContent = "Uploading…";
+      try{
+        const acct = (await api(AUTH_URL, {action:"savePhoto", kind:"logo", fileB64: await readFileB64(f)})).account;
+        clearErr(); renderProfilePanel(acct);
+        logoMsg("Logo saved.");
+      }catch(e){
+        logoBtn.disabled = false;
+        logoBtn.innerHTML = `Upload logo <span class="arw" aria-hidden="true">&gt;</span>`;
+        if(e!=="auth") logoMsg(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
+      }
     });
     const bioBox = document.getElementById("ppBio");
     if(bioBox) bioBox.addEventListener("input", ()=>{ const n=document.getElementById("ppBioN"); if(n) n.textContent = bioBox.value.length; });
@@ -1551,10 +1654,10 @@
       html += `<div class="djd-section">Partnered nights</div>`;
       html += partnered.map(([ev,i])=>eventCard(ev,i,false)).join("");
     }
-    if(ARCHIVE.length){
-      html += `<div class="djd-section">Past events</div>`;
-      html += ARCHIVE.map((s,i)=>eventCard({date:s.date, eventName:s.eventName, start:"", end:"", withNames:s.withNames||[], submission:s}, i, true)).join("");
-    }
+    /* No "Past events" list (Ruby, 2026-11-16: "Past events and your
+       nights and bar sales are redundant"). Previous Event History, in
+       renderPayHistory, is the one list of past nights; it carries the
+       check line these cards used to (nsCheck, off ARCHIVE). */
     c.innerHTML = html;
     bind();
   }
@@ -1892,8 +1995,16 @@
           <div class="djd-score__k">Met minimum</div></div>
       </div>`;
     const withLine = r => (r.with||[]).length ? ` <span>&middot; with ${esc(r.with.join(", "))}</span>` : "";
+    /* Their check for the night, off the same submission the old Past
+       events card read it from (ARCHIVE, their own payout only). */
+    const nsCheck = r => {
+      const a = ARCHIVE.find(x => x.date === r.date && (x.payout||[]).length);
+      return a ? a.payout.map(p => `<div class="djd-ns__d"></div><div class="djd-ns__m">${p.reason
+        ? `no check: ${esc(p.reason==="bar_minimum"?"bar minimum not met":p.reason==="no_agreement"?"no payout agreement":p.reason)}${p.owed?` · owed ${payMoney(p.owed)}`:""}`
+        : `check ${payMoney(p.totalPay)} · ${p.paid?"paid":"pending"}`}</div>`).join("") : "";
+    };
     el.innerHTML = owe + `<details class="djd-prof" style="margin-top:18px">
-      <summary>Your nights &amp; net sales
+      <summary>Previous Event History
         <span class="djd-pill">${rows.length} since Jan 2026${rated?` &middot; ${f.met} of ${rated} met`:``}</span></summary>
       <div class="djd-prof__body">
         ${scores}
@@ -1904,9 +2015,11 @@
           <div class="djd-ns__v">${nsVerdict(r)}</div>
           ${r.minimum!=null ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="${esc(NS_FROM[r.minimumFrom]||"")}">min ${payWhole(r.minimum)}</div>` : ``}
           ${r.door!=null ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="Margolis Door Charge rung during your party">door ${payMoney(r.door)}</div>` : ``}
+          ${r.door && r.doorFee ? `<div class="djd-ns__d"></div><div class="djd-ns__m" title="Square's processing fee on those door charges only">Square fee &minus;${payMoney(r.doorFee)}</div>` : ``}
+          ${nsCheck(r)}
           ${nsHours(r.hours)}
         </li>`).join("")}</ul>
-        <p class="djd-note" style="margin-top:14px">Margolis nights. Net bar sales off the register: no tax, tips or service charge. Co-hosts see the same figure. Minimums before Aug 28, 2026 only where one was set. Door, from Oct 22, 2026: what was rung as the Margolis Door Charge during your party. All payouts are held until your profile is complete.</p>
+        <p class="djd-note" style="margin-top:14px">Margolis nights. Net bar sales off the register: no tax, tips or service charge. Co-hosts see the same figure. Minimums before Aug 28, 2026 only where one was set. Door, from Oct 22, 2026: what was rung as the Margolis Door Charge during your party, and Square's fee on those charges only. Bar and door count from your start time. All payouts are held until your profile is complete.</p>
       </div></details>`;
   }
 
@@ -2015,7 +2128,17 @@
       const me = await api(AUTH_URL, {action:"me"});
       const first = (me.account.name||"").split(" ")[0] || "there";
       document.getElementById("helloText").innerHTML = `Good to see you, <strong>${esc(first)}</strong>.`;
-      loadAvatar(me.account);
+      if(VIEW_AS){
+        const bar = document.getElementById("viewAsBar");
+        const who = me.account.stageName ? `${me.account.name} (${me.account.stageName})` : me.account.name;
+        bar.innerHTML = `<span class="va-bar__tag">View as</span><span><strong>${esc(who || me.account.email)}</strong> sees this. Read only.</span><a href="${location.pathname}">Exit</a>`;
+        bar.hidden = false;
+        document.body.classList.add("djd-viewas");
+        document.title = "View as " + (me.account.name || "host") + " — Margolis";
+        /* The photo call answers for the signed-in account only, so the
+           avatar stays an initial here rather than showing her face. */
+        const av = document.getElementById("djdAvatar"); av.hidden = false; av.textContent = avatarInitial(me.account.name);
+      } else loadAvatar(me.account);
       MY_CODE = me.account.partnerCode || "";
       if(MY_CODE) document.getElementById("helloText").insertAdjacentHTML("beforeend", ` <span class="djd-mycode" title="Your partner code">${esc(MY_CODE)}</span>`);
       if(me.account.mustSetPassword || !me.account.quickProfileDone){ location.href = "/margolis-login"; return; }
@@ -2024,7 +2147,7 @@
          its own allowlist on every call, so flipping this flag in a
          console buys a view with nothing behind it. The host half below
          still loads: she has a profile and nights of her own. */
-      if(me.account.isManager && typeof window.MGR_BOOT === "function"){ window.MGR_BOOT(); }
+      if(me.account.isManager && !VIEW_AS && typeof window.MGR_BOOT === "function"){ window.MGR_BOOT(); }
       renderProfilePanel(me.account);
       renderGuestList(me.account);
       renderW9(me.account);
@@ -2040,7 +2163,8 @@
       bindBookMore();
       renderPayHistory();
     }catch(e){
-      if(e!=="auth") document.getElementById("content").innerHTML = `<p class="djd-note" style="margin-top:20px">Couldn't load your nights — refresh, or email <a href="mailto:ruby@margolisphilly.com">ruby@margolisphilly.com</a>.</p>`;
+      if(e!=="auth" && VIEW_AS) document.getElementById("content").innerHTML = `<p class="djd-note" style="margin-top:20px">${esc(typeof e==="string" ? e : "Couldn't load that view.")} <a href="${location.pathname}">Back to your dashboard</a></p>`;
+      else if(e!=="auth") document.getElementById("content").innerHTML = `<p class="djd-note" style="margin-top:20px">Couldn't load your nights — refresh, or email <a href="mailto:ruby@margolisphilly.com">ruby@margolisphilly.com</a>.</p>`;
     }
   })();
 </script>
@@ -2147,8 +2271,8 @@
   };
 
   /* ---------- plumbing ---------- */
-  function showErr(m){ errEl.textContent = m; errEl.classList.add("show"); }
-  function clearErr(){ errEl.classList.remove("show"); }
+  function showErr(m){ window.djdShowErr(errEl, m); }
+  function clearErr(){ window.djdClearErr(errEl); }
 
   async function mapi(payload){
     /* A fetch that never produced a response rejects with a TypeError,
@@ -2321,7 +2445,7 @@
         ${n.hostUnclaimed?`<span class="mgr-chip mgr-chip--bad">Never signed in</span>`:""}
       </div>
       <h3>${esc(n.eventName)}</h3>
-      <div class="mgr-meta">${esc(fmtDay(n.date))} &middot; ${esc(n.hostName||"(no host on file)")}</div>
+      <div class="mgr-meta">${esc(fmtDay(n.date))} &middot; ${esc(n.hostName||"(no host on file)")}${(n.coHostNames||[]).length?" + "+esc(n.coHostNames.join(" + ")):""}</div>
       <div class="mgr-meta">${contactLinks(n.hostName, n.hostEmail, n.hostPhone, n.hostInstagram) || "no contact details on file"}</div>
       ${parts}
       <div class="mgr-part"><div class="mgr-part__head"><span class="mgr-label">At the door</span></div>
@@ -2425,6 +2549,7 @@
         ${a.claimedResidency&&a.claimedResidency.status!=="locked"?`<button class="mgr-btn" data-act="claim" data-id="${esc(a.id)}" data-decision="lock">Lock residency</button>
           <button class="mgr-btn mgr-btn--bad" data-act="claim" data-id="${esc(a.id)}" data-decision="decline">Decline claim</button>`:""}
         ${a.photoFace?`<button class="mgr-btn mgr-btn--ghost" data-act="file" data-file="${esc(a.photoFace)}">Photo</button>`:""}
+        ${a.photoLogo?`<button class="mgr-btn mgr-btn--ghost" data-act="file" data-file="${esc(a.photoLogo)}">Logo</button>`:""}
         ${a.w9File?`<button class="mgr-btn mgr-btn--ghost" data-act="file" data-file="${esc(a.w9File)}">W9</button>`:""}
       </div>
       ${a.photoFace?`<div data-flyer="${esc(a.photoFace)}"></div>`:""}
@@ -3382,7 +3507,7 @@
           ${a.minimum?`<span class="mgr-chip">$${Number(a.minimum).toLocaleString("en-US")} min</span>`:""}
           <span class="mgr-chip">${a.dateCount||0} night${a.dateCount===1?"":"s"}</span>
           ${a.createdAt && !a.returning ? `<span class="mgr-chip">In ${new Date(a.createdAt).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>` : ""}
-          ${a.returning?`<span class="mgr-chip mgr-chip--dark">Returning</span>`:""}
+          ${a.hold?`<span class="mgr-chip mgr-chip--dark">Current resident · holding until they reapply</span>`:(a.returning?`<span class="mgr-chip mgr-chip--dark">Returning</span>`:"")}
         </div>
         <h3 style="margin-top:8px">${esc(a.name||"Untitled")}</h3>
         <div class="mgr-meta">${esc(a.host||"")}${a.instagram?` &middot; <a class="mgr-link" href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a>`:""}
@@ -4030,6 +4155,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
           M.resAppMsg[id] = [
             decision === "confirm" ? "Confirmed." : decision === "decline" ? "Declined." : "Back to pending.",
             out.publishNote || "",
+            (out.released && out.released.length) ? "Hold released: " + out.released.join(", ") + "." : "",
             (mailEl && mailEl.checked) ? (out.emailed ? "Host emailed." : "The email did NOT go — tell them yourself.") : "No email sent.",
           ].filter(Boolean).join(" ");
           M.resAppOpen = null;
@@ -4493,7 +4619,9 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
     hostView.hidden = manager;
     switcher.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === which));
     document.getElementById("secTag").textContent = manager ? "Manager" : "DJs & hosts";
-    document.getElementById("secTitle").textContent = manager ? "The DJ desk." : "Your nights.";
+    /* Fraunces' display J is a short baseline hook that reads as a lowercase;
+       borrow Georgia's descending capital for that one letter. */
+    document.getElementById("secTitle").innerHTML = manager ? 'The D<span class="cap-j">J</span> desk.' : "Your nights.";
     document.getElementById("secSub").textContent = manager
       ? "Approvals, the nights that still owe you something, and everyone who plays here."
       : "Lineup, flyer, and ticket link — one place per event.";
@@ -4505,6 +4633,41 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
     const b = ev.target.closest("[data-view]");
     if(b) setView(b.dataset.view);
   });
+
+  /* View as picker: every profile, each opening its own read-only copy
+     of this page in a new tab (?as=). The list comes from
+     margolis-dj-dashboard.php viewAsPeople, behind the same Face ID. */
+  const vaBtn = document.getElementById("viewAsBtn");
+  const vaPick = document.getElementById("viewAsPick");
+  const vaQ = document.getElementById("viewAsQ");
+  const vaList = document.getElementById("viewAsList");
+  let vaPeople = null;
+  function vaDraw(){
+    const q = vaQ.value.trim().toLowerCase();
+    const rows = (vaPeople||[]).filter(p => !q || [p.name, p.stageName, p.email].join(" ").toLowerCase().includes(q)).slice(0, 80);
+    vaList.innerHTML = rows.map(p => `<li><a href="?as=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">
+      <span>${esc(p.name || p.email)}${p.stageName ? ` <span class="va-pick__meta" style="margin:0">${esc(p.stageName)}</span>` : ""}</span>
+      <span class="va-pick__meta">${esc(p.guest ? "guest" : (p.type || "host"))}</span></a></li>`).join("")
+      || `<li class="djd-note" style="padding:8px 4px">Nobody matches.</li>`;
+  }
+  vaBtn.addEventListener("click", async () => {
+    vaPick.hidden = !vaPick.hidden;
+    vaBtn.classList.toggle("on", !vaPick.hidden);
+    vaBtn.setAttribute("aria-expanded", String(!vaPick.hidden));
+    if(vaPick.hidden) return;
+    vaQ.focus();
+    if(vaPeople) return vaDraw();
+    vaList.innerHTML = `<li class="djd-note" style="padding:8px 4px">Loading…</li>`;
+    try{
+      const r = await fetch("https://jubyr.tools/margolis-dj-dashboard.php", {method:"POST",
+        body: JSON.stringify({token: TOKEN, mgrToken: mgrTok(), action:"viewAsPeople"})});
+      const out = await r.json().catch(()=>({}));
+      if(!r.ok) throw (out.error || "Couldn't load the list.");
+      vaPeople = out.people || [];
+      vaDraw();
+    }catch(e){ vaList.innerHTML = `<li class="djd-err show" style="padding:8px 4px">${esc(typeof e==="string" ? e : "Couldn't load the list.")}</li>`; }
+  });
+  vaQ.addEventListener("input", vaDraw);
 
   /* Called from init() once the server says this account is a manager.
      Nothing above runs for anyone else — a DJ's dashboard never asks
