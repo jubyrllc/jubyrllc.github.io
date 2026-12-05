@@ -25,6 +25,7 @@
   .kind .kind__m{font-family:"IBM Plex Mono",Menlo,monospace;font-size:12px;letter-spacing:.04em;white-space:nowrap}
   .kind small{grid-column:1/-1;color:var(--ft-muted);font-size:13.5px}
   .kind.on{border-color:var(--ft-ink);box-shadow:inset 0 0 0 1px var(--ft-ink)}
+.ft-note{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jubyr LLC">
@@ -481,7 +482,8 @@
         <div class="ifield"><label for="fEmail">Email <span class="req">*</span></label>
           <input type="email" id="fEmail" placeholder="you@email.com" autocomplete="email" data-req></div>
         <div class="ifield"><label for="fPhone">Phone <span class="req">*</span></label>
-          <input type="tel" id="fPhone" placeholder="The number Ruby calls" autocomplete="tel" data-req></div>
+          <input type="tel" id="fPhone" placeholder="The number Ruby calls" autocomplete="tel" data-req>
+          <p class="ft-note">We&rsquo;ll text you about this call only: a reminder before it and the number Ruby calls from. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</p></div>
         <div class="ifield"><label for="fOrg">Company, venue, or project</label>
           <input type="text" id="fOrg" placeholder="Optional"></div>
       </div>
@@ -500,7 +502,7 @@
       <div class="ft-card">
         <div class="ft-head">Contact <span class="ft-n">Optional</span></div>
         <div class="ft-row"><label class="ft-check"><input type="checkbox" id="fConsent">
-          <span>You can email, call, or text me about this inquiry, and keep me on the list for events, lineups, ticket drops and offers from Jubyr LLC. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help. Unsubscribe any time. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label></div>
+          <span>Optional: keep me on the list for events, lineups, ticket drops and offers from Jubyr LLC, by email and text. Never required to book a call. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help. Unsubscribe any time. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label></div>
       </div>
 
       <p class="intake__err" id="fErr"></p>
