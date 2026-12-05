@@ -595,6 +595,7 @@
       <div><dt>Host discount</dt><dd>50% off your tab if it&rsquo;s only your own food and drinks. Order for anyone else and the whole tab is 25% off. Bottles 25% off, during the event</dd></div>
       <div><dt>Cancelling 48+ hours ahead</dt><dd>No fee</dd></div>
       <div><dt>Cancelling inside 48 hours</dt><dd>50% of your minimum, capped at $1,500</dd></div>
+      <div><dt>Filming</dt><dd>We photograph and film every night, your set included, and post it on Margolis channels with your stage name credited. Margolis owns the footage. You get a copy of your set on request and can post it with credit. To keep your set off our channels, tell us in writing before your night</dd></div>
     </dl>
     <a class="mgmodal__more" href="https://margolis.events/host-a-public-event" target="_blank" rel="noopener">Full host page &#8599;</a>
   </div>
@@ -1350,7 +1351,7 @@
         </div>`:""}
         ${(!account.agreementsSigned || profileEditMode)?`<div class="djd-task ft ft-card" id="task-agreements" data-gate>
           <h4 class="ft-head">The agreement stack</h4>
-          <p class="djd-note" style="margin:0 0 12px">${account.agreementsSigned?"Signed and on file.":""} Read the
+          <p class="djd-note" style="margin:0 0 12px">${account.agreementsSigned?"Signed and on file.":account.agreementsOutdated?"<strong>The terms changed: Filming was added.</strong> Sign again.":""} Read the
           <button type="button" class="djd-policy" data-policy-open="policyPhilosophy">booking philosophy and payout model</button>,
           the <button type="button" class="djd-policy" data-policy-open="policyMinimums">bar minimum policy</button>, and the
           <button type="button" class="djd-policy" data-policy-open="policyTerms">full event terms</button>.</p>
