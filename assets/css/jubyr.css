@@ -128,3 +128,11 @@
 /* 2026-11-18: plain black wordmark in the nav, no dark box */
 .nav__logo{ background:none; padding:0; height:22px; min-width:0; }
 .nav__logo img{ height:22px; width:auto; }
+
+/* 2026-12-09 Ruby: "too many fonts". The homepage uses two families only:
+   serif for headings, sans for everything else. These overrides take the
+   typewriter (mono) face off the small labels, the stat captions, the
+   gallery counters and the photo marks. Other pages keep mgl.css as is. */
+.tag,.framenote,.stats span,.gxcount,.link-arrow{font-family:var(--sans)}
+.tag{letter-spacing:.1em;font-size:11.5px;font-weight:500}
+.stats span{letter-spacing:.06em}
