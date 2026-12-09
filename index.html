@@ -28,6 +28,86 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jubyr.com/#business","name":"Jubyr LLC","url":"https://jubyr.com/","logo":"https://jubyr.com/assets/jubyr-icon.png?v=3","image":"https://jubyr.com/assets/og-default.jpg","description":"Ruby Johnston, hospitality consultant in Philadelphia. Event production, bar and venue consulting, and the software that keeps it running.","telephone":"+1-215-771-4222","address":{"@type":"PostalAddress","addressLocality":"Philadelphia","addressRegion":"PA","addressCountry":"US"},"areaServed":{"@type":"City","name":"Philadelphia"},"hasMap":"https://maps.google.com/?cid=3874438400592667107","sameAs":["https://maps.google.com/?cid=3874438400592667107","https://instagram.com/jubyrllc"]}
 </script>
+<style>
+/* ---- home v2 mockup (2026-12-09) ---- */
+mark.ask{background:#FFF1A8;color:#5A4A00;font:500 12px/1.4 var(--sans);padding:2px 6px;border-radius:4px;white-space:normal}
+.names{max-width:var(--maxw);margin:0 auto;padding:26px var(--gutter) 0;display:flex;gap:24px;align-items:center}
+.names__k{font:500 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:none}
+.names__vp{flex:1;min-width:0;overflow:hidden;display:flex;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.names__track{list-style:none;margin:0;padding:0;display:flex;flex:none;animation:names-scroll 40s linear infinite}
+.names__track li{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink);white-space:nowrap;padding-right:18px}
+.names__track li::after{content:"\00B7";color:var(--muted);padding-left:18px}
+.names__vp:hover .names__track{animation-play-state:paused}
+@keyframes names-scroll{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.names__track{animation:none}.names__vp{flex-wrap:wrap}.names__track[aria-hidden]{display:none}}
+.doors{max-width:var(--maxw);margin:0 auto;padding:88px var(--gutter) 0}
+.doors__h{font-size:clamp(28px,3.6vw,42px);margin:0 0 28px}
+.doors__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:1100px) and (min-width:861px){.doors__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.door{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.door__img{display:block;aspect-ratio:4/5;overflow:hidden;background:#F2F2F7;margin-bottom:16px}
+.door__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.door:hover .door__img img{transform:scale(1.03)}
+.door__img img[src*="ipad"]{object-position:4% 30%}
+.door h3{font-size:clamp(17px,1.55vw,22px);line-height:1.2;margin:0 0 6px;white-space:nowrap}
+.door p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.door__pr{display:block;color:var(--ink);font-size:13px;white-space:nowrap;margin-top:4px}
+@media (max-width:1100px){.door h3{white-space:normal;font-size:22px}}
+.case{max-width:var(--maxw);margin:0 auto;padding:96px var(--gutter) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.case__media{aspect-ratio:4/5;overflow:hidden;background:#14110f}
+.case__media img{width:100%;height:100%;object-fit:cover;display:block}
+.case__k{font:500 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.case h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:10px 0 24px}
+.case__dl{margin:0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px 24px}
+.case__dl dt{font-weight:600;font-size:15px;color:var(--ink);padding-top:2px}
+.case__dl dd{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.case__ul{margin:10px 0 0;padding-left:18px}
+.case__ul li{margin:4px 0}
+.gx__out{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.faqgroup .faqgroup__label{font-family:var(--sans);font-weight:500;font-size:11.5px;margin:0 0 2px}
+.faqsec .faqgroup{margin-bottom:34px}
+@media (max-width:860px){
+  .doors__row{grid-template-columns:1fr;gap:32px}
+  .case{grid-template-columns:1fr;gap:28px}
+  .case__media{aspect-ratio:16/10}
+  .case__dl{grid-template-columns:1fr;gap:4px}
+  .case__dl dd{margin-bottom:12px}
+}
+
+.gx--all{text-decoration:none;color:var(--ink)}
+.gx__allbg{display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-family:var(--serif);font-size:34px}
+.gx--all:hover h3,.gx__link:hover{color:var(--maroon)}
+.gx__link{color:inherit;text-decoration:none}
+.case__cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.case__more{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
+.case__more:hover{color:var(--maroon)}
+.case__more--soft{font-weight:400;color:var(--muted)}
+.case h2{margin-bottom:20px}
+.case__big{font-size:1.5em;line-height:1}
+.case__line{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.65;max-width:none}
+.case__line b{color:var(--ink);font-weight:600}
+.faqitem summary > span:first-child{display:block}
+.faqitem__inc{display:block;font:400 13.5px/1.45 var(--sans);color:var(--muted);margin-top:4px;padding-left:34px}
+.faqitem[open] .faqitem__inc{display:none}
+.case__ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin:0}
+.case__ul li{margin:0}
+@media (max-width:860px){
+  .names{flex-direction:column;align-items:stretch;gap:6px}
+  .door__img{aspect-ratio:4/3}
+}
+@media (min-width:861px){
+  .case{align-items:center}
+  .about{align-items:start;grid-template-columns:5fr 7fr}.about__frame{position:sticky;top:96px}
+}
+.gx--web{text-decoration:none;color:var(--ink)}.gx--web:hover h3{color:var(--maroon)}
+#work article.gx p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#work article.gx.is-open p{display:block;-webkit-line-clamp:unset}
+.gx__more{position:absolute;right:0;bottom:0;border:0;margin:0;padding:0 0 0 48px;font:inherit;line-height:inherit;color:var(--muted);font-weight:400;text-decoration:none;cursor:pointer;background:linear-gradient(90deg,rgba(250,247,242,0),var(--paper) 44px)}
+#work article.gx > p{position:relative}
+#work article.gx.is-open .gx__more{position:static;padding:0;background:none;margin-left:6px}
+.gx__more:hover{color:var(--ink)}
+#work .gx h3 span[aria-hidden]{font-family:var(--sans);font-size:.5em;font-weight:400;color:var(--muted);vertical-align:.35em;margin-left:2px}
+</style>
 </head>
 <body>
 
@@ -124,9 +204,58 @@
     <div><b data-live-revenue>$1.1M+</b><span>Event revenue since 2025</span></div>
   </section>
 
+  <!-- clients: constant scroll (mockup: names from top Margolis nights pending) -->
+  <section class="names reveal" aria-label="Clients">
+    <span class="names__k">Clients</span>
+    <div class="names__vp">
+      <ul class="names__track"><li>Margolis</li><li>Fabrika</li><li>The Patio</li><li>Percy Sound Lounge</li><li>Pardon Me</li><li>2 Chainz</li><li>Leon Thomas</li><li>Ty Dolla $ign</li><li>Giveon&rsquo;s band</li><li>KWN</li></ul><ul class="names__track" aria-hidden="true"><li>Margolis</li><li>Fabrika</li><li>The Patio</li><li>Percy Sound Lounge</li><li>Pardon Me</li><li>2 Chainz</li><li>Leon Thomas</li><li>Ty Dolla $ign</li><li>Giveon&rsquo;s band</li><li>KWN</li></ul>
+    </div>
+  </section>
+
+  <!-- who I work with: three photo doors (mockup 2026-12-09, v2) -->
+  <section class="doors reveal" id="who">
+    <h2 class="doors__h">Who I work with</h2>
+    <div class="doors__row">
+      <a class="door" href="#margolis">
+        <span class="door__img"><img src="assets/film-15.webp" alt="A cocktail with a dried orange wheel on a stone table" loading="lazy"></span>
+        <h3>Venues, bars, restaurants</h3>
+        <p>Generate more revenue. <span class="door__pr">from $1,200</span></p>
+      </a>
+      <a class="door" href="#events">
+        <span class="door__img"><img src="assets/bg-velvet.jpg" alt="Two guests laughing on a velvet couch among the plants" loading="lazy"></span>
+        <h3>Event hosts, DJs, promoters</h3>
+        <p>A strategy that fills the room. <span class="door__pr">from $600</span></p>
+      </a>
+      <a class="door" href="#services">
+        <span class="door__img"><img src="assets/film-30.webp" alt="A coupe glass held against a green satin dress" loading="lazy"></span>
+        <h3>Brands, products, partnerships</h3>
+        <p>Strategies that sell more to your customers. <span class="door__pr">Varies</span></p>
+      </a>
+      <a class="door" href="#software">
+        <span class="door__img"><img src="assets/film-10.jpg" alt="A guest in a cap holding a film camera by the fireplace" loading="lazy"></span>
+        <h3>Owners, managers, teams</h3>
+        <p>Simplify your life with functional tools. <span class="door__pr">from $2,000</span></p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Margolis case study (mockup: facts from Ruby's own site copy + build notes) -->
+  <section class="case reveal" id="margolis">
+    <div class="case__media"><img src="assets/film-13.webp" alt="A pink cocktail on a copper table surrounded by plants at Margolis" loading="lazy"></div>
+    <div class="case__tx">
+      <span class="case__k">Case study &middot; Margolis Philadelphia</span>
+      <h2><span class="case__big">3.6&times;</span> average sales<br>in just over a year</h2>
+      <p class="case__line"><b>Before:</b> nothing existed. Missed calls, no booking system, no website.</p>
+      <p class="case__line"><b>Built:</b> a phone line, booking with deposits, ticketing and the door, a cost book and QR menu, sales, books and payouts, and a staff app.</p>
+      <!--/case-->
+      <div class="case__cta"><a class="case__more" href="/work-margolis">Read the full story <span aria-hidden="true">&rarr;</span></a><a class="case__more case__more--soft" href="/consultation">Book a free call <span aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+
   <!-- portfolio -->
   <section id="work">
-    <div class="gxrow" data-gx>
+    <div class="gxrow" data-gx id="events">
       <div class="gxsub">
         <div><h2 class="gxsub__t">Event production</h2></div>
         <div class="gxnav">
@@ -137,62 +266,71 @@
       <div class="gxtrack" tabindex="0" aria-label="Event production, scroll sideways">
         <article class="gx">
           <div class="gx__media"><video muted loop playsinline preload="none" poster="assets/poster-gwgi.jpg"><source src="assets/video-gwgi.mp4" type="video/mp4"></video></div>
-          <span class="gx__meta">Summer 2026 &middot; 850 guests &middot; Fabrika</span>
-          <h3>Girls Who Get It</h3>
+          <span class="gx__meta">Summer 2026 &middot; Fabrika</span>
+          <span class="gx__out">850 guests</span>
+          <h3><a class="gx__link" href="/work-gwgi">Girls Who Get It <span aria-hidden="true">&rarr;</span></a></h3>
           <p>All-female lineups and a women-owned vendor market. Website designed beginning to end.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><video muted loop playsinline preload="none" poster="assets/poster-2-chainz.jpg"><source src="assets/video-2-chainz.mp4" type="video/mp4"></video></div>
-          <span class="gx__meta">Sep 2026 &middot; ~800 guests &middot; Fabrika</span>
+          <span class="gx__meta">Sep 2026 &middot; Fabrika</span>
+          <span class="gx__out">~800 guests</span>
           <h3>2 Chainz Birthday Party</h3>
           <p>His birthday party at Fabrika, right after his Camden show with Lil Wayne. The hard part: bringing a rap crowd into an intimate room and making it feel sexy. I curated the night and ran the room, the bar and the staff.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><video muted loop playsinline preload="none" poster="assets/poster-kwn.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
-          <span class="gx__meta">Apr 2026 &middot; ~700 guests &middot; Fabrika + Margolis</span>
+          <span class="gx__meta">Apr 2026 &middot; Fabrika + Margolis</span>
+          <span class="gx__out">~700 guests across two venues</span>
           <h3>KWN Official Afterparty</h3>
           <p>Two venues as one night: DJs, performers, aerialists in the club, ticketing and VIP.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><video muted loop playsinline preload="none" poster="assets/poster-sas.jpg"><source src="assets/video-sample-and-sounds.mp4" type="video/mp4"></video></div>
           <span class="gx__meta">Jan 2026 &middot; DJ night &middot; Margolis</span>
+          <span class="gx__out">Moved the booth for the camera</span>
           <h3>Sample and Sounds 011</h3>
-          <p>A venue partnership with an organization that records DJ sets. This edition: hip hop and R&amp;B with DJ AMH and Bukz.</p>
+          <p>A venue partnership with an organization that records DJ sets. We moved the DJ booth so the camera had a better view of the room, and it taught us how to negotiate space so every project gets its best product. This edition: hip hop and R&amp;B with DJ AMH and Bukz.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><img src="assets/venue-percy.webp" alt="Percy's 70s-inspired sound lounge with orange armchairs and Altec Lansing speakers" loading="lazy"></div>
           <span class="gx__meta">Since 2026 &middot; Booking &middot; Percy</span>
+          <span class="gx__out">An empty room, booked</span>
           <h3>Percy Sound Lounge</h3>
-          <p>Booking and events for the 70s-inspired sound lounge: nights built around its Altec Lansing system and weekly vinyl series.</p>
+          <p>A state-of-the-art room with a vintage Altec Lansing sound system, still looking for its identity and not bringing in revenue. I partner with Percy to book nights that fill the space while it would otherwise sit empty. More businesses can work this way: plenty of restaurants close at 10 PM and could program the room from 10 PM to 2 AM.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><video muted loop playsinline preload="none" poster="assets/poster-leon.jpg"><source src="assets/video-leon-thomas.mp4" type="video/mp4"></video></div>
           <span class="gx__meta">Nov 2025 &middot; Afterparty &middot; Fabrika</span>
+          <span class="gx__out">Sold out</span>
           <h3>Leon Thomas Afterparty</h3>
-          <p>The Leon Thomas &amp; Ty Dolla $ign afterparty: deal, pricing, venue, talent, and artist hospitality, connected into one night.</p>
+          <p>The Leon Thomas &amp; Ty Dolla $ign afterparty: deal, pricing, venue, talent and artist hospitality, connected into one night. It sold out and started a run of celebrity afterparties at Fabrika, a venue new to late-night events that has since pulled some of Philadelphia&rsquo;s best afterparties of the year.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><video muted loop playsinline preload="none" poster="assets/poster-giveon.jpg"><source src="assets/video-giveon-sweet-thang.mp4" type="video/mp4"></video></div>
           <span class="gx__meta">Oct 2025 &middot; Jam session &middot; Margolis</span>
+          <span class="gx__out">Two events, one night</span>
           <h3>Giveon&rsquo;s Band Jam</h3>
-          <p>A three-hour DJ set from On Da 1 and Sweet Thang flowing into a live jam by Giveon&rsquo;s tour band.</p>
+          <p>Giveon&rsquo;s team wanted to do a jam, but the room was already booked for a queer game night with an entirely different vibe. I melded the two. At midnight Giveon and his tour band took over the floor for a live performance, then stayed the rest of the night to lounge with everyone. The whole was greater than the sum of its parts.</p>
         </article>
         <article class="gx">
           <div class="gx__media"><img src="assets/pitch-part-of-me.webp" alt="The Part of Me pitch cover, a hand-drawn bird logo on torn paper" loading="lazy"></div>
-          <span class="gx__meta">Industry night &middot; Pardon Me</span>
+          <span class="gx__meta">Dinner party &middot; Margolis</span>
+          <span class="gx__out">3&times; the guests, and in the black</span>
           <h3>Part of Me</h3>
-          <p>An industry night at Pardon Me where every drink told part of one story. <a class="link-arrow link-arrow--ink" href="assets/part-of-me-pitch.pdf" target="_blank" rel="noopener">Open the pitch <span aria-hidden="true">&rarr;</span></a></p>
+          <p>Pardon Me is a dinner party he hosts in his home for about 15 people. For Part of Me, a collab with Jubyr LLC, I brought it to Margolis and tripled the attendance. It made money where before he was paying out of pocket, and it showed Margolis could program more than a good party. <a class="link-arrow link-arrow--ink" href="assets/part-of-me-pitch.pdf" target="_blank" rel="noopener">Open the pitch <span aria-hidden="true">&rarr;</span></a></p>
         </article>
         <article class="gx">
           <div class="gx__media"><img src="assets/film-30.webp" alt="A coupe glass held against a green satin dress" loading="lazy"></div>
           <span class="gx__meta">Community &middot; Philadelphia</span>
+          <span class="gx__out">Not like-minded, like-souled</span>
           <h3>Green Flag Project</h3>
-          <p>I hand people who seem like genuine humans a card that just says &ldquo;green flag.&rdquo; The QR code on the back puts them on a list of people with good energy, for intimate events and exclusive drops.</p>
+          <p>I hand people who seem like genuine humans a card that just says &ldquo;green flag.&rdquo; The QR code on the back puts them on a list of people with good energy, for intimate events and exclusive drops. The result: a list of beautiful people, not like-minded but like-souled.</p>
         </article>
       </div>
       <span class="gxcount">1 / 9</span>
     </div>
-    <div class="gxrow" data-gx>
+    <div class="gxrow" data-gx id="software">
       <div class="gxsub">
         <div><h2 class="gxsub__t">Software</h2></div>
         <div class="gxnav">
@@ -214,12 +352,6 @@
           <p>My tools were filed by tool, but I work by night. Finding what one Saturday made and what the host was owed took 7 steps across 2 tools. So I turned the whole business into one iPad: every tool is a full-screen app, with a home screen for each brand (Margolis, The Patio, Fabrika, Girls Who Get It, Part of Me). A Today screen shows tonight&rsquo;s events, calls to return and texts to answer, and one search finds any night, app or person.</p>
         </article>
         <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Night Sheet</h3>
-          <p>One night on one screen: sales, door, tips and what the host is owed.</p>
-        </article>
-        <article class="gx gx--app">
           <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M8.5 11l1.5 1.5L13 9.5M8.5 16h7"/></svg></span></div>
           <span class="gx__meta">App</span>
           <h3>Reservations</h3>
@@ -230,18 +362,6 @@
           <span class="gx__meta">App</span>
           <h3>Tickets</h3>
           <p>Our own ticket checkout, reservations and couches, no third-party fees.</p>
-        </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r=".8"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Door</h3>
-          <p>The guest list and the ticket scanner in one app at the door.</p>
-        </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 11h7v9M14 4v6h7M14 15h3"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Couch Map</h3>
-          <p>The room as a floor plan, so guests pick their couch.</p>
         </article>
         <article class="gx gx--app">
           <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 20h14M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/></svg></span></div>
@@ -255,44 +375,55 @@
           <h3>Sales Tracker</h3>
           <p>Net sales by week, month, season and year.</p>
         </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M15 11.2c3.3.2 6 1.4 6 2.8v4c0 1.7-2.7 3-6 3-2 0-3.8-.5-4.9-1.2"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Money</h3>
-          <p>Payouts for hosts, DJs and staff after every night.</p>
-        </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Phone</h3>
-          <p>One business line for calls and texts, logged by person.</p>
-        </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Staff App</h3>
-          <p>Schedule, roles and shift details for the staff.</p>
-        </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>Social</h3>
-          <p>Instagram posts drafted, scheduled and credited in one place.</p>
-        </article>
-        <article class="gx gx--app">
-          <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 16l2 2 4-4"/></svg></span></div>
-          <span class="gx__meta">App</span>
-          <h3>To-Do</h3>
-          <p>Every open task across the business, ticked off when it is done.</p>
-        </article>
-        <article class="gx">
-          <div class="gx__media"><img src="assets/film-13.webp" alt="A pink cocktail on a copper table surrounded by plants at Margolis" loading="lazy"></div>
-          <span class="gx__meta">Since 2025 &middot; Consulting &middot; Margolis</span>
-          <h3>Margolis Philadelphia</h3>
-          <p>As Director of Experience I took over programming, cocktails and payouts. Average sales went up 3.6&times;.</p>
-        </article>
+        <a class="gx gx--all" href="/software">
+          <span class="gx__media gx__allbg"><span>14 tools</span></span>
+          <h3>See all the software <span aria-hidden="true">&rarr;</span></h3>
+          <p>Night Sheet, Door, Couch Map, Money, Phone, Staff App, Social and more.</p>
+        </a>
       </div>
-      <span class="gxcount">1 / 15</span>
+      <span class="gxcount">1 / 7</span>
+    </div>
+    <div class="gxrow" data-gx id="webdesign">
+      <div class="gxsub">
+        <div><h2 class="gxsub__t">Web design</h2></div>
+        <div class="gxnav">
+          <button type="button" class="gxbtn" data-dir="-1" aria-label="Previous websites" title="Previous"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="gxbtn" data-dir="1" aria-label="Next websites" title="Next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="gxtrack" tabindex="0" aria-label="Web design, scroll sideways">
+        <a class="gx gx--web" href="https://margolis.events" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-margolis-events.webp" alt="The Margolis home page: an espresso martini among the plants" loading="lazy"></div>
+          <span class="gx__meta">Website</span>
+          <h3>margolis.events <span aria-hidden="true">&nearr;</span></h3>
+          <p>Three venues on one site: tickets, reservations, booking and the calendar.</p>
+        </a>
+        <a class="gx gx--web" href="https://gwgiphilly.com" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-gwgi.webp" alt="The Girls Who Get It home page" loading="lazy"></div>
+          <span class="gx__meta">Website</span>
+          <h3>gwgiphilly.com <span aria-hidden="true">&nearr;</span></h3>
+          <p>The series site: the lineup, tickets, ambassadors and the sponsor deck.</p>
+        </a>
+        <a class="gx gx--web" href="https://partofmephilly.com" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-part-of-me.webp" alt="The Part of Me home page with photos of the food and the room" loading="lazy"></div>
+          <span class="gx__meta">Website</span>
+          <h3>partofmephilly.com <span aria-hidden="true">&nearr;</span></h3>
+          <p>The story, the menu and tickets for Part of Me.</p>
+        </a>
+        <a class="gx gx--web" href="https://margolis.events/pizza" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-pizza.webp" alt="The Margolis pizza page with the menu of pies" loading="lazy"></div>
+          <span class="gx__meta">Website</span>
+          <h3>margolis.events/pizza <span aria-hidden="true">&nearr;</span></h3>
+          <p>Order pizza on your phone and pick it up at the bar.</p>
+        </a>
+        <a class="gx gx--web" href="https://jubyr.tools/menu" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-menu.webp" alt="The Margolis cocktail menu" loading="lazy"></div>
+          <span class="gx__meta">Website</span>
+          <h3>jubyr.tools/menu <span aria-hidden="true">&nearr;</span></h3>
+          <p>The Margolis menu guests open from the QR code on the table.</p>
+        </a>
+      </div>
+      <span class="gxcount">1 / 5</span>
     </div>
   </section>
 
@@ -345,15 +476,31 @@
       <h2>What I do and what it costs.</h2>
     </div>
     <div class="faqgroup">
+      <span class="faqgroup__label">Start here</span>
       <details class="faqitem" open><summary><span><span class="faqitem__n">01</span>Free consult</span><span class="faqitem__price">Free</span></summary><div class="faqitem__body"><p>Every package starts here. 15 minutes on the phone to find the problem.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Free consult</b><span>15 min. I&rsquo;ll call you.</span></span><span class="svp__p">Free</span><span class="svp__btn">Book</span></a></div></details>
       <details class="faqitem"><summary><span><span class="faqitem__n">02</span>Strategy session</span><span class="faqitem__price">$250</span></summary><div class="faqitem__body"><p>90 minutes on your venue or event, with a written recap in 48 hours. The $250 is credited to any package booked within 14 days.</p><a class="svp" href="/consultation?type=strategy"><span class="svp__tx"><b>Strategy session</b><span>90 min + written recap in 48 h.</span></span><span class="svp__p">$250</span><span class="svp__btn">Book</span></a></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">03</span>Experience design</span><span class="faqitem__price">Varies</span></summary><div class="faqitem__body"><p>From a neighborhood cocktail bar to a multi-room music venue, the work begins with human behavior.</p><p>Guest journey mapping, environmental strategy, programming concepts, behavioral design, experience audits, creative direction.</p><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Priced after a free call</b><span>15 min. I&rsquo;ll call you.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">04</span>Hospitality consulting</span><span class="faqitem__price">from $1,200</span></summary><div class="faqitem__body"><p>Service systems, operational efficiency, menu development, staff culture, programming, guest retention, and long-term positioning.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Bar profit audit</b><span>Every drink costed, pour sizes, register check, margin pricing.</span></span><span class="svp__p">$1,200</span><span class="svp__btn">Book</span></a><a class="svp" href="/consultation"><span class="svp__tx"><b>Retainer</b><span>10&ndash;25 h a month, priority replies. 3-month min.</span></span><span class="svp__p">$1.5&ndash;3k / mo</span><span class="svp__btn">Book</span></a></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">05</span>Venue strategy</span><span class="faqitem__price">$2,500</span></summary><div class="faqitem__body"><p>Your venue&rsquo;s cultural role in the city, recurring programming, community relationships, operations, and nights people seek out.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Venue strategy audit</b><span>Calendar, bar minimums, private-event packages, 90-day plan.</span></span><span class="svp__p">$2,500</span><span class="svp__btn">Book</span></a></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">06</span>Event production</span><span class="faqitem__price">from $600</span></summary><div class="faqitem__body"><p>Booking, talent, bar, staff and show night, start to finish.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Party + residency launch</b><span>Ticket pricing, DJ + host deals, door split, 8-week promo.</span></span><span class="svp__p">$1,000</span><span class="svp__btn">Book</span></a><a class="svp" href="/consultation"><span class="svp__tx"><b>Event production plan</b><span>Run of show, budget + break-even, vendors, staffing.</span></span><span class="svp__p">$1,500</span><span class="svp__btn">Book</span></a><a class="svp" href="/consultation"><span class="svp__tx"><b>Day-of production lead</b><span>Me on site running the night, debrief in 3 days.</span></span><span class="svp__p">$600 / night</span><span class="svp__btn">Book</span></a></div></details>
+    </div>
+    <div class="faqgroup">
+      <span class="faqgroup__label">Venues, bars, restaurants</span>
+      <details class="faqitem"><summary><span><span class="faqitem__n">03</span>Hospitality consulting</span><span class="faqitem__price">from $1,200</span></summary><div class="faqitem__body"><p>Service systems, operational efficiency, menu development, staff culture, programming, guest retention, and long-term positioning.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Bar profit audit</b><span>Every drink costed, pour sizes, register check, margin pricing.</span></span><span class="svp__p">$1,200</span><span class="svp__btn">Book</span></a><a class="svp" href="/consultation"><span class="svp__tx"><b>Retainer</b><span>10&ndash;25 h a month, priority replies. 3-month min.</span></span><span class="svp__p">$1.5&ndash;3k / mo</span><span class="svp__btn">Book</span></a></div></details>
+      <details class="faqitem"><summary><span><span class="faqitem__n">04</span>Venue strategy</span><span class="faqitem__price">$2,500</span></summary><div class="faqitem__body"><p>Your venue&rsquo;s cultural role in the city, recurring programming, community relationships, operations, and nights people seek out.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Venue strategy audit</b><span>Calendar, bar minimums, private-event packages, 90-day plan.</span></span><span class="svp__p">$2,500</span><span class="svp__btn">Book</span></a></div></details>
+    </div>
+    <div class="faqgroup">
+      <span class="faqgroup__label">Event hosts, DJs, promoters</span>
+      <details class="faqitem"><summary><span><span class="faqitem__n">05</span>Event production</span><span class="faqitem__price">from $600</span></summary><div class="faqitem__body"><p>Booking, talent, bar, staff and show night, start to finish.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Party + residency launch</b><span>Ticket pricing, DJ + host deals, door split, 8-week promo.</span></span><span class="svp__p">$1,000</span><span class="svp__btn">Book</span></a><a class="svp" href="/consultation"><span class="svp__tx"><b>Event production plan</b><span>Run of show, budget + break-even, vendors, staffing.</span></span><span class="svp__p">$1,500</span><span class="svp__btn">Book</span></a><a class="svp" href="/consultation"><span class="svp__tx"><b>Day-of production lead</b><span>Me on site running the night, debrief in 3 days.</span></span><span class="svp__p">$600 / night</span><span class="svp__btn">Book</span></a></div></details>
+      <details class="faqitem"><summary><span><span class="faqitem__n">06</span>Experience design</span><span class="faqitem__price">Varies</span></summary><div class="faqitem__body"><p>From a neighborhood cocktail bar to a multi-room music venue, the work begins with human behavior.</p><p>Guest journey mapping, environmental strategy, programming concepts, behavioral design, experience audits, creative direction.</p><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Priced after a free call</b><span>15 min. I&rsquo;ll call you.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a></div></details>
+    </div>
+    <div class="faqgroup">
+      <span class="faqgroup__label">Brands, products, partnerships</span>
       <details class="faqitem"><summary><span><span class="faqitem__n">07</span>Creative direction</span><span class="faqitem__price">Varies</span></summary><div class="faqitem__body"><p>Brand partnerships to physical environments: one creative system across design, programming, communication, and guest experience.</p><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Priced after a free call</b><span>15 min. I&rsquo;ll call you.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">08</span>Public speaking + education</span><span class="faqitem__price">Varies</span></summary><div class="faqitem__body"><p>Talks on experience design, hospitality, rhetoric, behavioral psychology, community building and the future of cultural spaces, for hospitality teams, universities and leadership.</p><p>Workshops that teach people how to do what I do: plan a night, price a bar, staff the room and build the systems that keep it running.</p><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Talk</b><span>Priced after a free consult.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Workshop</b><span>For your team or a group. Priced after a free consult.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">09</span>Software design</span><span class="faqitem__price">from $2,000</span></summary><div class="faqitem__body"><p>I design and build the software venues run on. margolis.events is the proof: booking, ticketing, door check-in and a dashboard for every DJ and host, across three venues.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Booking system setup</b><span>Inquiry form, deposit + terms, card on file, auto-replies.</span></span><span class="svp__p">from $2,000</span><span class="svp__btn">Book</span></a></div></details>
+    </div>
+    <div class="faqgroup">
+      <span class="faqgroup__label">Owners, managers, teams</span>
+      <details class="faqitem"><summary><span><span class="faqitem__n">08</span>Software design</span><span class="faqitem__price">from $2,000</span></summary><div class="faqitem__body"><p>I design and build the software venues run on. margolis.events is the proof: booking, ticketing, door check-in and a dashboard for every DJ and host, across three venues.</p><a class="svp" href="/consultation"><span class="svp__tx"><b>Booking system setup</b><span>Inquiry form, deposit + terms, card on file, auto-replies.</span></span><span class="svp__p">from $2,000</span><span class="svp__btn">Book</span></a></div></details>
+    </div>
+    <div class="faqgroup">
+      <span class="faqgroup__label">Teaching</span>
+      <details class="faqitem"><summary><span><span class="faqitem__n">09</span>Public speaking + education</span><span class="faqitem__price">Varies</span></summary><div class="faqitem__body"><p>Talks on experience design, hospitality, rhetoric, behavioral psychology, community building and the future of cultural spaces, for hospitality teams, universities and leadership.</p><p>Workshops that teach people how to do what I do: plan a night, price a bar, staff the room and build the systems that keep it running.</p><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Talk</b><span>Priced after a free consult.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a><a class="svp svp--call" href="/consultation"><span class="svp__tx"><b>Workshop</b><span>For your team or a group. Priced after a free consult.</span></span><span class="svp__p">Varies</span><span class="svp__btn">Book</span></a></div></details>
     </div>
   </section>
 
@@ -374,7 +521,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" class="footer__logo">
-        <p>Ruby Johnston&rsquo;s event and hospitality studio in Philadelphia.</p>
+        <p>Ruby Johnston, hospitality consultant in Philadelphia.</p>
       </div>
       <div class="footer__col">
         <h5>Explore</h5>
@@ -388,6 +535,15 @@
         </ul>
       </div>
       <div class="footer__col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="/hospitality-consultant-philadelphia">Hospitality consulting</a></li>
+          <li><a href="/event-production-philadelphia">Event production</a></li>
+          <li><a href="/venue-software">Venue software</a></li>
+          <li><a href="/software">All software</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
         <h5>Based In</h5>
         <address>Philadelphia, PA</address>
       </div>
@@ -397,6 +553,7 @@
           <li><a href="/consultation">Book a free call</a></li>
           <li><a href="mailto:ruby@jubyr.com">ruby@jubyr.com</a></li>
           <li><a href="https://instagram.com/jubyrllc" target="_blank" rel="noopener">@jubyrllc</a></li>
+          <li><a href="https://maps.google.com/?cid=3874438400592667107" target="_blank" rel="noopener">Google reviews</a></li>
         </ul>
       </div>
     </div>
@@ -484,5 +641,26 @@
 
 <div class="jubyr-credit" style="text-align:center;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.06em;color:#9A9A92;padding:28px 20px 34px;line-height:1.55;">This entire user interface and website design was created by Jubyr LLC.</div>
 <script src="https://jubyr.tools/text-join.js?v=1" defer></script>
+<script>
+(function(){
+  function setup(){
+    document.querySelectorAll('#work article.gx > p').forEach(function(p){
+      var card = p.parentNode, b = card.querySelector('.gx__more');
+      var long = card.classList.contains('is-open') || !!b || p.scrollHeight > p.clientHeight + 2;
+      if (!long) { if (b) b.remove(); return; }
+      if (b) return;
+      b = document.createElement('button'); b.type = 'button'; b.className = 'gx__more'; b.textContent = '… see more';
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function(){
+        var open = card.classList.toggle('is-open');
+        b.textContent = open ? 'see less' : '… see more'; b.setAttribute('aria-expanded', String(open));
+      });
+      p.appendChild(b);
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup); else setup();
+  window.addEventListener('resize', setup);
+})();
+</script>
 </body>
 </html>
