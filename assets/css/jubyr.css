@@ -73,37 +73,24 @@
 .faqitem__body{padding:0 2px 18px}
 
 /* ---- ways in: four white tiles ---- */
-.ways{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 100px;
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.way{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease}
-.way:hover{border-color:var(--ink)}
-.way__k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon)}
-.way h3{font-size:21px}
-.way p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
-.way__go{font-size:13px;font-weight:600;margin-top:6px}
-@media (max-width:960px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.ways{grid-template-columns:1fr}}
 
-/* ---- pricing: product cards, version A (2026-12-07, Ruby picked it) ----
-   white card, square site photo on the left, mono name + price, one muted line,
-   a Book pill on the right. 3 across, 1 across under 1000px. */
-.pcards{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pc{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;color:var(--ink);text-decoration:none;transition:border-color .15s}
-.pc:hover{border-color:var(--ink)}
-.pc__th{flex:0 0 88px;height:88px;border-radius:3px;overflow:hidden;background:var(--line)}
-.pc__th img{width:100%;height:100%;object-fit:cover;display:block}
-.pc__tx{flex:1;min-width:0;display:flex;flex-direction:column}
-.pc__n{font-family:var(--mono);font-weight:500;font-size:15px;line-height:1.35}
-.pc__p{font-family:var(--mono);font-size:14px;line-height:1.4;color:var(--muted);margin-top:3px}
-.pc--free .pc__p{color:var(--green,#607D00);font-weight:500}
-.pc__l{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:5px}
-.pc__btn{flex:0 0 auto;font-family:var(--mono);font-size:12.5px;font-weight:500;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:99px;padding:7px 14px;transition:background .15s,color .15s}
-.pc:hover .pc__btn{background:#fff;color:var(--ink)}
-@media (max-width:1000px){.pcards{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* ---- services + pricing: prices live inside the What I do accordion (2026-12-09) ----
+   summary shows "from $X" on the right; each package is a row with a Book pill. */
+.faqitem__price{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
+.faqitem summary > span:first-child{min-width:0}
+.svp{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.svp:first-of-type{margin-top:6px}
+.svp__tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.svp__tx b{font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.3}
+.svp__tx span{color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
+.svp__p{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.svp__btn{font-family:var(--mono);font-size:12px;font-weight:500;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:99px;padding:6px 13px;transition:background .15s,color .15s}
+.svp:hover .svp__btn{background:#fff;color:var(--ink)}
+.svp--call .svp__p{color:var(--green,#607D00)}
+#pricing.anchor{display:block;position:relative;top:-80px}
 @media (max-width:520px){
-  .pc{gap:14px;padding:14px}
-  .pc__th{flex-basis:68px;height:68px}
-  .pc__btn{padding:6px 12px}
+  .svp{gap:10px}
+  .faqitem__price{font-size:12px}
 }
 
 /* founder photo sits a bit higher in the 4:5 frame */
