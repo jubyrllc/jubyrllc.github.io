@@ -41,52 +41,67 @@
 .jhead p{color:var(--muted);font-size:15px;margin:0}
 
 /* ---- work rows: white rounded rows, like the Margolis event cards ---- */
-.work{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 64px}
-.wrow{display:grid;grid-template-columns:110px minmax(0,1fr) 240px;gap:22px;align-items:center;
-  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.wrow__fig{text-align:center;border-right:1px solid var(--line);padding-right:16px}
-.wrow__fig b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;line-height:1}
-.wrow__fig span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.wrow__meta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
-.wrow h3{font-size:22px;margin-bottom:6px}
-.wrow p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-.wrow__media{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#14110f}
-.wrow__media img,.wrow__media video{width:100%;height:100%;object-fit:cover;display:block}
-.work__more{display:none}
-.work__more.is-open{display:block}
-.work__foot{display:flex;justify-content:center;gap:12px;margin-top:18px}
-@media (max-width:860px){
-  .wrow{grid-template-columns:76px minmax(0,1fr);gap:14px}
-  .wrow__fig b{font-size:22px}
-  .wrow__media{grid-column:1 / -1;order:-1}
-}
-@media (max-width:560px){
-  .wrow{grid-template-columns:1fr;gap:12px}
-  .wrow__fig{text-align:left;border-right:0;padding-right:0;display:flex;align-items:baseline;gap:10px}
-  .wrow__fig span{margin-top:0}
+/* ---- portfolio: two sideways galleries, Event production + Systems (2026-12-09) ----
+   16:9 frames show whole videos; app cards use the iPad icon tiles; arrows + counter in index.html script. */
+#work{overflow:hidden;padding-top:56px;padding-bottom:96px}
+.gxhead{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.gxhead .jhead{padding:0;margin:0;max-width:none;text-align:left}
+.gxnav{display:flex;gap:8px;flex:none;padding-bottom:6px}
+.gxbtn{width:44px;height:44px;border-radius:99px;border:1px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
+.gxbtn:hover:not(:disabled){background:var(--ink);color:#fff}
+.gxbtn:disabled{opacity:.25;cursor:default}
+.gxtrack{display:flex;gap:24px;column-gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(var(--gutter),calc((100vw - var(--maxw))/2 + var(--gutter)));
+  padding:32px max(var(--gutter),calc((100vw - var(--maxw))/2 + var(--gutter))) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gxtrack::-webkit-scrollbar{display:none}
+.gxtrack:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.gx{flex:0 0 min(480px,84vw);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0}
+.gx__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#14110f;margin-bottom:16px}
+.gx__media img,.gx__media video{width:100%;height:100%;object-fit:cover;display:block}
+.gx__meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.gx h3{font-size:24px;margin:0 0 8px;line-height:1.15}
+.gx p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.gxfoot{max-width:var(--maxw);margin:40px auto 0;padding:0 var(--gutter);display:flex;justify-content:center}
+.gxrow{margin-top:72px}
+.gxrow:first-of-type{margin-top:0}
+.gxsub{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.gxsub__t{font-size:clamp(28px,3.6vw,42px);margin:0 0 6px}
+.gxsub__p{margin:0;color:var(--muted);font-size:15px}
+.gxrow .gxtrack{padding-top:22px}
+.gxrow .gxcount{display:block;max-width:var(--maxw);margin:16px auto 0;padding:0 var(--gutter)}
+.gx--app{flex-basis:min(300px,64vw)}
+.gx__appbg{background:#F2F2F7;display:grid;place-items:center;aspect-ratio:auto;height:calc(min(480px,84vw) * 9 / 16)}
+.gx__ico{width:96px;height:96px;border-radius:22.5%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.08);display:grid;place-items:center}
+.gx__ico svg{width:44px;height:44px;fill:none;stroke:#1C1C1E;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gx--fits .gxnav,.gx--fits .gxcount{visibility:hidden}
+.gxcount{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:640px){
+  .gxnav{display:none}
+  .gxtrack{gap:14px}
+  .gx{flex-basis:86vw}
+  .gx--app{flex-basis:62vw}
+  .gx__appbg{height:calc(86vw * 9 / 16)}
 }
 
 /* ---- approach / services accordions use Margolis .faqitem ---- */
 .faqitem summary small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
-.faqitem__n{font-family:var(--mono);font-size:11px;color:var(--maroon);margin-right:14px;letter-spacing:.06em}
+.faqitem__n{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--maroon);margin-right:14px;letter-spacing:.06em}
 .faqitem__body p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 14px}
 .faqitem__body{padding:0 2px 18px}
+.faqitem > .faqitem__body p + p{margin-top:10px}
 
-/* ---- ways in: four white tiles ---- */
-
-/* ---- services + pricing: prices live inside the What I do accordion (2026-12-09) ----
+/* package rows: one font (sans), one size (14px); only weight and color change (Ruby 12-09: too many fonts and sizes)
+   ---- services + pricing: prices live inside the What I do accordion (2026-12-09) ----
    summary shows "from $X" on the right; each package is a row with a Book pill. */
-.faqitem__price{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
+.faqitem__price{margin-left:auto;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap}
 .faqitem summary > span:first-child{min-width:0}
 .svp{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .svp:first-of-type{margin-top:6px}
 .svp__tx{flex:1;min-width:0;display:flex;flex-direction:column}
-.svp__tx b{font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.3}
-.svp__tx span{color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
-.svp__p{font-family:var(--mono);font-size:13px;white-space:nowrap}
-.svp__btn{font-family:var(--mono);font-size:12px;font-weight:500;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:99px;padding:6px 13px;transition:background .15s,color .15s}
+.svp__tx b{font-family:var(--sans);font-weight:600;font-size:14px;line-height:1.4}
+.svp__tx span{color:var(--muted);font-size:14px;line-height:1.4;margin-top:1px}
+.svp__p{font-family:var(--sans);font-size:14px;font-weight:400;white-space:nowrap}
+.svp__btn{font-family:var(--sans);font-size:14px;font-weight:500;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:99px;padding:6px 13px;transition:background .15s,color .15s}
 .svp:hover .svp__btn{background:#fff;color:var(--ink)}
-.svp--call .svp__p{color:var(--green,#607D00)}
 #pricing.anchor{display:block;position:relative;top:-80px}
 @media (max-width:520px){
   .svp{gap:10px}
@@ -106,9 +121,7 @@
 /* hero still: keep the chess table in frame on phones */
 @media (max-width:640px){ .hero__img{ object-position:52% 50% } }
 .footer .dot{ background:var(--maroon) }
-/* a row with no revenue keeps the column but stays empty */
-.wrow__fig:empty{ align-self:stretch; border-right-color:transparent }
-@media (max-width:560px){ .wrow__fig:empty{ display:none } }
+
 
 /* 2026-11-18: hero buttons sit on the baseline of the text block, not mid-block */
 @media (min-width:641px){ .hero__content--split{ align-items:flex-end } }
