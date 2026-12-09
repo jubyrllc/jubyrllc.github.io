@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DJ &amp; Host Login — Margolis</title>
+<title>DJ &amp; Host Login · Margolis</title>
 <meta name="description" content="Log in to manage your lineup, flyer, and ticket link for your Margolis nights.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="assets/jubyr-icon.png">
@@ -43,7 +43,7 @@
 <div class="frame">
   <header>
     <nav class="nav" aria-label="Main">
-      <a class="nav__logo" href="/" aria-label="Jubyr LLC — home"><img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" width="97" height="30"></a>
+      <a class="nav__logo" href="/" aria-label="Jubyr LLC home"><img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" width="97" height="30"></a>
       <ul class="nav__links mono">
         <li><a href="https://margolis.events/host-a-public-event.html">Host an event</a></li>
       </ul>
@@ -214,7 +214,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__bottom">
-      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis DJ &amp; host login &mdash; Jubyr LLC</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis DJ &amp; host login · Jubyr LLC</span>
       <span class="footer__legal">&copy; 2026 Jubyr LLC &middot; <a href="mailto:ruby@margolisphilly.com" style="color:inherit">ruby@margolisphilly.com</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; <a href="/terms" style="color:inherit">Terms</a></span>
     </div>
   </div>
@@ -331,7 +331,7 @@
     if(DEMO) return demoApi(payload);
     const r = await fetch(AUTH_URL, {method:"POST", body: JSON.stringify(payload)});
     const out = await r.json().catch(()=>({}));
-    if(!r.ok) throw (out.error || "Something went wrong — try again.");
+    if(!r.ok) throw (out.error || "Something went wrong. Try again.");
     return out;
   }
 
@@ -427,7 +427,7 @@
       } else {
         await sendCode(email);
       }
-    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
+    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection."); }
     btnLoginEl.disabled = false; btnLoginEl.innerHTML = btnLabel(usePw ? "Log in" : "Send me a code");
   });
 
@@ -446,13 +446,13 @@
         TOKEN = out.token; localStorage.setItem("margolis-dj-token", TOKEN);
         afterAuth(out.account);
       }
-    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
+    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection."); }
     btn.disabled = false; btn.innerHTML = btnLabel("Log in");
   });
   document.getElementById("loginCode").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); document.getElementById("btnCode").click(); } });
   document.getElementById("codeResend").addEventListener("click", async e=>{
     e.preventDefault(); clearErr();
-    try{ await sendCode(codeIdent); }catch(err){ showErr(typeof err==="string"?err:"Couldn't reach the server — check your connection."); }
+    try{ await sendCode(codeIdent); }catch(err){ showErr(typeof err==="string"?err:"Couldn't reach the server. Check your connection."); }
   });
   document.getElementById("codeBack").addEventListener("click", e=>{ e.preventDefault(); showStep("stepLogin"); });
 
@@ -467,7 +467,7 @@
     try{
       const out = await api({action:"setPassword", token: TOKEN, newPassword: p1});
       afterAuth(out.account);
-    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
+    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection."); }
     btn.disabled = false; btn.textContent = "Save password >";
   });
 
@@ -503,7 +503,7 @@
       /* Residencies are assigned by Ruby by hand (2026-10-28), so a
          profile save goes straight on to the dashboard. */
       afterAuth(out.account);
-    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
+    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection."); }
     btn.disabled = false; btn.textContent = "Save profile >";
   });
 
@@ -541,7 +541,7 @@
       const out = await api({action:"signup", firstName, lastName, name, email, phone, type:signupType, password:p1, contactConsent: wantsMarketing ? "Yes, I agree" : ""});
       TOKEN = out.token; localStorage.setItem("margolis-dj-token", TOKEN);
       afterAuth(out.account);   // routes into the profile step
-    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection."); }
+    }catch(e){ showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection."); }
     btn.disabled = false; btn.innerHTML = `Create my account <span class="arw" aria-hidden="true">&gt;</span>`;
   });
 

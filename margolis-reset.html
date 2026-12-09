@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reset Your Password — Margolis</title>
+<title>Reset Your Password · Margolis</title>
 <meta name="description" content="Set a new password for your Margolis account.">
 <meta name="robots" content="noindex, nofollow">
 <!-- A reset link is a credential in a query string. Sending no referrer
@@ -60,7 +60,7 @@
 <div class="frame">
   <header>
     <nav class="nav" aria-label="Main">
-      <a class="nav__logo" href="/" aria-label="Jubyr LLC — home"><img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" width="97" height="30"></a>
+      <a class="nav__logo" href="/" aria-label="Jubyr LLC home"><img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" width="97" height="30"></a>
       <ul class="nav__links mono">
         <li><a href="https://margolis.events/host-a-public-event.html">Host an event</a></li>
       </ul>
@@ -82,7 +82,7 @@
       <div class="ft-intro sechead">
         <span class="ft-eyebrow">Margolis &middot; Your account</span>
         <h2>Reset your password.</h2>
-        <p class="ft-sub">The same account whether you come here as a guest or run nights with us &mdash; one password for both.</p>
+        <p class="ft-sub">The same account whether you come here as a guest or run nights with us: one password for both.</p>
       </div>
 
       <p class="dj-err ft-err" id="err"></p>
@@ -154,7 +154,7 @@
         <form id="stepSet" class="ft-col" style="padding:0" hidden>
           <div class="ft-card">
             <div class="ft-head"><h3 class="rs-head">Choose a new password</h3></div>
-            <p class="dj-note">Once you save it, the old one stops working everywhere &mdash; here and on margolis.events.</p>
+            <p class="dj-note">Once you save it, the old one stops working everywhere, here and on margolis.events.</p>
             <div class="ifield" id="setEmailRow" hidden><label>Email <span class="req">*</span></label><input type="email" id="setEmail" autocomplete="email" placeholder="you@email.com" data-req></div>
             <div class="ifield"><label>New password <span class="req">*</span></label><input type="password" id="pw1" autocomplete="new-password" placeholder="At least 8 characters" data-req></div>
             <div class="ifield"><label>Confirm password <span class="req">*</span></label><input type="password" id="pw2" autocomplete="new-password" data-req></div>
@@ -204,7 +204,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__bottom">
-      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis account &mdash; Jubyr LLC</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis account · Jubyr LLC</span>
       <span class="footer__legal">&copy; 2026 Jubyr LLC &middot; <a href="mailto:ruby@margolisphilly.com" style="color:inherit">ruby@margolisphilly.com</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; <a href="/terms" style="color:inherit">Terms</a></span>
     </div>
   </div>
@@ -254,7 +254,7 @@
     const t = await r.text();
     let out = null;
     try{ out = JSON.parse(t); }catch(e){}
-    if(!r.ok || !out || out.error) throw new Error((out && out.error) || "Something went wrong — try again in a moment.");
+    if(!r.ok || !out || out.error) throw new Error((out && out.error) || "Something went wrong. Try again in a moment.");
     return out;
   }
 
@@ -276,7 +276,7 @@
       /* The endpoint answers identically whether or not the account
          exists, so it can't be used to probe for one. This copy has to
          match that, or it leaks what the API refuses to. */
-      ok("If that email has an account, a reset link is on its way. It's good for two hours — check your spam folder if it doesn't land.");
+      ok("If that email has an account, a reset link is on its way. It's good for two hours. Check your spam folder if it doesn't land.");
     }catch(e){ err(e.message); }
     btn.disabled = false;
   });
@@ -330,7 +330,7 @@
         note.textContent = "You're signed in. Open the profile icon in the top corner of margolis.events any time.";
       } else {
         cta.href = DO_KEY ? "/margolis-login" + DO_Q : "/margolis-dashboard";
-        note.textContent = "You're signed in — straight through to your nights.";
+        note.textContent = "You're signed in. Straight through to your nights.";
       }
     }catch(e){
       err(e.message);
@@ -441,7 +441,7 @@
     api({action:"peekReset", resetToken}).then(out => {
       if(out.setup){
         isSetup = true;
-        document.title = "Your Profile — Margolis";
+        document.title = "Your Profile · Margolis";
         document.querySelector('.sechead h2').textContent = "Your Margolis profile.";
         document.querySelector('.sechead p').textContent = "Where you run your nights with us.";
         document.querySelector('#stepSet h3').textContent = "Your email and password";
@@ -460,7 +460,7 @@
         /* Already set up, or past 7 days. The deal stays one click away;
            the sign-up button turns into Log in. */
         linkUsed = true;
-        document.title = "Your Profile — Margolis";
+        document.title = "Your Profile · Margolis";
         document.querySelector('.sechead h2').textContent = "Your Margolis profile.";
         document.querySelector('.sechead p').textContent = "Where you run your nights with us.";
         document.getElementById('btnSkip').firstChild.textContent = "Log in ";

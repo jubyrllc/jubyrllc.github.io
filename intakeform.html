@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Client Intake — Jubyr LLC</title>
+<title>Client Intake · Jubyr LLC</title>
 <script src="assets/js/analytics.js?v=bad9abd2"></script>
-<meta name="description" content="The deep-dive intake form Jubyr LLC sends after a first consultation. Goals, audience, history, budget, fears, and taste — everything needed to build the right plan.">
+<meta name="description" content="The deep-dive intake form Jubyr LLC sends after a first consultation. Goals, audience, history, budget, fears, and taste: everything needed to build the right plan.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="assets/jubyr-icon.png">
 <link rel="apple-touch-icon" href="assets/jubyr-icon.png">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/forms-tix.css?v=d3899d16">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jubyr LLC">
-<meta property="og:title" content="Client Intake — Jubyr LLC">
+<meta property="og:title" content="Client Intake · Jubyr LLC">
 <meta property="og:description" content="The deep-dive intake form Jubyr LLC sends after a first consultation.">
 <meta property="og:url" content="https://jubyr.com/intakeform">
 <meta property="og:image" content="https://jubyr.com/assets/og-default.jpg?v=2">
@@ -113,7 +113,7 @@
     <div class="mfoot__top">
       <div class="mfoot__brand">
         <img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" class="mfoot__logo">
-        <p>An experience design studio. We help organizations shape how people feel &mdash; before, during, and after every interaction.</p>
+        <p>Ruby Johnston&rsquo;s event and hospitality studio in Philadelphia.</p>
       </div>
       <div class="mfoot__col">
         <h5>Explore</h5>
@@ -140,7 +140,7 @@
     </div>
     <p data-text-join hidden></p>
     <div class="mfoot__bottom">
-      <span class="status"><span class="dot" aria-hidden="true"></span> Now booking &mdash; consulting &amp; productions</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Now booking: consulting &amp; productions</span>
       <span class="mfoot__legal">&copy; 2026 Jubyr LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/sms">SMS</a></span>
     </div>
   </div>
@@ -171,7 +171,7 @@
   const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e || "").trim());
   const phoneDigits = p => String(p || "").replace(/\D/g, "");
   const phoneOk = p => phoneDigits(p).length === 10;
-  const ranAny = () => !is("doneBefore", "No — this would be the first");
+  const ranAny = () => !is("doneBefore", "No, this would be the first");
   const ticketedAny = () => !is("ticketed", "No");
 
   const STEPS = [
@@ -234,7 +234,7 @@
       {key:"venueStatus", label:"Venue situation", type:"radio", options:[
         "Locked in","In negotiation","Shortlisted a few","No idea yet","I need help finding one","I own/run the venue"]},
       {key:"venueDetails", label:"Which venue, and what's its capacity?", type:"text", when:()=>!is("venueStatus","No idea yet") && !is("venueStatus","I need help finding one")},
-      {key:"expectedAttendance", label:"How many people do you expect through the door?", type:"text", help:"A number or a range. Be realistic, not hopeful — I'll ask for the hopeful one later."},
+      {key:"expectedAttendance", label:"How many people do you expect through the door?", type:"text", help:"A number or a range. Be realistic, not hopeful. I'll ask for the hopeful one later."},
       {key:"hardDeadlines", label:"Hard deadlines I need to know about", type:"textarea", help:"Announcement dates, lease terms, grant reporting, a birthday, a season, anything fixed."}
     ]},
 
@@ -251,10 +251,10 @@
         "Revenue","Attendance & growth","Brand awareness","Community building","Fundraising",
         "Launching something new","Retention & loyalty","Cultural credibility","Filling a slow night",
         "Building an email/text list","Attracting sponsors","Press coverage","Recruiting talent","Proving a concept"]},
-      {key:"successNumbers", label:"Put numbers on it.", type:"textarea", help:"Attendance, revenue, bar spend, signups, followers, repeat rate — whatever you actually track. Targets and current numbers both."},
+      {key:"successNumbers", label:"Put numbers on it.", type:"textarea", help:"Attendance, revenue, bar spend, signups, followers, repeat rate, whatever you actually track. Targets and current numbers both."},
       {key:"howMeasured", label:"How will you know? Who checks, and when?", type:"textarea", help:"If nobody currently checks, say that. It's common and it's fixable."},
       {key:"oneThingRight", label:"What is the ONE thing that absolutely cannot go wrong?", type:"textarea", required:true},
-      {key:"failureLooks", label:"What would make you call it a failure — even if the room was full?", type:"textarea"},
+      {key:"failureLooks", label:"What would make you call it a failure, even if the room was full?", type:"textarea"},
       {key:"whyNow", label:"Why now? What changed?", type:"textarea", help:"Something made you go looking for help this month instead of last year."},
       {key:"twelveMonths", label:"Where do you want this in 12 months?", type:"textarea"},
       {key:"threeYears", label:"And in three years, if everything goes right?", type:"textarea"},
@@ -271,8 +271,8 @@
       {key:"__demo", label:"", type:"divider", text:"The demographics"},
       {key:"ageRanges", label:"Age ranges you draw (or want to)", type:"checks", options:["Under 21","21–24","25–29","30–34","35–44","45–54","55+","All over"]},
       {key:"genderSkew", label:"Gender skew", type:"radio", options:["Mostly women","Mostly men","Fairly even","Queer-leaning & mixed","Don't track it"]},
-      {key:"geography", label:"Where do they come from?", type:"text", help:"Neighborhoods, suburbs, other cities. Be specific — 'South Philly and Fishtown' tells me more than 'Philadelphia'."},
-      {key:"audienceIdentity", label:"What scenes, subcultures, or industries are they part of?", type:"textarea", help:"Music, art, tech, service industry, students, professionals, a diaspora, a sport — whatever is actually true."},
+      {key:"geography", label:"Where do they come from?", type:"text", help:"Neighborhoods, suburbs, other cities. Be specific. 'South Philly and Fishtown' tells me more than 'Philadelphia'."},
+      {key:"audienceIdentity", label:"What scenes, subcultures, or industries are they part of?", type:"textarea", help:"Music, art, tech, service industry, students, professionals, a diaspora, a sport, whatever is actually true."},
       {key:"spendLevel", label:"What will they comfortably spend on a night out?", type:"radio", options:["Free events only","Under $20","$20–40","$40–75","$75–150","$150+","Varies wildly"]},
       {key:"howTheyHear", label:"How do they find out about your events?", type:"checks", options:[
         "Instagram","TikTok","Word of mouth","Email list","Text list","Flyers & posters","Press",
@@ -288,25 +288,25 @@
       sub: "",
       fields: [
       {key:"doneBefore", label:"Have you run events before?", type:"radio", required:true, options:[
-        "Yes — many","Yes — a handful","Yes — one","No — this would be the first"]},
+        "Yes, many","Yes, a handful","Yes, one","No, this would be the first"]},
       {key:"pastEvents", label:"Walk me through what you've run.", type:"textarea", when:ranAny, help:"What, where, when, roughly how many people. A list is fine."},
       {key:"typicalNumbers", label:"Typical attendance, best night, worst night", type:"textarea", when:ranAny, help:"Numbers, not feelings. e.g. 'usually 120, best was 300, worst was 40.'"},
-      {key:"typicalRevenue", label:"And what those nights typically brought in", type:"textarea", when:ranAny, help:"Door, bar, F&B, merch — however you count it. Rough is fine."},
-      {key:"bestNight", label:"Describe the best night you've ever had.", type:"textarea", when:ranAny, required:false, help:"What made it work? Be specific — the answer usually contains the whole strategy."},
+      {key:"typicalRevenue", label:"And what those nights typically brought in", type:"textarea", when:ranAny, help:"Door, bar, F&B, merch, however you count it. Rough is fine."},
+      {key:"bestNight", label:"Describe the best night you've ever had.", type:"textarea", when:ranAny, required:false, help:"What made it work? Be specific. The answer usually contains the whole strategy."},
       {key:"worstNight", label:"Now the worst one.", type:"textarea", when:ranAny, help:"What went wrong, and what did you decide afterward?"},
       {key:"whatWorked", label:"What have you tried that clearly worked?", type:"textarea", when:ranAny},
       {key:"whatFlopped", label:"What have you tried that clearly didn't?", type:"textarea", when:ranAny},
       {key:"abandoned", label:"Anything you started and quietly dropped?", type:"textarea", when:ranAny, help:"And why you dropped it."},
-      {key:"firstTimeWorries", label:"You haven't run one before — what's making you start now?", type:"textarea", when:()=>!ranAny()},
+      {key:"firstTimeWorries", label:"You haven't run one before. What's making you start now?", type:"textarea", when:()=>!ranAny()},
       {key:"__ops", label:"", type:"divider", text:"How you run today"},
-      {key:"currentTeam", label:"Who's involved now, and what do they own?", type:"textarea", help:"Including the unofficial help — the friend who always does the door, the cousin who films."},
+      {key:"currentTeam", label:"Who's involved now, and what do they own?", type:"textarea", help:"Including the unofficial help: the friend who always does the door, the cousin who films."},
       {key:"vendorsUsed", label:"Vendors, venues, and partners you already work with", type:"textarea"},
       {key:"toolsUsed", label:"What tools are you running on?", type:"checks", options:[
         "Eventbrite","DICE","Posh","Resident Advisor","Square","Tock","Toast","Google Sheets","Notion",
         "Airtable","Mailchimp","Canva","Instagram DMs","Paper and memory","Nothing formal","Something else"]},
       {key:"toolsOther", label:"Anything else in the stack", type:"text"},
       {key:"documentation", label:"How much of this is written down?", type:"radio", options:[
-        "Everything's documented","Some of it","Almost none — it's in my head"]},
+        "Everything's documented","Some of it","Almost none, it's in my head"]},
       {key:"dataHave", label:"What data do you already have that I could look at?", type:"textarea", help:"Past ticket reports, POS exports, guest lists, email stats, photos. Even messy is useful."}
     ]},
 
@@ -317,7 +317,7 @@
       fields: [
       {key:"eventBudget", label:"Budget for the event(s) themselves", type:"select", options:[
         "Under $1,000","$1,000–5,000","$5,000–15,000","$15,000–50,000","$50,000–150,000","Over $150,000","Not set yet"]},
-      {key:"consultingBudget", label:"Budget for consulting — my side of it", type:"select", options:[
+      {key:"consultingBudget", label:"Budget for consulting (my side of it)", type:"select", options:[
         "Under $1,000","$1,000–2,500","$2,500–5,000","$5,000–10,000","$10,000–25,000","Over $25,000","I'd like a recommendation"]},
       {key:"budgetNotes", label:"Anything to add about those numbers", type:"textarea", help:"If the budget is soft, or depends on something, say so here."},
       {key:"fundingSource", label:"Where does the money come from?", type:"checks", options:[
@@ -326,7 +326,7 @@
       {key:"revenueModel", label:"How does this make money?", type:"textarea", help:"Walk me through it. If it doesn't need to make money, say what it needs to do instead."},
       {key:"ticketed", label:"Is it ticketed?", type:"radio", options:["Yes","No","Not decided"]},
       {key:"ticketPrice", label:"Ticket price, or the price you're considering", type:"text", when:ticketedAny},
-      {key:"breakEven", label:"What's your break-even?", type:"text", when:ticketedAny, help:"Heads through the door, or dollars. If you don't know it, write 'don't know' — that's an answer too."},
+      {key:"breakEven", label:"What's your break-even?", type:"text", when:ticketedAny, help:"Heads through the door, or dollars. If you don't know it, write 'don't know'. That's an answer too."},
       {key:"typicalMargin", label:"What do you usually clear on a night?", type:"text", when:ranAny},
       {key:"biggestCost", label:"What's your biggest line item?", type:"text", help:"Talent, venue, security, production, marketing…"},
       {key:"costPain", label:"Where do you suspect you're overpaying?", type:"textarea"},
@@ -335,7 +335,7 @@
       {key:"__terms", label:"", type:"divider", text:"Working terms"},
       {key:"whoSigns", label:"Who approves spending?", type:"text", help:"If it's you, just say you."},
       {key:"payPreference", label:"How would you want to pay me?", type:"checks", options:[
-        "Hourly","Flat project fee","Monthly retainer","Per event","Revenue share","Not sure — advise me"]},
+        "Hourly","Flat project fee","Monthly retainer","Per event","Revenue share","Not sure, advise me"]},
       {key:"decisionTimeline", label:"When do you need to decide?", type:"select", options:[
         "Immediately","Within two weeks","This month","This quarter","Just exploring for now"]},
       {key:"moneyTruth", label:"Anything about the money that's awkward to say out loud?", type:"textarea", help:"Debt, a bad quarter, a partner who doesn't know, a grant that might not renew. I've heard all of it, and it always comes out eventually."}
@@ -346,7 +346,7 @@
       sub: "",
       fields: [
       {key:"biggestFear", label:"What's your biggest fear about this project?", type:"textarea", required:true},
-      {key:"keepsYouUp", label:"What keeps you up at night about it — even if it sounds irrational?", type:"textarea"},
+      {key:"keepsYouUp", label:"What keeps you up at night about it, even if it sounds irrational?", type:"textarea"},
       {key:"afraidIllSay", label:"What are you afraid I'm going to tell you?", type:"textarea"},
       {key:"emptyRoom", label:"Picture it going badly. What does that look like?", type:"textarea", help:"Half-empty room? A fight? A bad review? Losing money? Name the specific nightmare."},
       {key:"pastBadExperience", label:"Have you worked with a consultant, planner, promoter, or agency before?", type:"textarea", help:"What did they get right, and what went wrong? I want to avoid repeating it."},
@@ -373,7 +373,7 @@
       {key:"neverDo", label:"Things you'd never do, even if they worked", type:"textarea"},
       {key:"wantToSee", label:"What do you wish existed in your city that doesn't?", type:"textarea", required:true},
       {key:"__refs", label:"", type:"divider", text:"References"},
-      {key:"admire", label:"Events, venues, or brands you admire", type:"textarea", help:"Anywhere in the world. And say WHY — that's the useful half."},
+      {key:"admire", label:"Events, venues, or brands you admire", type:"textarea", help:"Anywhere in the world. And say WHY. That's the useful half."},
       {key:"admireLocal", label:"And locally?", type:"text"},
       {key:"competitors", label:"Who are you competing with for the same crowd on the same night?", type:"textarea"},
       {key:"differentiator", label:"Why would someone pick you over them?", type:"textarea", help:"If you don't have a good answer yet, say so. Finding one is often the job."},
@@ -394,7 +394,7 @@
       sub: "",
       fields: [
       {key:"involvement", label:"How involved do you want me?", type:"radio", options:[
-        "Take it off my plate entirely","Work alongside me","Advise — I'll execute","Audit & recommendations only"]},
+        "Take it off my plate entirely","Work alongside me","Advise, and I'll execute","Audit & recommendations only"]},
       {key:"ownVsAdvise", label:"What would you want me to own outright, versus just weigh in on?", type:"textarea"},
       {key:"commCadence", label:"How often should we talk?", type:"radio", options:[
         "Daily","A few times a week","Weekly check-in","Every other week","Monthly","As needed"]},
@@ -406,7 +406,7 @@
       {key:"accessGiven", label:"What could you give me access to?", type:"checks", options:[
         "Ticketing dashboard","Social accounts","Email platform","POS / financials","Venue contacts",
         "Vendor contracts","Past event data","Your team","Nothing yet"]},
-      {key:"howYouDecide", label:"How do you make decisions?", type:"textarea", help:"Gut, data, consensus, whoever asks last? No wrong answer — I just need to know how to bring you options."},
+      {key:"howYouDecide", label:"How do you make decisions?", type:"textarea", help:"Gut, data, consensus, whoever asks last? No wrong answer. I just need to know how to bring you options."},
       {key:"feedbackStyle", label:"How do you want feedback delivered?", type:"radio", options:[
         "Blunt","Direct but warm","Gently","Give me options, not opinions"]},
       {key:"dealBreaker", label:"What would make you fire me?", type:"textarea"},

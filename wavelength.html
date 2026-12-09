@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wavelength — Jubyr LLC</title>
+<title>Wavelength · Jubyr LLC</title>
 <script src="assets/js/analytics.js?v=bad9abd2"></script>
 <meta name="description" content="We're on the same wavelength. Drop your info to stay in the loop for future gatherings of genuine folks.">
 <meta name="robots" content="noindex, nofollow">
@@ -19,7 +19,7 @@
 <script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/32214a4fe6b97ad520b643c6d/0e9c3508eead05fac799ff222.js");</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jubyr LLC">
-<meta property="og:title" content="Wavelength — Jubyr LLC">
+<meta property="og:title" content="Wavelength · Jubyr LLC">
 <meta property="og:description" content="We're on the same wavelength. Drop your info to stay in the loop for future gatherings of genuine folks.">
 <meta property="og:url" content="https://jubyr.com/wavelength">
 <meta property="og:image" content="https://jubyr.com/assets/og-default.jpg?v=2">
@@ -98,7 +98,7 @@
             We&rsquo;re on the same wavelength. If you&rsquo;d like to stay in the
             loop for future gatherings of genuine folks, just drop your info.
           </p>
-          <p class="gflag__nospam">No spam&mdash;just an invite when cool shit happens.</p>
+          <p class="gflag__nospam">No spam, just an invite when cool shit happens.</p>
           <button class="signup__btn" id="wl-join" type="button">Join</button>
         </div>
 
@@ -109,7 +109,7 @@
               <div class="ft-intro">
                 <span class="ft-eyebrow">Wavelength</span>
                 <h1>Thank you for being you.</h1>
-                <p class="ft-sub">No spam &mdash; just an invite when cool shit happens.</p>
+                <p class="ft-sub">No spam, just an invite when cool shit happens.</p>
               </div>
               <form id="wl-form" class="ft-col" style="padding:0" novalidate>
                 <div class="ft-card">
@@ -159,7 +159,7 @@
     <div class="mfoot__top">
       <div class="mfoot__brand">
         <img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" class="mfoot__logo">
-        <p>An experience design studio. We help organizations shape how people feel &mdash; before, during, and after every interaction.</p>
+        <p>Ruby Johnston&rsquo;s event and hospitality studio in Philadelphia.</p>
       </div>
       <div class="mfoot__col">
         <h5>Explore</h5>
@@ -186,7 +186,7 @@
     </div>
     <p data-text-join hidden></p>
     <div class="mfoot__bottom">
-      <span class="status"><span class="dot" aria-hidden="true"></span> Now booking &mdash; consulting &amp; productions</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Now booking: consulting &amp; productions</span>
       <span class="mfoot__legal">&copy; 2026 Jubyr LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/sms">SMS</a></span>
     </div>
   </div>
@@ -294,7 +294,7 @@
           showError(msg);
         }
       } catch (err) {
-        showError('We couldn’t reach the list right now — please try again in a minute.');
+        showError('We couldn’t reach the list right now. Please try again in a minute.');
       }
     } else {
       // Fallback until Mailchimp is configured: send the signup by email.
@@ -305,7 +305,7 @@
         'Instagram: ' + (data.INSTAGRAM ? '@' + data.INSTAGRAM : '—') + '\n' +
         'Message: ' + (data.MESSAGE || '—');
       window.location.href = 'mailto:ruby@jubyr.com?subject=' +
-        encodeURIComponent('Wavelength registry — ' + data.FNAME + ' ' + data.LNAME) +
+        encodeURIComponent('Wavelength registry: ' + data.FNAME + ' ' + data.LNAME) +
         '&body=' + encodeURIComponent(body);
       setTimeout(() => { window.location.href = '/thank-you-wavelength'; }, 1200);
     }

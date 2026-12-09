@@ -105,7 +105,6 @@
   .pc__th{flex-basis:68px;height:68px}
   .pc__btn{padding:6px 12px}
 }
-.offers__fine{max-width:var(--maxw);margin:14px auto 0;padding:0 var(--gutter);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
 /* founder photo sits a bit higher in the 4:5 frame */
 .about__frame img{object-position:center 25%}

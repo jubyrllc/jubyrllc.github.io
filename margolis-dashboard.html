@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Nights — Margolis</title>
+<title>Your Nights · Margolis</title>
 <meta name="description" content="Manage your lineup, flyer, and ticket link for every night you play at Margolis.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="assets/jubyr-icon.png">
@@ -356,7 +356,7 @@
 <div class="frame">
   <header>
     <nav class="nav" aria-label="Main">
-      <a class="nav__logo" href="/" aria-label="Jubyr LLC — home"><img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" width="97" height="30"></a>
+      <a class="nav__logo" href="/" aria-label="Jubyr LLC home"><img src="assets/jubyr-logo.png?v=2" alt="Jubyr LLC" width="97" height="30"></a>
       <ul class="nav__links mono">
         <li><a href="https://margolis.events/host-a-public-event.html">Host an event</a></li>
       </ul>
@@ -374,7 +374,7 @@
       <div class="sechead sechead--photo sechead--band" style="background-image: linear-gradient(rgba(12,12,12,0.12), rgba(12,12,12,0.3)), url('assets/media/margolis/photo-25.jpg')">
         <span class="tag" id="secTag">DJs &amp; hosts</span>
         <h2 id="secTitle">Your nights.</h2>
-        <p id="secSub">Lineup, flyer, and ticket link &mdash; one place per event.</p>
+        <p id="secSub">Lineup, flyer, and ticket link: one place per event.</p>
       </div>
 
       <div class="mg-pad djd-wrap" style="padding-top:28px;padding-bottom:44px;">
@@ -400,7 +400,7 @@
         <div id="hostView">
         <div class="djd-w9 djd-w9--warn" id="approvalBox" hidden>
           <strong>Your account is awaiting Margolis review.</strong> You can finish your profile
-          now — everything goes live the moment you're approved.
+          now. Everything goes live the moment you're approved.
         </div>
         <!-- Only what is still owed shows up here (Ruby, 2026-11-04): a part
              of the profile disappears once it is done, and at 100% the whole
@@ -435,7 +435,7 @@
               <div class="ft-head">The event</div>
               <div class="ifield" id="dreqPartyWrap" hidden><label>Same party as&hellip;</label>
                 <select id="dreqParty"><option value="new">A new party</option></select>
-                <p class="help">Picks up the name, description, times, food plan, and admission model from that night &mdash; still yours to change below.</p>
+                <p class="help">Picks up the name, description, times, food plan, and admission model from that night. Still yours to change below.</p>
               </div>
               <div class="ifield"><label>Event name <span class="req">*</span></label>
                 <input type="text" id="dreqName" data-req placeholder="e.g. Kingspy Rhythm Nation"></div>
@@ -495,20 +495,20 @@
     <button type="button" class="mgmodal__close" data-presale-close aria-label="Close">&times;</button>
     <span class="mgmodal__kicker">The presale, in full</span>
     <h3 id="presaleModalTitle">Why we sell entry before your promo is ready.</h3>
-    <p>Guests who love Margolis commit early &mdash; often before a night&rsquo;s
+    <p>Guests who love Margolis commit early, often before a night&rsquo;s
     lineup, flyer, or ticket link exists. Without a presale, those guests drift
     to other plans and the night loses them for good. The $20 presale simply
     holds them for your event while your promo comes together, so neither you
     nor the venue loses potential guests while we wait.</p>
     <p><strong>It never touches your money.</strong> You keep 100% of your
     ticket sales and door sales, always. The presale ends the moment your
-    lineup, flyer, and ticket link are approved &mdash; from then on every
+    lineup, flyer, and ticket link are approved. From then on every
     guest is sent to your link. Presale guests are venue-loyal turnout added
     on top of your crowd, not taken out of it.</p>
-    <p><strong>Need a night without presale?</strong> For parties catered to
-    strict demographics &mdash; LGBTQ-only nights, guaranteed sell-outs (with
-    proof), private events, and similar &mdash; DJs and hosts may request that
-    no presale run for their night. Margolis reserves the right to deny the
+    <p><strong>Need a night without presale?</strong> DJs and hosts may ask
+    that no presale run for their night. This is for LGBTQ-only nights and other
+    parties catered to strict demographics, guaranteed sell-outs (with
+    proof), private events, and similar. Margolis reserves the right to deny the
     request within reason. Ask by replying to your confirmation email or
     writing <a href="mailto:ruby@margolisphilly.com">ruby@margolisphilly.com</a>.</p>
   </div>
@@ -604,7 +604,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__bottom">
-      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis DJ &amp; host dashboard &mdash; Jubyr LLC</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis DJ &amp; host dashboard · Jubyr LLC</span>
       <span class="footer__legal">&copy; 2026 Jubyr LLC &middot; <a href="mailto:ruby@margolisphilly.com" style="color:inherit">ruby@margolisphilly.com</a></span>
     </div>
   </div>
@@ -714,13 +714,13 @@
         h += c.list.map(g => `<div class="door__row">
           <b>${esc(g.name)}</b>
           <span class="door__meta">${g.couches} couch${g.couches===1?"":"es"} &middot; ${g.guests} guest${g.guests===1?"":"s"}${g.eta?` &middot; arriving ${esc(g.eta)}`:""}${g.member?" &middot; member":""}${g.checkedIn?` &middot; ${g.checkedIn} in`:""}</span>
-          ${g.held?`<span class="door__party">Still at the payment screen &mdash; this one can still fall through.</span>`:""}
+          ${g.held?`<span class="door__party">Still at the payment screen. This one can still fall through.</span>`:""}
         </div>`).join("");
       }
       /* Couches belong to the DATE, not the listing: six couches serve
          whatever is on that night. Said here so nobody reads another
          party's couch as their own booking. */
-      if((c.list||[]).length) h += `<p class="door__note">The six couches are the room's, not this event's &mdash; on a night with two things on, both share them.</p>`;
+      if((c.list||[]).length) h += `<p class="door__note">The six couches are the room's, not this event's. On a night with two things on, both share them.</p>`;
       return h || `<div class="door__sect">Nothing booked for this night yet</div>`;
     }
   };
@@ -1020,7 +1020,7 @@
     const r = await fetch(url, {method:"POST", body: JSON.stringify(Object.assign({token: TOKEN}, payload, extra))});
     const out = await r.json().catch(()=>({}));
     if(r.status===401){ localStorage.removeItem("margolis-dj-token"); location.href="/margolis-login"; throw "auth"; }
-    if(!r.ok) throw (out.error || "Something went wrong — try again.");
+    if(!r.ok) throw (out.error || "Something went wrong. Try again.");
     return out;
   }
 
@@ -1123,7 +1123,7 @@
       const input = document.getElementById("w9File");
       const file = input.files && input.files[0];
       if(!file) return showErr("Pick your completed W9 file first.");
-      if(file.size > 10*1024*1024) return showErr("That file is over 10 MB — please compress it.");
+      if(file.size > 10*1024*1024) return showErr("That file is over 10 MB. Please compress it.");
       const btn = document.getElementById("w9Upload");
       btn.disabled = true; btn.textContent = "Uploading…";
       try{
@@ -1132,7 +1132,7 @@
         clearErr(); renderW9(out.account); renderProfilePanel(out.account);
       }catch(e){
         btn.disabled = false; btn.innerHTML = `Upload my W9 <span class="arw" aria-hidden="true">&gt;</span>`;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     });
   }
@@ -1296,8 +1296,8 @@
         ${editing?`<ul class="djd-check">${items.filter(([done])=>!done || profileEditMode).map(([done,label])=>`<li class="${done?"done":""}"><span class="mk">${done?ICO.check:"&#8226;"}</span>${label}</li>`).join("")}</ul>`:""}
         ${claim?`<p class="djd-note" style="margin:0 0 4px"><strong>Residency:</strong> ${
           claim.status==="locked"
-            ? `${esc(claim.title)} — <span style="color:var(--green)">locked in</span>`
-            : `${esc(claim.title)} — under review${p<100?" (complete your profile to lock it)":""}`}</p>`:""}
+            ? `${esc(claim.title)}: <span style="color:var(--green)">locked in</span>`
+            : `${esc(claim.title)}: under review${p<100?" (complete your profile to lock it)":""}`}</p>`:""}
         ${profileEditMode?`<div class="djd-task ft ft-card" data-gate>
           <h4 class="ft-head">Account</h4>
           <div class="ft-kv"><span>Email</span><span>${esc(account.email||"")}</span></div>
@@ -1468,7 +1468,7 @@
         document.getElementById("ppAcctMsg").textContent = "Phone saved.";
       }catch(e){
         savePhoneBtn.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     });
     /* Password change = the existing reset email, so a borrowed
@@ -1481,7 +1481,7 @@
         document.getElementById("ppAcctMsg").textContent = `Link sent to ${account.email}.`;
       }catch(e){
         resetPwBtn.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     });
     const saveStageBtn = document.getElementById("ppSaveStage");
@@ -1495,7 +1495,7 @@
         clearErr(); renderProfilePanel(out.account);
       }catch(e){
         saveStageBtn.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     });
     const savePayoutBtn = document.getElementById("ppSavePayout");
@@ -1518,7 +1518,7 @@
         clearErr(); renderProfilePanel(out.account);
       }catch(e){
         ackBtn.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     });
     const signBtn = document.getElementById("ppSignAgreements");
@@ -1624,8 +1624,8 @@
     catch(e){ return d; }
   }
   function statusLine(part, rejectedMsg){
-    if(part.status==="approved") return `<p class="evt__status" style="color:#3F6B21">Approved — you're set here.</p>`;
-    if(part.status==="pending") return `<p class="evt__status" style="color:#8A6400">Submitted — waiting on Margolis to review.</p>`;
+    if(part.status==="approved") return `<p class="evt__status" style="color:#3F6B21">Approved, you're set here.</p>`;
+    if(part.status==="pending") return `<p class="evt__status" style="color:#8A6400">Submitted, waiting on Margolis to review.</p>`;
     if(part.status==="rejected") return `<p class="evt__status" style="color:#A03A2E">${rejectedMsg} Resubmit below.</p>`;
     return "";
   }
@@ -1656,7 +1656,7 @@
         ${!archived && ev.offer ? `<a class="evt__offer" href="${esc(ev.offer.url)}" target="_blank" rel="noopener">${ev.offer.state==="details"?"Add details":"Add card"} &rarr;</a><span class="evt__date" style="width:100%">${ev.offer.state==="details"?"Not booked yet: add your event details, agree to the":"Details in. Add a card on file to book it:"} $${esc(money(ev.offer.minimum))} bar minimum${ev.offer.holdUntil?` · held until ${esc(new Date(ev.offer.holdUntil).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}`:""}</span>` : ""}
         ${archived?"":`<div class="door" data-door-for="${esc(k)}">${DOOR.chips(ev.door)}${ev.guestContacts && DOOR.any(ev.door)?`<button type="button" class="door__more" data-door="${esc(k)}" data-i="${i}">${doorOpen.has(k)?"Hide contacts":"Guest contacts"}</button>`:""}</div>
         <div class="door__list" data-door-list="${esc(k)}">${doorOpen.has(k)?(doorData[k]?guestContactList(doorData[k]):`<div class="door__sect">Loading&hellip;</div>`):""}</div>`}
-        ${s.fullyApproved?`<div class="evt__ok" style="width:100%">${s.ticketLink.noPresale?"All approved. No presale: door only.":"All approved — the presale is off and guests go straight to your ticket link."}</div>`:""}
+        ${s.fullyApproved?`<div class="evt__ok" style="width:100%">${s.ticketLink.noPresale?"All approved. No presale: door only.":"All approved. The presale is off and guests go straight to your ticket link."}</div>`:""}
         ${(s.payout||[]).map(p=> p.reason
           ? `<div class="evt__ok" style="width:100%">${p.netSales?`Net bar sales: $${esc(money(p.netSales))} · `:""}No check this time: ${esc(p.reason==="bar_minimum"?"bar minimum not met":p.reason==="no_agreement"?"no payout agreement":p.reason)}${p.shortfall!=null?` · short $${esc(money(p.shortfall))} of the $${esc(money(p.minimum))} minimum`:""}${p.owed?` · owed $${esc(money(p.owed))}`:""}</div>`
           : `<div class="evt__ok" style="width:100%">Net bar sales: $${esc(money(p.netSales))} · ${esc(p.percent)}% · Your check: $${esc(money(p.totalPay))}${p.balanceApplied?` (after $${esc(money(p.balanceApplied))} toward your balance)`:""} · ${p.paid?"paid":"pending"}</div>`
@@ -1710,9 +1710,9 @@
           <p class="evt__status">Co-hosts see the night and its sales.</p>
           ${partnerNote[keyOf(ev)]?`<p class="evt__status">${esc(partnerNote[keyOf(ev)])}</p>`:""}
           ${(s.partners||[]).length?`<p class="evt__status"><strong>On this night:</strong> ${(s.partners||[]).map(p=>esc(p.name)+(p.instagram?` (@${esc(p.instagram)})`:"")).join(", ")}</p>`:""}
-          ${s.solo?`<div class="evt__collapse"><span class="lbl">No co-host — solo night</span><button type="button" class="djd-readmore" data-solo-undo="1" data-i="${i}">Actually, add one</button></div>`:`
+          ${s.solo?`<div class="evt__collapse"><span class="lbl">No co-host, solo night</span><button type="button" class="djd-readmore" data-solo-undo="1" data-i="${i}">Actually, add one</button></div>`:`
           <label class="ft-check" style="margin:0 0 12px">
-            <input type="checkbox" data-f="soloCheck"><span>No co-host for this night — I'm running it solo.</span>
+            <input type="checkbox" data-f="soloCheck"><span>No co-host for this night, I'm running it solo.</span>
           </label>
           <div class="intake__nav" style="margin-bottom:20px"><button type="button" class="btn btn--ghost" data-save="solo" data-i="${i}">Confirm solo night</button></div>
           <div class="ifield"><label>Invite link</label>
@@ -1879,15 +1879,15 @@
         </div>
         <div class="evt__body" style="display:block">
           <ul class="djd-check">
-            ${r.dates.map(d=>`<li class="${d.status==="approved"?"done":""}"><span class="mk">${d.status==="approved"?ICO.check:d.status==="declined"?ICO.x:"&#8226;"}</span>${esc(d.date)} &mdash; ${dreqStatusPill(d.status)}</li>`).join("")}
+            ${r.dates.map(d=>`<li class="${d.status==="approved"?"done":""}"><span class="mk">${d.status==="approved"?ICO.check:d.status==="declined"?ICO.x:"&#8226;"}</span>${esc(d.date)} · ${dreqStatusPill(d.status)}</li>`).join("")}
           </ul>
         </div>
       </div>`).join("");
   }
   const DREQ_VENUE_NOTES = {
-    "Margolis (inside)": "Standard Margolis booking policies apply — the minimum and payout you already see on this page.",
+    "Margolis (inside)": "Standard Margolis booking policies apply. The minimum and payout you already see on this page.",
     "The Patio": "All Patio events must conclude by 9 PM, and the minimum is based on the day of the week rather than the time slot.",
-    "Fabrika": "Fabrika runs on a separate partner agreement — approving a date starts that process, and no promotion can begin until the agreement is signed.",
+    "Fabrika": "Fabrika runs on a separate partner agreement. Approving a date starts that process, and no promotion can begin until the agreement is signed.",
   };
   function updateDreqVenueNote(){
     const checked = document.querySelector('input[name="dreqVenue"]:checked');
@@ -1963,7 +1963,7 @@
         document.getElementById("dateReqBox").open = false;
       }catch(e){
         btn.disabled = false; btn.textContent = orig;
-        if(e!=="auth") errEl2.textContent = typeof e==="string"?e:"Couldn't reach the server — check your connection.";
+        if(e!=="auth") errEl2.textContent = typeof e==="string"?e:"Couldn't reach the server. Check your connection.";
         return;
       }
       btn.disabled = false; btn.textContent = orig;
@@ -2083,7 +2083,7 @@
         setTimeout(()=>{ b.textContent = label; b.disabled = false; }, 1600);
       }catch(e){
         b.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     }));
     c.querySelectorAll("[data-solo-undo]").forEach(b=>b.addEventListener("click", async ()=>{
@@ -2096,7 +2096,7 @@
         render();
       }catch(e){
         b.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
     }));
   }
@@ -2182,7 +2182,7 @@
         openCards.add(keyOf(ev)); activeTab[keyOf(ev)] = "listing"; render();
       }catch(e){
         btn.disabled = false; btn.innerHTML = orig;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
       return;
     }
@@ -2212,7 +2212,7 @@
         openCards.add(k); activeTab[k] = "guests"; render();
       }catch(e){
         btn.disabled = false;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
       return;
     }
@@ -2241,7 +2241,7 @@
         render();
       }catch(e){
         btn.disabled = false; btn.innerHTML = orig;
-        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+        if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
       }
       return;
     }
@@ -2256,7 +2256,7 @@
         catch(e){ return showErr("That file isn't an image we can read. Send a JPG or PNG."); }
         if(!file) return;
       }
-      if(file.size > 10*1024*1024) return showErr("That file is over 10 MB — please compress it.");
+      if(file.size > 10*1024*1024) return showErr("That file is over 10 MB. Please compress it.");
       btn.disabled = true; btn.textContent = "Uploading…";
       try{
         const b64 = await readFileB64(file);
@@ -2274,7 +2274,7 @@
       render();
     }catch(e){
       btn.disabled = false; btn.innerHTML = orig;
-      if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server — check your connection.");
+      if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't reach the server. Check your connection.");
     }
   }
 
@@ -2569,7 +2569,7 @@
         bar.innerHTML = `<span class="va-bar__tag">View as</span><span><strong>${esc(who || me.account.email)}</strong> sees this. Read only.</span><a href="${location.pathname}">Exit</a>`;
         bar.hidden = false;
         document.body.classList.add("djd-viewas");
-        document.title = "View as " + (me.account.name || "host") + " — Margolis";
+        document.title = "View as " + (me.account.name || "host") + " · Margolis";
         /* The photo call answers for the signed-in account only, so the
            avatar stays an initial here rather than showing her face. */
         const av = document.getElementById("djdAvatar"); av.hidden = false; av.textContent = avatarInitial(me.account.name);
@@ -2610,7 +2610,7 @@
       renderPayHistory();
     }catch(e){
       if(e!=="auth" && VIEW_AS) document.getElementById("content").innerHTML = `<p class="djd-note" style="margin-top:20px">${esc(typeof e==="string" ? e : "Couldn't load that view.")} <a href="${location.pathname}">Back to your dashboard</a></p>`;
-      else if(e!=="auth") document.getElementById("content").innerHTML = `<p class="djd-note" style="margin-top:20px">Couldn't load your nights — refresh, or email <a href="mailto:ruby@margolisphilly.com">ruby@margolisphilly.com</a>.</p>`;
+      else if(e!=="auth") document.getElementById("content").innerHTML = `<p class="djd-note" style="margin-top:20px">Couldn't load your nights. Refresh, or email <a href="mailto:ruby@margolisphilly.com">ruby@margolisphilly.com</a>.</p>`;
     }
   })();
 </script>
@@ -2733,7 +2733,7 @@
     try{
       r = await fetch(MGR_URL, {method:"POST", body: JSON.stringify(Object.assign({token: TOKEN, mgrToken: mgrTok()}, payload))});
     }catch(netErr){
-      throw "Couldn't reach jubyr.tools at all — the request was blocked or the connection failed (" +
+      throw "Couldn't reach jubyr.tools at all. The request was blocked or the connection failed (" +
             (netErr && netErr.message ? netErr.message : "no detail") + ").";
     }
     if(r.status === 401){
@@ -2748,7 +2748,7 @@
        "Something went wrong" is the same string for a bad action, a
        fatal and a dead network, which makes the one screenshot Ruby
        sends back worth nothing. */
-    if(!r.ok) throw ((out.error || ("Something went wrong (HTTP " + r.status + ") — try again.")) +
+    if(!r.ok) throw ((out.error || ("Something went wrong (HTTP " + r.status + "). Try again.")) +
                      (out.where ? "  [" + out.where + "]" : ""));
     return out;
   }
@@ -2992,7 +2992,7 @@
         ${a.claimReminderCount?`<br>Claim reminder sent <b>${a.claimReminderCount}&times;</b>, last ${esc(fmtWhen(a.claimReminderAt))}`:""}
         ${a.claimedResidency?`<br>Claimed: <b>${esc(a.claimedResidency.title)}</b>`:""}
       </div>
-      ${a.mustSetPassword?`<div class="mgr-banner" style="margin-top:12px">This account has never been signed into, so nothing they owe you can come through it &mdash; and no payout should go out until it is claimed. A reminder emails them a fresh one-click link, good for 7 days.</div>`:""}
+      ${a.mustSetPassword?`<div class="mgr-banner" style="margin-top:12px">This account has never been signed into, so nothing they owe you can come through it, and no payout should go out until it is claimed. A reminder emails them a fresh one-click link, good for 7 days.</div>`:""}
       <div class="mgr-acts">
         ${!a.approved?`<button class="mgr-btn" data-act="acct" data-id="${esc(a.id)}" data-decision="approve">Approve account</button>
           <button class="mgr-btn mgr-btn--bad" data-act="acct" data-id="${esc(a.id)}" data-decision="reject">Reject</button>`:""}
@@ -3682,7 +3682,7 @@
       <label class="res-check"><input type="checkbox" data-res-pushtitle="1"> …and rename the calendar events to match</label>
       <p class="mgr-meta">Updates ${what.join(" and ")}, covering all ${r.editions} night${r.editions===1?"":"s"}.
       ${distinct.length > 1
-        ? `<strong>Careful:</strong> this group covers ${distinct.length} different calendar titles — ${distinct.map(esc).join(", ")} — so all of them get rewritten. If one of those is a separate event, unmerge it first.`
+        ? `<strong>Careful:</strong> this group covers ${distinct.length} different calendar titles (${distinct.map(esc).join(", ")}), so all of them get rewritten. If one of those is a separate event, unmerge it first.`
         : `Only nights titled “${esc(distinct[0] || r.title)}” are touched.`}</p>
     </div>`;
   }
@@ -3697,7 +3697,7 @@
     if(!sug.length) return "";
     return `<details class="mgr-fold" data-fold="ressug"><summary>Possible duplicates (${sug.length})</summary>
       <div class="mgr-card">
-        <div class="mgr-meta">These titles look like the same party under two names. Nothing is merged until you say so — a separate title stays a separate residency, which is what keeps a DJ's other events out of their residency.</div>
+        <div class="mgr-meta">These titles look like the same party under two names. Nothing is merged until you say so. A separate title stays a separate residency, which is what keeps a DJ's other events out of their residency.</div>
         ${sug.map(function(x){
           return `<div class="mgr-part"><div class="mgr-part__head">
             <span class="mgr-label">${esc(x.from)}</span>
@@ -3755,13 +3755,13 @@
     return `<details class="mgr-fold" data-fold="resbig" open><summary>Which of these fill the room (${live.length})${flagged?` &middot; ${flagged} set to open the balcony`:""}</summary>
       <div class="mgr-card">
         <div class="mgr-meta">Busiest first, by orders a night on the nights each ran alone. Rounds rung, not people.
-          Tick the ones the main floor can't hold &mdash; stays off margolis.events.</div>
+          Tick the ones the main floor can't hold. They stay off margolis.events.</div>
         ${live.map(r => `<div class="mgr-part"><div class="mgr-part__head">
             <span class="mgr-label">${esc(r.title)}</span>
             <span class="mgr-meta">${r.size.ordersAvg}/night &middot; peak ${r.size.bestOrders} &middot; ${r.size.soloNights} night${r.size.soloNights===1?"":"s"} counted</span>
           </div>
           <div class="mgr-acts">
-            <button class="mgr-btn ${r.balcony?"":"mgr-btn--ghost"}" data-act="resbalcony" data-key="${esc(r.key)}">${r.balcony?"&uarr; Balcony &mdash; on":"Needs the balcony"}</button>
+            <button class="mgr-btn ${r.balcony?"":"mgr-btn--ghost"}" data-act="resbalcony" data-key="${esc(r.key)}">${r.balcony?"&uarr; Balcony on":"Needs the balcony"}</button>
           </div></div>`).join("")}
       </div></details>`;
   }
@@ -3790,7 +3790,7 @@
       <div class="mgr-field">
         <label>Host profile</label>
         <select data-res-field="accountId">
-          <option value="">${linked?"— unlink —":"— nobody linked —"}</option>
+          <option value="">${linked?"Unlink":"Nobody linked"}</option>
           ${people.map(p=>`<option value="${esc(p.id)}"${p.id===linked?" selected":""}>${esc(p.name)}${p.instagram?" · "+esc(p.instagram):""}</option>`).join("")}
         </select>
         <p class="mgr-meta">Linking reads the name and Instagram straight off their profile from then on. If they fix their handle, the website fixes itself. Leave it unlinked to type a host by hand below.</p>
@@ -3824,10 +3824,10 @@
         ${resSizeLine(r)}
         <div class="mgr-field">
           <label>Note for you and the floor${r.note?` <span class="mgr-chip">written</span>`:""}</label>
-          <textarea rows="3" data-res-field="note" placeholder="Anything the night needs known in advance — which editions went over, who to call.">${esc(r.note||"")}</textarea>
+          <textarea rows="3" data-res-field="note" placeholder="Anything the night needs known in advance: which editions went over, who to call.">${esc(r.note||"")}</textarea>
         </div>
         <div class="mgr-acts">
-          <button class="mgr-btn ${r.balcony?"":"mgr-btn--ghost"}" data-act="resbalcony" data-key="${esc(r.key)}" type="button">${r.balcony?"&uarr; Balcony — on":"Needs the balcony"}</button>
+          <button class="mgr-btn ${r.balcony?"":"mgr-btn--ghost"}" data-act="resbalcony" data-key="${esc(r.key)}" type="button">${r.balcony?"&uarr; Balcony on":"Needs the balcony"}</button>
         </div>
         <p class="mgr-meta">${r.balcony ? "Upstairs bar opens for this one." : "For a party the main floor can't hold."}</p>
       </div>
@@ -3842,7 +3842,7 @@
       </div>
       ${msg?`<p class="mgr-meta">${esc(msg)}</p>`:""}
       ${r.manual?`<p class="mgr-meta">Added by hand, so its dates were typed rather than read from the calendar.</p>`
-                :`<p class="mgr-meta">Comes from the calendar, so its dates and edition count follow it. To take it off the site, hide it — deleting it means deleting it from Google Calendar.</p>`}
+                :`<p class="mgr-meta">Comes from the calendar, so its dates and edition count follow it. To take it off the site, hide it. Deleting it means deleting it from Google Calendar.</p>`}
     </div>`;
   }
 
@@ -3859,7 +3859,7 @@
     const p = M.windPlan;
     return `<details class="mgr-fold" data-fold="wind"><summary>Stop all events from a date</summary>
       <div class="mgr-card mgr-card--flag">
-        <div class="mgr-meta">Puts an end date on every repeating Margolis night and deletes any one-off on or after the date you pick. <strong>Everything before it is left exactly as it is</strong> — 2026 stays, and so does the residencies archive built on it.
+        <div class="mgr-meta">Puts an end date on every repeating Margolis night and deletes any one-off on or after the date you pick. <strong>Everything before it is left exactly as it is</strong>. 2026 stays, and so does the residencies archive built on it.
         <br><br>Margolis Events only. The Patio and Fabrika are read-only on this login, and most of Fabrika's future nights belong to other people, so neither is touched.</div>
         <div class="mgr-field"><label>Stop everything from</label>
           <input type="date" id="windFrom" value="${esc(M.windFrom)}"></div>
@@ -3869,8 +3869,8 @@
             <div class="mgr-label">${p.applied ? "What was done" : "What would go"}</div>
             <p class="mgr-meta">${p.series.length} repeating night${p.series.length===1?"":"s"} would be given an end date, ${p.singles.length} one-off${p.singles.length===1?"":"s"} deleted. ${p.nights} calendar night${p.nights===1?"":"s"} disappear from ${esc(p.from)} onward.</p>
             <ul class="wind-list">
-              ${p.series.map(x=>`<li>${esc(x.title)} <span class="mgr-meta">— repeating, ${x.nights} night${x.nights===1?"":"s"} after the cut${x.ok===false?` · <strong>failed: ${esc(x.error||"")}</strong>`:x.ok?" · done":""}</span></li>`).join("")}
-              ${p.singles.map(x=>`<li>${esc(x.title)} <span class="mgr-meta">— one-off on ${esc(x.date)}${x.ok===false?" · <strong>failed</strong>":x.ok?" · deleted":""}</span></li>`).join("")}
+              ${p.series.map(x=>`<li>${esc(x.title)} <span class="mgr-meta">· repeating, ${x.nights} night${x.nights===1?"":"s"} after the cut${x.ok===false?` · <strong>failed: ${esc(x.error||"")}</strong>`:x.ok?" · done":""}</span></li>`).join("")}
+              ${p.singles.map(x=>`<li>${esc(x.title)} <span class="mgr-meta">· one-off on ${esc(x.date)}${x.ok===false?" · <strong>failed</strong>":x.ok?" · deleted":""}</span></li>`).join("")}
             </ul>
             ${p.applied ? `<p class="mgr-meta"><strong>Done.</strong> ${p.seriesOk}/${p.series.length} series ended, ${p.singlesOk}/${p.singles.length} one-offs deleted.</p>` : `
               <div class="mgr-field"><label>Type STOP EVENTS to confirm</label>
@@ -4016,7 +4016,7 @@
         <h3 style="margin-top:8px">${esc(a.name||"Untitled")}</h3>
         <div class="mgr-meta">${esc(a.host||"")}${a.instagram?` &middot; <a class="mgr-link" href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a>`:""}
           ${a.email?` &middot; <a class="mgr-link" href="mailto:${esc(a.email)}">${esc(a.email)}</a>`:""}${a.phone?` &middot; ${esc(a.phone)}`:""}</div>
-        ${(a.rivals||[]).length?`<p class="mgr-meta" style="margin-top:6px"><b>Also applying for these nights:</b> ${a.rivals.map(r=>esc(r.name)).join(", ")}. Confirming one leaves the others pending &mdash; decline them yourself.</p>`:""}
+        ${(a.rivals||[]).length?`<p class="mgr-meta" style="margin-top:6px"><b>Also applying for these nights:</b> ${a.rivals.map(r=>esc(r.name)).join(", ")}. Confirming one leaves the others pending. Decline them yourself.</p>`:""}
         ${open ? `
           ${(a.details||[]).map(([k,v])=>`<p class="mgr-meta" style="margin-top:6px"><b>${esc(k)}:</b> ${
             /^https?:\/\//.test(v)?`<a class="mgr-link" href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</p>`).join("")}
@@ -4108,14 +4108,14 @@
     h += windDownBlock();
     h += `<details class="mgr-fold" data-fold="resadd"><summary>Add a residency that isn't on the calendar</summary>
       <div class="mgr-card">
-        <div class="mgr-meta">For a party the Margolis calendar doesn't carry — a Patio or Fabrika night, say, since those calendars are shared free/busy and everything on them arrives titled "Busy". Its dates are typed, so they won't follow the calendar afterwards.</div>
+        <div class="mgr-meta">For a party the Margolis calendar doesn't carry, a Patio or Fabrika night, say, since those calendars are shared free/busy and everything on them arrives titled "Busy". Its dates are typed, so they won't follow the calendar afterwards.</div>
         <div class="mgr-field"><label>Name</label><input id="resAddTitle" type="text"></div>
         <div class="mgr-row2">
           <div class="mgr-field"><label>Doors open</label><input id="resAddStart" type="text" placeholder="9:00 PM"></div>
           <div class="mgr-field"><label>Ends</label><input id="resAddEnd" type="text" placeholder="2:00 AM"></div>
         </div>
         <div class="mgr-field"><label>Dates, one per line (YYYY-MM-DD)</label><textarea id="resAddDates" rows="4" placeholder="2027-01-09&#10;2027-02-13"></textarea>
-        <p class="mgr-meta">At least two — one date is a one-off, not a residency.</p></div>
+        <p class="mgr-meta">At least two. One date is a one-off, not a residency.</p></div>
         <div class="mgr-acts"><button class="mgr-btn" data-act="resadd">Add it</button></div>
         <p class="mgr-meta" id="resAddMsg"></p>
       </div></details>`;
@@ -4268,7 +4268,7 @@
     const waiting = nights.filter(n=>!n.missing.length && n.waiting.length);
     const ready = nights.filter(n=>!n.missing.length && !n.waiting.length);
     let html = `<p class="djd-note" style="margin-bottom:16px">Every confirmed public night in the next 60 days, whether or not
-      the host has uploaded anything &mdash; including the ones with nothing on file at all, which are the ones that need you.</p>`;
+      the host has uploaded anything: including the ones with nothing on file at all, which are the ones that need you.</p>`;
     if(short.length) html += `<div class="mgr-sect">Still short something &middot; ${short.length}</div>` + short.map(nightCard).join("");
     if(waiting.length) html += `<div class="mgr-sect">All sent, waiting on your review &middot; ${waiting.length}</div>` + waiting.map(nightCard).join("");
     if(ready.length) html += `<details class="mgr-fold" data-fold="ready"><summary>Done and approved (${ready.length})</summary><div style="padding:8px 0">${ready.map(nightCard).join("")}</div></details>`;
@@ -4538,7 +4538,7 @@
     M.tab = tab;
     view.innerHTML = tabsBar() + `<div class="mgr-empty">Loading&hellip;</div>`;
     try{ await ensureData(); render(); }
-    catch(e){ if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't load that — try again."); }
+    catch(e){ if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't load that. Try again."); }
   }
 
   /* ---------- one click handler for the whole view ---------- */
@@ -4676,12 +4676,12 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
         const mailEl = card.querySelector("[data-resapp-email]");
         const a = (M.resApps||[]).find(x => x.id === id);
         if(decision === "confirm" && a){
-          if(!confirm(`Confirm ${a.name} on the ${a.slotWords.toLowerCase()} — ${a.dateCount} night${a.dateCount===1?"":"s"} in ${M.resAppYear}?\n\nThis publishes them to margolis.events.`)) return;
+          if(!confirm(`Confirm ${a.name} on the ${a.slotWords.toLowerCase()}, ${a.dateCount} night${a.dateCount===1?"":"s"} in ${M.resAppYear}?\n\nThis publishes them to margolis.events.`)) return;
         }
         if(decision === "decline" && a && !confirm(`Decline ${a.name}?`)) return;
         if(decision === "accept" && a && a.counterTerms){
           const t = a.counterTerms;
-          if(!confirm(`${a.name} accepted ${t.slotWords} — ${t.dateCount} night${t.dateCount===1?"":"s"}, ${t.hoursWords}?\n\nThis confirms them on those terms.`)) return;
+          if(!confirm(`${a.name} accepted ${t.slotWords}, ${t.dateCount} night${t.dateCount===1?"":"s"}, ${t.hoursWords}?\n\nThis confirms them on those terms.`)) return;
         }
         if(decision === "rebook" && a && !confirm(`Move ${a.name} to Rebook?${mailEl && mailEl.checked ? "\n\nThey get an email saying you want them on another night." : ""}`)) return;
         const ctr = decision === "counter" ? (M.resAppCtr||{})[id] : null;
@@ -4700,7 +4700,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
             out.skipped ? `${out.skipped} taken night${out.skipped===1?"":"s"} left out.` : "",
             out.publishNote || "",
             (out.released && out.released.length) ? "Hold released: " + out.released.join(", ") + "." : "",
-            (mailEl && mailEl.checked) ? (out.emailed ? "Host emailed." : "The email did NOT go — tell them yourself.") : "No email sent.",
+            (mailEl && mailEl.checked) ? (out.emailed ? "Host emailed." : "The email did NOT go. Tell them yourself.") : "No email sent.",
           ].filter(Boolean).join(" ");
           M.resAppOpen = null;
           render();
@@ -4840,7 +4840,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
       }
 
       if(act === "acct"){
-        if(btn.dataset.decision === "reject" && !confirm("Reject this account?\n\nIt is archived, not deleted — you can reconsider it later.")) return;
+        if(btn.dataset.decision === "reject" && !confirm("Reject this account?\n\nIt is archived, not deleted. You can reconsider it later.")) return;
         busy("Saving…");
         await mapi({action:"approveAccount", accountId:btn.dataset.id, decision:btn.dataset.decision});
         await loadAccounts();
@@ -4862,7 +4862,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
         const out = await mapi({action:"remindClaim", accountId:btn.dataset.id});
         await loadAccounts();
         render();
-        if(!out.sent) showErr("Nothing sent — that account looks claimed already.");
+        if(!out.sent) showErr("Nothing sent. That account looks claimed already.");
         return;
       }
 
@@ -4975,7 +4975,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
           render();
           showErr(`${out.added} check${out.added===1?"":"s"} imported. ${out.bound} profile${out.bound===1?"":"s"} picked up their history. Find them under Bookings → Payouts → Archived payroll.`);
           errEl.style.color = "";
-        }catch(e){ free("Import"); if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't import — try again."); }
+        }catch(e){ free("Import"); if(e!=="auth") showErr(typeof e==="string"?e:"Couldn't import. Try again."); }
         return;
       }
 
@@ -5052,7 +5052,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
         const p = (M.payees||[]).find(x=>x.key===key); if(!p) return;
         const d = payDraft(p);
         if(!d.email || !d.firstName || !d.lastName){
-          M.payeeMsg[key] = "A first name, a last name and an email — that is everything the login needs.";
+          M.payeeMsg[key] = "A first name, a last name and an email. That is everything the login needs.";
           render(); return;
         }
         if(!confirm(`Create a profile for ${d.firstName} ${d.lastName} and email the login to ${d.email}?\n\n${(p.stats.perf||{}).events||0} night${((p.stats.perf||{}).events||0)===1?"":"s"} will be waiting on their dashboard.`)) return;
@@ -5062,15 +5062,15 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
                                   email:d.email, phone:d.phone, instagram:d.instagram,
                                   payableTo:d.payableTo, residency:d.residency, type:d.type});
           M.payeeMsg[key] = out.isNew
-            ? `${out.account.name} has a profile — the login is on its way to ${out.account.email}, with ${out.history.checks} check${out.history.checks===1?"":"s"} already on it.`
-            : `${out.account.name} already had an account (${out.account.email}) — nothing was sent and nothing overwritten, but the history is now theirs.`;
+            ? `${out.account.name} has a profile. The login is on its way to ${out.account.email}, with ${out.history.checks} check${out.history.checks===1?"":"s"} already on it.`
+            : `${out.account.name} already had an account (${out.account.email}). Nothing was sent and nothing overwritten, but the history is now theirs.`;
           /* Say so when the residency did NOT attach, rather than
              letting her believe an assignment happened. */
           if(out.residency){
             M.payeeMsg[key] += out.residency.linked
               ? ` ${out.residency.title} is now credited to them.`
               : out.residency.reason === "taken"
-                ? ` ${out.residency.title} already has a host, so it was left alone — change it on the Residencies screen.`
+                ? ` ${out.residency.title} already has a host, so it was left alone. Change it on the Residencies screen.`
                 : ` ${out.residency.title} isn't a party on the calendar, so nothing was linked.`;
           }
           M.payeeOpen = null;
@@ -5113,8 +5113,8 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
         try{
           const out = await mapi(payload);
           M.inviteMsg = out.isNew
-            ? `${out.account.name} now has a profile — their login is on the way to ${out.account.email}.`
-            : `${out.account.name} already had an account (${out.account.email}) — nothing was sent, nothing overwritten.`;
+            ? `${out.account.name} now has a profile. Their login is on the way to ${out.account.email}.`
+            : `${out.account.name} already had an account (${out.account.email}). Nothing was sent, nothing overwritten.`;
           /* Repaint from the server rather than patching the list in
              place: the new account has to appear in the roster (and in
              the unclaimed banner) or she will invite them twice. */
@@ -5129,7 +5129,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
         return;
       }
     }catch(e){
-      if(e!=="auth") showErr(typeof e==="string" ? e : "Couldn't save that — try again.");
+      if(e!=="auth") showErr(typeof e==="string" ? e : "Couldn't save that. Try again.");
       try{ btn.disabled = false; }catch(_){}
     }
   });
@@ -5166,7 +5166,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
     document.getElementById("secTitle").textContent = manager ? "The DJ desk." : "Your nights.";
     document.getElementById("secSub").textContent = manager
       ? "Approvals, the nights that still owe you something, and everyone who plays here."
-      : "Lineup, flyer, and ticket link — one place per event.";
+      : "Lineup, flyer, and ticket link: one place per event.";
     localStorage.setItem("margolis-mgr-view", which);
     window.scrollTo({top:0, behavior:"instant"});
   }
@@ -5223,7 +5223,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
       await reload();
       startDoorPoll();
     }catch(e){
-      if(e!=="auth") showErr(typeof e==="string" ? e : "Couldn't load the manager view — refresh and try again.");
+      if(e!=="auth") showErr(typeof e==="string" ? e : "Couldn't load the manager view. Refresh and try again.");
     }
   };
 })();
