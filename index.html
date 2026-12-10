@@ -299,6 +299,47 @@ html body .allwork__cards section.fts--cards > .ft > .ft__media{flex:1 1 auto!im
 html body .allwork__cards section.fts--cards > .ft > .ft__media{position:relative!important}
 html body .allwork__cards section.fts--cards > .ft > .ft__media > img,html body .allwork__cards section.fts--cards > .ft > .ft__media > video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
 html body section[aria-label="Daily Desk"] .ft__media > img{object-position:center 55%!important}
+html body #services .v4__grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+html body #services .v4__grid .v4__tile{aspect-ratio:3/4!important}
+@media (max-width:860px){html body #services .v4__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+html body #services .v4__grid .v4__tile{aspect-ratio:4/5!important}}
+html body #services .v4__grid .v4__tile::after{background:linear-gradient(transparent 35%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.82))!important}
+html body #services .v4__grid .v4__tx{top:62%!important;bottom:auto!important;left:16px!important;right:16px!important;justify-content:flex-start!important;align-items:center!important;text-align:center!important;gap:6px!important}
+html body #services .v4__grid .v4__n{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #services .v4__grid .v4__l{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;line-height:1.4!important;opacity:.95}
+html body #services .v4__grid .v4__p{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-top:2px}
+@media (max-width:860px){html body #services .v4__grid .v4__tx{top:50%!important;left:8px!important;right:8px!important;gap:4px!important}
+html body #services .v4__grid .v4__l{font-size:12px!important}
+html body #services .v4__grid .v4__p{font-size:9px}}
+@media (max-width:860px){html body #services .v4__grid .v4__tile{aspect-ratio:3/4!important}
+html body #services .v4__grid .v4__tx{top:44%!important;left:6px!important;right:6px!important}
+html body #services .v4__grid .v4__n{font-size:8.5px!important;letter-spacing:.08em!important}
+html body #services .v4__grid .v4__t{font-size:13px!important;letter-spacing:.12em!important;white-space:nowrap}
+html body #services .v4__grid .v4__l{font-size:11.5px!important}}
+html body #services .v4__grid .v4__tx{position:absolute!important;top:58%!important;bottom:22px!important}
+html body #services .v4__grid .v4__l{font-size:13px!important;text-wrap:balance}
+html body #services .v4__grid .v4__p{margin-top:auto!important}
+@media (max-width:860px){html body #services .v4__grid .v4__tx{top:42%!important;bottom:12px!important}
+html body #services .v4__grid .v4__l{font-size:11.5px!important}}
+html body #services .v4__grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media (max-width:860px){html body #services .v4__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body #services .v4__grid .v4__tile[data-acc="brand"]{grid-column:1 / -1;aspect-ratio:3/2!important}}
+html body #services .v4__grid .v4__l{font-size:12px!important;font-weight:300!important;letter-spacing:.02em!important;opacity:.9}
+@media (max-width:860px){html body #services .v4__grid .v4__l{font-size:10.5px!important}}
+html body #services .v4__grid .v4__tx > *{flex-shrink:0!important}
+html body #services .v4__grid .v4__tx{top:54%!important}
+html body #services .v4__grid .v4__t{white-space:nowrap!important;font-size:clamp(11px,1.1vw,17px)!important;letter-spacing:.14em!important}
+@media (max-width:860px){html body #services .v4__grid .v4__tx{top:44%!important}html body #services .v4__grid .v4__t{font-size:13px!important}}
+@media (max-width:860px){html body #services .v4__grid .v4__tile{aspect-ratio:1/1!important}
+html body #services .v4__grid .v4__tile[data-acc="brand"]{aspect-ratio:2/1!important}
+html body #services .v4__grid .v4__tx{top:38%!important}
+html body #services .v4__grid .v4__tile[data-acc="brand"] .v4__tx{top:30%!important}}
+html body #services p.steps-line{margin-bottom:8px!important}
+html body #services p.svc-help{margin:0 0 24px;text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+html body #services p.svc-help a{color:#111;text-decoration:none;border-bottom:0}
+html body #services p.svc-help a:hover{color:#777}
+html body section#services p.svc-help,html body section#services p.svc-help a{font-family:var(--sans)!important;font-size:10px!important;letter-spacing:.18em!important;line-height:1.4!important;font-weight:400!important}
+html body section#services p.svc-help{margin:0 0 24px!important}
 </style>
 <style>
 /* ===== clean pass mockup (2026-12-09) =====
@@ -760,41 +801,86 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
     <div class="vwrap pl4__head">
       <h2>What you can hire Jubyr for.</h2>
       <p class="steps-line">Diagnose &middot; Strategize &middot; Build &middot; Launch + Train &middot; Measure + Adjust</p>
+      <p class="svc-help"><a href="/consultation">Not sure which? Book a free call &rarr;</a></p>
     </div>
     <div class="vwrap"><div class="v4__grid">
+      <button type="button" class="v4__tile" data-acc="brand" aria-expanded="false" aria-controls="brand">
+        <img src="assets/film-30.webp" alt="A guest in a green satin dress holding a coupe" loading="lazy">
+        <span class="v4__tx"><span class="v4__n">Brands</span><span class="v4__t">Launch the brand</span><span class="v4__l">Creative Direction&nbsp;&middot; Website&nbsp;&middot; Launch</span><span class="v4__p">from $1.5k</span></span>
+        <span class="v4__plus" aria-hidden="true">+</span>
+      </button>
       <button type="button" class="v4__tile" data-acc="fill" aria-expanded="false" aria-controls="fill">
         <img src="assets/bg-velvet.jpg" alt="Two guests laughing on a velvet couch among the plants" loading="lazy">
-        <span class="v4__tx"><span class="v4__n">01 &middot; For event hosts, DJs, promoters, brands</span><span class="v4__t">Fill the room</span><span class="v4__l">A strategy that fills the room. <b>from $900</b></span></span>
+        <span class="v4__tx"><span class="v4__n">Hosts &middot; DJs</span><span class="v4__t">Fill the room</span><span class="v4__l">Strategy&nbsp;&middot; Production&nbsp;&middot; Ticketing</span><span class="v4__p">from $900</span></span>
         <span class="v4__plus" aria-hidden="true">+</span>
       </button>
       <button type="button" class="v4__tile" data-acc="book" aria-expanded="false" aria-controls="book">
-        <img src="assets/film-15.webp" alt="A cocktail with a dried orange wheel on a stone table" loading="lazy">
-        <span class="v4__tx"><span class="v4__n">02 &middot; For venues, bars, restaurants</span><span class="v4__t">Book the room</span><span class="v4__l">Private events booked and paid online. <b>from $2k</b></span></span>
+        <img src="assets/bg-windows-night.jpg" alt="The tall windows of an empty room at night, plants on the sill" loading="lazy">
+        <span class="v4__tx"><span class="v4__n">Venues</span><span class="v4__t">Book the room</span><span class="v4__l">Packages&nbsp;&middot; Bookings&nbsp;&middot; Payments</span><span class="v4__p">from $2k</span></span>
         <span class="v4__plus" aria-hidden="true">+</span>
       </button>
       <button type="button" class="v4__tile" data-acc="run" aria-expanded="false" aria-controls="run">
         <img src="assets/film-34.webp" alt="Hands squeezing citrus over a rocks glass at the bar" loading="lazy">
-        <span class="v4__tx"><span class="v4__n">03 &middot; For managers, bartenders, floor teams</span><span class="v4__t">Run the room</span><span class="v4__l">Faster rings, smoother nights. <b>from $1k&nbsp;/&nbsp;mo</b></span></span>
+        <span class="v4__tx"><span class="v4__n">Owners</span><span class="v4__t">Run the room</span><span class="v4__l">Profit Audit&nbsp;&middot; POS&nbsp;&middot; Staff&nbsp;&middot; Sales Reports</span><span class="v4__p">from $3k</span></span>
         <span class="v4__plus" aria-hidden="true">+</span>
       </button>
-      <button type="button" class="v4__tile" data-acc="read" aria-expanded="false" aria-controls="read">
+      <button type="button" class="v4__tile" data-acc="soft" aria-expanded="false" aria-controls="soft">
         <img src="assets/film-10.jpg" alt="A guest in a cap holding a film camera by the fireplace" loading="lazy">
-        <span class="v4__tx"><span class="v4__n">04 &middot; For owners</span><span class="v4__t">Read the room</span><span class="v4__l">Track sales trends, COGS and ROI. <b>from $1k&nbsp;/&nbsp;mo</b></span></span>
+        <span class="v4__tx"><span class="v4__n">Any business</span><span class="v4__t">Build the software</span><span class="v4__l">Websites&nbsp;&middot; Booking&nbsp;&middot; POS&nbsp;&middot; Dashboards</span><span class="v4__p">from $2k</span></span>
         <span class="v4__plus" aria-hidden="true">+</span>
       </button>
     </div></div>
-    <div class="gxrow v4__panel" data-gx id="fill" hidden>
-      <div class="pn__h vwrap"><span class="v4__n">01 &middot; For event hosts, DJs, promoters, brands</span><h3>Fill the room</h3></div>
-      <div class="tiers"><button type="button" class="tier" data-dw="svc-plan" aria-haspopup="dialog"><span class="tier__k">Start</span><b class="tier__n">Event production plan</b><span class="tier__d">The plan. You run the night.</span><span class="tier__p">$1.5k</span></button><button type="button" class="tier tier--rec" data-dw="bun-fill" aria-haspopup="dialog"><span class="tier__k">Recommended</span><b class="tier__n">The plan + the night</b><span class="tier__d">The plan, and Ruby on site running it.</span><span class="tier__p">$2.4k</span></button><button type="button" class="tier" data-dw="svc-full" aria-haspopup="dialog"><span class="tier__k">Everything</span><b class="tier__n">Full event production</b><span class="tier__d">Branding, talent, bar, tickets, the night.</span><span class="tier__p">from $3k</span></button></div>
+    <div class="gxrow v4__panel" data-gx id="brand" hidden>
+      <div class="pn__h vwrap"><span class="v4__n">For brands + creative companies</span><h3>Launch the brand</h3></div>
       <div class="pn vwrap">
         <div class="pn__col">
-          <span class="pn__k">Or one piece</span>
-          <button type="button" class="pn__buy" data-dw="svc-full" aria-haspopup="dialog"><span><b>Full event production</b><span>Booking, talent, bar, staff and show night, start to finish.</span></span><span class="pn__pr">from $3k</span></button><button type="button" class="pn__buy" data-dw="svc-launch" aria-haspopup="dialog"><span><b>Party + residency launch</b><span>Ticket pricing, DJ + host deals, door split, 8-week promo.</span></span><span class="pn__pr">$1k</span></button><button type="button" class="pn__buy" data-dw="svc-plan" aria-haspopup="dialog"><span><b>Event production plan</b><span>Run of show, budget + break-even, vendors, staffing.</span></span><span class="pn__pr">$1.5k</span></button><button type="button" class="pn__buy" data-dw="svc-lead" aria-haspopup="dialog"><span><b>Day-of production lead</b><span>Ruby on site running the night, audit in 3 days.</span></span><span class="pn__pr">$900&nbsp;/&nbsp;night</span></button><button type="button" class="pn__buy" data-dw="svc-creative" aria-haspopup="dialog"><span><b>Creative direction</b><span>Event branding, one night or a series: mood board to website.</span></span><span class="pn__pr">$2k+</span></button>
+          <button type="button" class="pn__buy" data-dw="svc-strategy" aria-haspopup="dialog"><span><b>Strategy session</b><span>90 minutes and a written recap.</span></span><span class="pn__pr">$250</span></button><button type="button" class="pn__buy" data-dw="svc-plan" aria-haspopup="dialog"><span><b>Event plan + launch</b><span>The launch night: budget, ticketing, run of show, 8-week promo.</span></span><span class="pn__pr">$1.5k</span></button><button type="button" class="pn__buy" data-dw="svc-creative" aria-haspopup="dialog"><span><b>Creative direction</b><span>Brand, one launch or a series: mood board to website.</span></span><span class="pn__pr">$2k+</span></button>
+        <a class="pn__more" href="/event-production-philadelphia">More on launches &rarr;</a>
+        </div>
+        <div class="pn__col">
+          <span class="pn__k">Built for it</span>
+          <ul class="pn__tools"><li>Brand + mood board</li><li>Website</li><li>Social scheduler</li><li>Launch event</li></ul>
+        </div>
+      </div>
+      <div class="gxnav" hidden><button type="button" class="gxbtn" data-dir="-1" aria-label="Previous"></button><button type="button" class="gxbtn" data-dir="1" aria-label="Next"></button></div>
+      <div class="gxtrack" tabindex="0" aria-label="Launch the brand work, scroll sideways">
+        <a class="gx gx--web" href="https://gwgiphilly.com" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-gwgi.webp" alt="The Girls Who Get It home page" loading="lazy"></div>
+          <span class="gx__kind">Site</span>
+          <h3>gwgiphilly.com <span aria-hidden="true">&nearr;</span></h3>
+          <p>The series site: the lineup, tickets, ambassadors and the sponsor deck.</p>
+        </a>
+        <article class="gx">
+          <div class="gx__media"><img src="assets/pitch-part-of-me.webp" alt="The Part of Me pitch cover, a hand-drawn bird logo on torn paper" loading="lazy"></div><span class="gx__meta">Dinner party &middot; Margolis</span>
+          <span class="gx__out">3&times; the guests, and in the black</span>
+          <h3>Part of Me</h3>
+          <p>Pardon Me is a dinner party he hosts in his home for about 15 people. For Part of Me, a collab with Jubyr LLC, it moved to Margolis and attendance tripled. It made money where before he was paying out of pocket, and it showed Margolis could program more than a good party. <a class="link-arrow link-arrow--ink" href="assets/part-of-me-pitch.pdf" target="_blank" rel="noopener">Open the pitch <span aria-hidden="true">&rarr;</span></a></p>
+        </article>
+        <a class="gx gx--web" href="https://partofmephilly.com" target="_blank" rel="noopener">
+          <div class="gx__media"><img src="assets/web-part-of-me.webp" alt="The Part of Me home page with photos of the food and the room" loading="lazy"></div>
+          <span class="gx__kind">Site</span>
+          <h3>partofmephilly.com <span aria-hidden="true">&nearr;</span></h3>
+          <p>The story, the menu and tickets for Part of Me.</p>
+        </a>
+        <article class="gx">
+          <div class="gx__media"><img src="assets/film-30.webp" alt="A coupe glass held against a green satin dress" loading="lazy"></div><span class="gx__meta">Community &middot; Philadelphia</span>
+          <span class="gx__out">Not like-minded, like-souled</span>
+          <h3>Green Flag Project</h3>
+          <p>People who seem like genuine humans get a card that just says &ldquo;green flag.&rdquo; The QR code on the back puts them on a list of people with good energy, for intimate events and exclusive drops. The result: a list of beautiful people, not like-minded but like-souled.</p>
+        </article>
+      </div>
+      <span class="gxbar" aria-hidden="true"><i></i></span><span class="gxcount">1 / 4</span>
+    </div>
+    <div class="gxrow v4__panel" data-gx id="fill" hidden>
+      <div class="pn__h vwrap"><span class="v4__n">For event hosts, DJs, promoters</span><h3>Fill the room</h3></div>
+      <div class="pn vwrap">
+        <div class="pn__col">
+          <button type="button" class="pn__buy" data-dw="svc-lead" aria-haspopup="dialog"><span><b>Day-of production lead</b><span>Ruby on site running the night, audit in 3 days.</span></span><span class="pn__pr">$900&nbsp;/&nbsp;night</span></button><button type="button" class="pn__buy" data-dw="svc-plan" aria-haspopup="dialog"><span><b>Event plan + launch</b><span>Budget + break-even, ticket pricing, deals, run of show, 8-week promo.</span></span><span class="pn__pr">$1.5k</span></button><button type="button" class="pn__buy" data-dw="bun-fill" aria-haspopup="dialog"><span><b>The plan + the night</b><span>The plan, and Ruby on site running it.</span></span><span class="pn__pr">$2.4k</span></button><button type="button" class="pn__buy" data-dw="svc-full" aria-haspopup="dialog"><span><b>Full event production</b><span>Booking, talent, bar, staff and show night, start to finish.</span></span><span class="pn__pr">from $3k</span></button>
         <a class="pn__more" href="/event-production-philadelphia">More on event production &rarr;</a>
         </div>
         <div class="pn__col">
           <span class="pn__k">Built for it</span>
-          <ul class="pn__tools"><li>Websites</li><li>Guest Book + consent</li><li>Text blasts</li><li>Email campaigns</li><li>Social scheduler</li><li>DJ + host dashboards</li><li>Flyers + lineups</li><li>Audience Dept</li></ul>
+          <ul class="pn__tools"><li>Event site + tickets</li><li>Guest list + text blasts</li><li>Social scheduler</li><li>DJ + host dashboards</li></ul>
         </div>
       </div>
       <div class="gxnav" hidden><button type="button" class="gxbtn" data-dir="-1" aria-label="Previous"></button><button type="button" class="gxbtn" data-dir="1" aria-label="Next"></button></div>
@@ -851,17 +937,15 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <span class="gxbar" aria-hidden="true"><i></i></span><span class="gxcount">1 / 8</span>
     </div>
     <div class="gxrow v4__panel" data-gx id="book" hidden>
-      <div class="pn__h vwrap"><span class="v4__n">02 &middot; For venues, bars, restaurants</span><h3>Book the room</h3></div>
-      <div class="tiers"><button type="button" class="tier" data-dw="svc-strategy" aria-haspopup="dialog"><span class="tier__k">Start</span><b class="tier__n">Strategy session</b><span class="tier__d">90 minutes and a written recap.</span><span class="tier__p">$250</span></button><button type="button" class="tier tier--rec" data-dw="svc-venue" aria-haspopup="dialog"><span class="tier__k">Recommended</span><b class="tier__n">Venue strategy audit</b><span class="tier__d">Calendar, minimums, packages, a 90-day plan.</span><span class="tier__p">$2.5k</span></button><button type="button" class="tier" data-dw="bun-book" aria-haspopup="dialog"><span class="tier__k">Everything</span><b class="tier__n">Audit + booking system</b><span class="tier__d">The plan, and the system that takes the bookings.</span><span class="tier__p">from $4.5k</span></button></div>
+      <div class="pn__h vwrap"><span class="v4__n">For venues, bars, restaurants</span><h3>Book the room</h3></div>
       <div class="pn vwrap">
         <div class="pn__col">
-          <span class="pn__k">Or one piece</span>
-          <button type="button" class="pn__buy" data-dw="svc-booking" aria-haspopup="dialog"><span><b>Software design</b><span>Booking site, deposits, ordering, dashboards: built for how you work.</span></span><span class="pn__pr">from $2k</span></button><button type="button" class="pn__buy" data-dw="svc-venue" aria-haspopup="dialog"><span><b>Venue strategy audit</b><span>Calendar, bar minimums, private-event packages, 90-day plan.</span></span><span class="pn__pr">$2.5k</span></button>
+          <button type="button" class="pn__buy" data-dw="svc-strategy" aria-haspopup="dialog"><span><b>Strategy session</b><span>90 minutes and a written recap.</span></span><span class="pn__pr">$250</span></button><button type="button" class="pn__buy" data-dw="svc-booking" aria-haspopup="dialog"><span><b>Software design</b><span>Booking site, deposits, signed terms: built for how you work.</span></span><span class="pn__pr">from $2k</span></button><button type="button" class="pn__buy" data-dw="svc-venue" aria-haspopup="dialog"><span><b>Venue strategy audit</b><span>Calendar, minimums, packages, a 90-day plan.</span></span><span class="pn__pr">$2.5k</span></button><button type="button" class="pn__buy" data-dw="bun-book" aria-haspopup="dialog"><span><b>Audit + booking system</b><span>The plan, and the system that takes the bookings.</span></span><span class="pn__pr">from $4.5k</span></button>
         <a class="pn__more" href="/venue-software">More on venue software &rarr;</a>
         </div>
         <div class="pn__col">
           <span class="pn__k">Built for it</span>
-          <ul class="pn__tools"><li>Booking site</li><li>Deposits + cards on file</li><li>Signed terms</li><li>Bar minimum pricing</li><li>Per-guest pricing</li><li>Package picker</li><li>Tickets</li><li>Reservations + couches</li><li>Couch map</li><li>Residencies</li><li>Calendar + year plan</li><li>Event order sheets</li></ul>
+          <ul class="pn__tools"><li>Booking site + deposits</li><li>Packages + minimums</li><li>Tickets + couch map</li><li>Event order sheets</li></ul>
         </div>
       </div>
       <div class="gxnav" hidden><button type="button" class="gxbtn" data-dir="-1" aria-label="Previous"></button><button type="button" class="gxbtn" data-dir="1" aria-label="Next"></button></div>
@@ -903,17 +987,15 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <span class="gxbar" aria-hidden="true"><i></i></span><span class="gxcount">1 / 5</span>
     </div>
     <div class="gxrow v4__panel" data-gx id="run" hidden>
-      <div class="pn__h vwrap"><span class="v4__n">03 &middot; For managers, bartenders, floor teams</span><h3>Run the room</h3></div>
-      <div class="tiers"><button type="button" class="tier" data-dw="svc-strategy" aria-haspopup="dialog"><span class="tier__k">Start</span><b class="tier__n">Strategy session</b><span class="tier__d">90 minutes and a written recap.</span><span class="tier__p">$250</span></button><button type="button" class="tier tier--rec" data-dw="svc-bar" aria-haspopup="dialog"><span class="tier__k">Recommended</span><b class="tier__n">Bar profit audit</b><span class="tier__d">True costs, a faster register, every tool.</span><span class="tier__p">$3k</span></button><button type="button" class="tier" data-dw="bun-run" aria-haspopup="dialog"><span class="tier__k">Everything</span><b class="tier__n">Audit + retainer</b><span class="tier__d">The audit, then Ruby puts it in place. 3-month minimum.</span><span class="tier__p">$3k, then $1k&nbsp;/&nbsp;mo</span></button></div>
+      <div class="pn__h vwrap"><span class="v4__n">For owners, managers, operators</span><h3>Run the room</h3></div>
       <div class="pn vwrap">
         <div class="pn__col">
-          <span class="pn__k">Or one piece</span>
-          <button type="button" class="pn__buy" data-dw="svc-bar" aria-haspopup="dialog"><span><b>Bar profit audit</b><span>True drink costs, a faster register, revenue tools, cost cuts that keep quality.</span></span><span class="pn__pr">$3k</span></button><button type="button" class="pn__buy" data-dw="svc-retainer" aria-haspopup="dialog"><span><b>Retainer</b><span>20 h a month, 5 a week, priority replies. 3-month min.</span></span><span class="pn__pr">$1k&nbsp;/&nbsp;mo</span></button>
+          <button type="button" class="pn__buy" data-dw="svc-strategy" aria-haspopup="dialog"><span><b>Strategy session</b><span>90 minutes and a written recap.</span></span><span class="pn__pr">$250</span></button><button type="button" class="pn__buy" data-dw="svc-bar" aria-haspopup="dialog"><span><b>Bar profit audit</b><span>True drink costs, a faster register, revenue tools, cost cuts that keep quality.</span></span><span class="pn__pr">$3k</span></button><button type="button" class="pn__buy" data-dw="bun-run" aria-haspopup="dialog"><span><b>Audit + retainer</b><span>The audit, then Ruby puts it in place. 3-month minimum.</span></span><span class="pn__pr">$3k, then $1k&nbsp;/&nbsp;mo</span></button><button type="button" class="pn__buy" data-dw="bun-read" aria-haspopup="dialog"><span><b>Audit + your own software</b><span>The audit, and software built for your place.</span></span><span class="pn__pr">from $5k</span></button><button type="button" class="pn__buy" data-dw="svc-retainer" aria-haspopup="dialog"><span><b>Retainer</b><span>20 h a month, 5 a week, priority replies. 3-month min.</span></span><span class="pn__pr">$1k&nbsp;/&nbsp;mo</span></button>
         <a class="pn__more" href="/hospitality-consultant-philadelphia">More on hospitality consulting &rarr;</a>
         </div>
         <div class="pn__col">
           <span class="pn__k">Built for it</span>
-          <ul class="pn__tools"><li>Register setup</li><li>Night sheet</li><li>Door + QR scan</li><li>Staff app</li><li>Schedule</li><li>Staffing calculator</li><li>Bottle sheets</li><li>Online job agreements</li><li>QR menu + 86 list</li><li>Business phone line</li></ul>
+          <ul class="pn__tools"><li>Register setup</li><li>Staff app + schedule</li><li>Sales Tracker</li><li>Cost Book</li></ul>
         </div>
       </div>
       <div class="gxnav" hidden><button type="button" class="gxbtn" data-dir="-1" aria-label="Previous"></button><button type="button" class="gxbtn" data-dir="1" aria-label="Next"></button></div>
@@ -952,22 +1034,20 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       </div>
       <span class="gxbar" aria-hidden="true"><i></i></span><span class="gxcount">1 / 5</span>
     </div>
-    <div class="gxrow v4__panel" data-gx id="read" hidden>
-      <div class="pn__h vwrap"><span class="v4__n">04 &middot; For owners</span><h3>Read the room</h3></div>
-      <div class="tiers"><button type="button" class="tier" data-dw="svc-strategy" aria-haspopup="dialog"><span class="tier__k">Start</span><b class="tier__n">Strategy session</b><span class="tier__d">90 minutes and a written recap.</span><span class="tier__p">$250</span></button><button type="button" class="tier tier--rec" data-dw="svc-bar" aria-haspopup="dialog"><span class="tier__k">Recommended</span><b class="tier__n">Bar profit audit</b><span class="tier__d">Every revenue tool, set up for your bar.</span><span class="tier__p">$3k</span></button><button type="button" class="tier" data-dw="bun-read" aria-haspopup="dialog"><span class="tier__k">Everything</span><b class="tier__n">Audit + your own software</b><span class="tier__d">The audit, and software built for your place.</span><span class="tier__p">from $5k</span></button></div>
+    <div class="gxrow v4__panel" data-gx id="soft" hidden>
+      <div class="pn__h vwrap"><span class="v4__n">For any business</span><h3>Build the software</h3></div>
       <div class="pn vwrap">
         <div class="pn__col">
-          <span class="pn__k">Or one piece</span>
-          <button type="button" class="pn__buy" data-dw="svc-bar" aria-haspopup="dialog"><span><b>Bar profit audit</b><span>True drink costs, a faster register, revenue tools, cost cuts that keep quality.</span></span><span class="pn__pr">$3k</span></button><button type="button" class="pn__buy" data-dw="svc-retainer" aria-haspopup="dialog"><span><b>Retainer</b><span>20 h a month, 5 a week, priority replies. 3-month min.</span></span><span class="pn__pr">$1k&nbsp;/&nbsp;mo</span></button>
-        <a class="pn__more" href="/hospitality-consultant-philadelphia">More on hospitality consulting &rarr;</a>
+          <button type="button" class="pn__buy" data-dw="svc-strategy" aria-haspopup="dialog"><span><b>Strategy session</b><span>90 minutes and a written recap.</span></span><span class="pn__pr">$250</span></button><button type="button" class="pn__buy" data-dw="svc-booking" aria-haspopup="dialog"><span><b>Software design</b><span>Websites, booking, POS and dashboards: built for how you work.</span></span><span class="pn__pr">from $2k</span></button><button type="button" class="pn__buy" data-dw="bun-book" aria-haspopup="dialog"><span><b>Audit + booking system</b><span>The plan, and the system that takes the bookings.</span></span><span class="pn__pr">from $4.5k</span></button><button type="button" class="pn__buy" data-dw="bun-read" aria-haspopup="dialog"><span><b>Audit + your own software</b><span>The audit, and software built for your place.</span></span><span class="pn__pr">from $5k</span></button>
+        <a class="pn__more" href="/software">See all the software &rarr;</a>
         </div>
         <div class="pn__col">
           <span class="pn__k">Built for it</span>
-          <ul class="pn__tools"><li>Cost Book (drink costing)</li><li>Sales Tracker</li><li>Checkout + tip-out</li><li>Pay statements</li><li>Books + invoices</li><li>DJ + host net sales</li><li>Traffic reports</li></ul>
+          <ul class="pn__tools"><li>Websites</li><li>Booking + payments</li><li>Staff app + POS</li><li>Sales dashboards</li></ul>
         </div>
       </div>
       <div class="gxnav" hidden><button type="button" class="gxbtn" data-dir="-1" aria-label="Previous"></button><button type="button" class="gxbtn" data-dir="1" aria-label="Next"></button></div>
-      <div class="gxtrack" tabindex="0" aria-label="Read the room work, scroll sideways">
+      <div class="gxtrack" tabindex="0" aria-label="Build the software work, scroll sideways">
         <article data-dw="r-tool-cogs" role="button" tabindex="0" aria-haspopup="dialog" class="gx gx--click--app">
           <div class="gx__media gx__appbg"><span class="gx__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 20h14M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/></svg></span></div>
           <span class="gx__kind">Tool</span>
@@ -1518,7 +1598,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
           <p class="feats__price"><b>$2.4k</b></p>
           <p class="buyp__hrs">30 hours of work</p>
           <p class="buyp__goal">The goal: maximize your revenue.</p>
-          <p class="buyp__lead">Everything in the Event production plan, then Ruby on site running it.</p>
+          <p class="buyp__lead">Everything in Event plan + launch, then Ruby on site running it.</p>
           <h3>How it works</h3>
           <ol class="steps"><li><span class="steps__n">01</span><b>Diagnose</b><span class="steps__d">The goal, the guest count and the budget</span></li><li><span class="steps__n">02</span><b>Strategize</b><span class="steps__d">Budget, break-even and ticketing</span></li><li><span class="steps__n">03</span><b>Build</b><span class="steps__d">The BEO, the run of show and the ticket page</span></li><li><span class="steps__n">04</span><b>Launch + Train</b><span class="steps__d">Ruby runs the night</span></li><li><span class="steps__n">05</span><b>Measure + Adjust</b><span class="steps__d">A written audit within 3 days</span></li></ol>
           <h3>The plan</h3>
@@ -1581,43 +1661,22 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
           <div class="buyp__go"><a class="buyp__pay" href="/consultation">Book a free call for your quote</a></div>
         </section>
       </div>
-      <div class="dw__pane" id="svc-launch" data-title="Party + residency launch" hidden>
-        <section class="feats buyp">
-          <p class="feats__price"><b>$1k</b></p>
-          <p class="buyp__hrs">15 hours of work</p>
-          <p class="buyp__goal">The goal: maximize your revenue.</p>
-          <h3>How it works</h3>
-          <ol class="steps"><li><span class="steps__n">01</span><b>Diagnose</b><span class="steps__d">What the party is, who it's for and what a win looks like</span></li><li><span class="steps__n">02</span><b>Strategize</b><span class="steps__d">Pricing, deals and the promo calendar</span></li><li><span class="steps__n">03</span><b>Build</b><span class="steps__d">Flyer templates, the ticket page and the listing</span></li><li><span class="steps__n">04</span><b>Launch + Train</b><span class="steps__d">Tickets on sale, hosts and DJs shown their tools</span></li><li><span class="steps__n">05</span><b>Measure + Adjust</b><span class="steps__d">After the first dates: sales read, prices and promo tuned</span></li></ol>
-          <h3>Pricing</h3>
-          <ul><li>Ticket tiers: presale, door and VIP, priced to sell out</li><li>Reservations and couches with caps, so the best spots sell first</li><li>A free RSVP or guest list for nights that need a crowd before they need a price</li></ul>
-          <h3>Deals in writing</h3>
-          <ul><li>DJ and host pay, door split, guest list and drink tab</li><li>The split and bar minimum with the venue, agreed before the night</li><li>Filming, logo and cancellation terms, so nobody argues after</li></ul>
-          <h3>Promo</h3>
-          <ul><li>An 8-week plan: when flyers drop, when tickets open, when to push</li><li>Flyer and lineup templates for every date</li><li>Text and email blasts to the guest list</li></ul>
-          <h3>The series</h3>
-          <ul><li>The cadence: weekly, monthly or seasonal, and on which nights</li><li>One listing that carries every date, so each night isn't built from scratch</li></ul>
-          <h3>How you pay</h3>
-          <p class="buyp__terms">Half now to book, half when the work is done.</p>
-          <div class="buyp__go"><a class="buyp__pay" href="/consultation">Book a free call to start</a><a class="buyp__call" href="/consultation">Questions first? Book a free call</a></div>
-        </section>
-      </div>
-      <div class="dw__pane" id="svc-plan" data-title="Event production plan" hidden>
+      <div class="dw__pane" id="svc-plan" data-title="Event plan + launch" hidden>
         <section class="feats buyp">
           <p class="feats__price"><b>$1.5k</b></p>
-          <p class="buyp__hrs">20 hours of work</p>
           <p class="buyp__goal">The goal: maximize your revenue.</p>
           <h3>How it works</h3>
-          <ol class="steps"><li><span class="steps__n">01</span><b>Diagnose</b><span class="steps__d">The goal, the guest count and the budget you have</span></li><li><span class="steps__n">02</span><b>Strategize</b><span class="steps__d">Budget, break-even and ticketing</span></li><li><span class="steps__n">03</span><b>Build</b><span class="steps__d">The BEO, the run of show and the ticket page</span></li><li><span class="steps__n">04</span><b>Launch + Train</b><span class="steps__d">The plan walked through with the venue and the team</span></li><li><span class="steps__n">05</span><b>Measure + Adjust</b><span class="steps__d">After the night: the numbers against the plan, and the fixes</span></li></ol>
+          <ol class="steps"><li><span class="steps__n">01</span><b>Diagnose</b><span class="steps__d">What the night or series is, who it's for, the budget and what a win looks like</span></li><li><span class="steps__n">02</span><b>Strategize</b><span class="steps__d">Budget, break-even, pricing, deals and the promo calendar</span></li><li><span class="steps__n">03</span><b>Build</b><span class="steps__d">The BEO, the run of show, the ticket page and flyer templates</span></li><li><span class="steps__n">04</span><b>Launch + Train</b><span class="steps__d">Tickets on sale, the plan walked through with the venue, hosts and DJs shown their tools</span></li><li><span class="steps__n">05</span><b>Measure + Adjust</b><span class="steps__d">After the first night: the numbers against the plan, prices and promo tuned</span></li></ol>
           <h3>The money</h3>
-          <ul><li>A budget with every cost: talent, staff, security, rentals, decor, marketing</li><li>Break-even: how many tickets cover it, and where profit starts</li><li>Ticketing strategy: tiers, caps and timing</li></ul>
-          <h3>The BEO</h3>
-          <ul><li>The event order the venue works from: times, headcount, bar, food, layout and staff</li><li>The bar minimum and the food math, done before you sign</li></ul>
-          <h3>Run of show</h3>
-          <ul><li>Load-in to last call, minute by minute</li><li>Set times, mic moments, doors, last call, lights up</li></ul>
+          <ul><li>A budget with every cost: talent, staff, security, rentals, decor, marketing</li><li>Break-even: how many tickets cover it, and where profit starts</li><li>Ticket tiers: presale, door and VIP, priced to sell out</li><li>Reservations and couches with caps, so the best spots sell first</li><li>A free RSVP or guest list for nights that need a crowd before they need a price</li></ul>
+          <h3>Deals in writing</h3>
+          <ul><li>DJ and host pay, door split, guest list and drink tab</li><li>The split and bar minimum with the venue, agreed before the night</li><li>Filming, logo and cancellation terms, so nobody argues after</li></ul>
+          <h3>The BEO + run of show</h3>
+          <ul><li>The event order the venue works from: times, headcount, bar, food, layout and staff</li><li>Load-in to last call: set times, mic moments, doors, lights up</li></ul>
           <h3>People</h3>
           <ul><li>Vendors: who you need, and what to get in writing</li><li>Staffing by headcount: bartenders, barbacks, door and security</li><li>Payouts for talent, hosts and staff, so the night closes clean</li></ul>
-          <h3>You walk away with</h3>
-          <ul><li>One plan, the BEO and the run of show, ready to hand to the venue and the team</li></ul>
+          <h3>Promo + the series</h3>
+          <ul><li>An 8-week plan: when flyers drop, when tickets open, when to push</li><li>Flyer and lineup templates, and text and email blasts to the guest list</li><li>For a series: the cadence, and one listing that carries every date</li></ul>
           <h3>How you pay</h3>
           <p class="buyp__terms">Half now to book, half when the work is done.</p>
           <div class="buyp__go"><a class="buyp__pay" href="/consultation">Book a free call to start</a><a class="buyp__call" href="/consultation">Questions first? Book a free call</a></div>
@@ -1791,12 +1850,12 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
     </div>
     <div class="faqgroup">
       <span class="faqgroup__label">Event hosts, DJs, promoters</span>
-      <details class="faqitem"><summary><span><span class="faqitem__n">03</span>Event production</span><span class="faqitem__price">from $900</span></summary><div class="faqitem__body"><p>Booking, talent, bar, staff and show night, start to finish.</p><button type="button" class="svp" data-dw="svc-launch" aria-haspopup="dialog"><span class="svp__tx"><b>Party + residency launch</b><span>Ticket pricing, DJ + host deals, door split, 8-week promo.</span></span><span class="svp__p">$1k</span><span class="svp__btn">Book</span></button><button type="button" class="svp" data-dw="svc-plan" aria-haspopup="dialog"><span class="svp__tx"><b>Event production plan</b><span>Run of show, budget + break-even, vendors, staffing.</span></span><span class="svp__p">$1.5k</span><span class="svp__btn">Book</span></button><button type="button" class="svp" data-dw="svc-lead" aria-haspopup="dialog"><span class="svp__tx"><b>Day-of production lead</b><span>Ruby on site running the night, audit in 3 days.</span></span><span class="svp__p">$900&nbsp;/&nbsp;night</span><span class="svp__btn">Book</span></button></div></details>
+      <details class="faqitem"><summary><span><span class="faqitem__n">03</span>Event production</span><span class="faqitem__price">from $900</span></summary><div class="faqitem__body"><p>Booking, talent, bar, staff and show night, start to finish.</p><button type="button" class="svp" data-dw="svc-lead" aria-haspopup="dialog"><span class="svp__tx"><b>Day-of production lead</b><span>Ruby on site running the night, audit in 3 days.</span></span><span class="svp__p">$900&nbsp;/&nbsp;night</span><span class="svp__btn">Book</span></button><button type="button" class="svp" data-dw="svc-plan" aria-haspopup="dialog"><span class="svp__tx"><b>Event plan + launch</b><span>Budget + break-even, ticket pricing, deals, run of show, 8-week promo.</span></span><span class="svp__p">$1.5k</span><span class="svp__btn">Book</span></button><button type="button" class="svp" data-dw="svc-creative" aria-haspopup="dialog"><span class="svp__tx"><b>Creative direction</b><span>Event branding, one night or a series: mood board to website.</span></span><span class="svp__p">$2k+</span><span class="svp__btn">Book</span></button></div></details>
     </div>
     <div class="faqgroup">
       <span class="faqgroup__label">Venues, bars, restaurants</span>
-      <details class="faqitem"><summary><span><span class="faqitem__n">04</span>Hospitality consulting</span><span class="faqitem__price">from $1k&nbsp;/&nbsp;mo</span></summary><div class="faqitem__body"><p>Service systems, operational efficiency, menu development, staff culture, programming, guest retention, and long-term positioning.</p><button type="button" class="svp" data-dw="svc-bar" aria-haspopup="dialog"><span class="svp__tx"><b>Bar profit audit</b><span>True drink costs, a faster register, revenue tools, cost cuts that keep quality.</span></span><span class="svp__p">$3k</span><span class="svp__btn">Book</span></button><button type="button" class="svp" data-dw="svc-retainer" aria-haspopup="dialog"><span class="svp__tx"><b>Retainer</b><span>20 h a month, 5 a week, priority replies. 3-month min.</span></span><span class="svp__p">$1k&nbsp;/&nbsp;mo</span><span class="svp__btn">Book</span></button></div></details>
-      <details class="faqitem"><summary><span><span class="faqitem__n">05</span>Venue strategy</span><span class="faqitem__price">$2.5k</span></summary><div class="faqitem__body"><p>Your venue&rsquo;s cultural role in the city, recurring programming, community relationships, operations, and nights people seek out.</p><button type="button" class="svp" data-dw="svc-venue" aria-haspopup="dialog"><span class="svp__tx"><b>Venue strategy audit</b><span>Calendar, bar minimums, private-event packages, 90-day plan.</span></span><span class="svp__p">$2.5k</span><span class="svp__btn">Book</span></button></div></details>
+      <details class="faqitem"><summary><span><span class="faqitem__n">04</span>Venue strategy</span><span class="faqitem__price">$2.5k</span></summary><div class="faqitem__body"><p>Your venue&rsquo;s cultural role in the city, recurring programming, community relationships, operations, and nights people seek out.</p><button type="button" class="svp" data-dw="svc-venue" aria-haspopup="dialog"><span class="svp__tx"><b>Venue strategy audit</b><span>Calendar, bar minimums, private-event packages, 90-day plan.</span></span><span class="svp__p">$2.5k</span><span class="svp__btn">Book</span></button></div></details>
+      <details class="faqitem"><summary><span><span class="faqitem__n">05</span>Hospitality consulting</span><span class="faqitem__price">from $1k&nbsp;/&nbsp;mo</span></summary><div class="faqitem__body"><p>Service systems, operational efficiency, menu development, staff culture, programming, guest retention, and long-term positioning.</p><button type="button" class="svp" data-dw="svc-bar" aria-haspopup="dialog"><span class="svp__tx"><b>Bar profit audit</b><span>True drink costs, a faster register, revenue tools, cost cuts that keep quality.</span></span><span class="svp__p">$3k</span><span class="svp__btn">Book</span></button><button type="button" class="svp" data-dw="svc-retainer" aria-haspopup="dialog"><span class="svp__tx"><b>Retainer</b><span>20 h a month, 5 a week, priority replies. 3-month min.</span></span><span class="svp__p">$1k&nbsp;/&nbsp;mo</span><span class="svp__btn">Book</span></button></div></details>
     </div>
     <div class="faqgroup">
       <span class="faqgroup__label">Brands, products, partnerships</span>
