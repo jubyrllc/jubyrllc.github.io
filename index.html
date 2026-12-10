@@ -368,6 +368,19 @@ html body .about__book:hover{color:var(--ink)}
 #r-speaking .svp b{font-size:13px!important}
 #r-speaking .svp .svp__tx > span,#r-speaking .svp .svp__p{font-size:12px!important;line-height:17px!important}
 #r-speaking .svp .svp__btn{font-size:9px!important;padding:5px 10px!important}
+@media (min-width:861px){html body .hero .hero__content,html body .hero .hero__content--split{max-width:1800px!important;margin-left:auto!important;margin-right:auto!important;padding-left:28px!important;padding-right:28px!important;box-sizing:border-box!important}}
+html body section#services .v4__grid .v4__t{font-size:clamp(10px,.99vw,15.3px)!important}
+@media (max-width:860px){html body section#services .v4__grid .v4__t{font-size:11.7px!important}}
+.pg{position:sticky;top:var(--pgtop,0px);background-color:#fff!important}
+html body .testimonials.pg{background-color:#14110f!important}
+.pg:not(.endcta){min-height:100vh;min-height:100svh}
+html body #services.pg,html body #reviews.pg{display:flex!important;flex-direction:column!important;justify-content:center!important}
+html body #services.pg > .svc-all{align-self:center!important}
+html body #services.pg > *:not(.svc-all):not(.pg__dim),html body #reviews.pg > *:not(.pg__dim){width:100%;box-sizing:border-box}
+html body .about.pg{align-content:center!important}
+.pg + .pg,.pg ~ .pg{box-shadow:0 -18px 40px rgba(0,0,0,.16)}
+.pg__dim{position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.pg__dim{display:none}}
 </style>
 <style>
 /* ===== clean pass mockup (2026-12-09) =====
@@ -2105,6 +2118,21 @@ document.querySelectorAll('.about__toggle').forEach(function(b){
 <script>
 (function(){var GAP=6;function place(){document.querySelectorAll('.stat2').forEach(function(s){var m=s.closest('.ft__media,.webfeat__media');var n=m&&m.querySelector('.ft__name,.webfeat__kind');if(!n)return;var a=m.getBoundingClientRect(),b=n.getBoundingClientRect();if(!b.height)return;s.style.setProperty('top',(b.bottom-a.top+GAP)+'px','important');s.style.setProperty('left',(b.left-a.left)+'px','important')})}
 addEventListener('load',place);addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place);place();var box=document.querySelector('.allwork__cards');})();
+</script>
+<script>
+(function(){
+  var main=document.querySelector('main'); if(!main||!window.CSS||!CSS.supports('position','sticky')) return;
+  var cs=document.getElementById('case-study'), rv=main.querySelector('.testimonials');
+  if(cs&&rv){ var w=document.createElement('div'); w.className='pg-work'; main.insertBefore(w,cs); while(w.nextSibling&&w.nextSibling!==rv) w.appendChild(w.nextSibling); }
+  var pages=[main.querySelector('.hero'),document.getElementById('services'),main.querySelector('.pg-work'),rv,main.querySelector('.about'),main.querySelector('.endcta')].filter(Boolean);
+  pages.forEach(function(p,i){ p.classList.add('pg'); p.style.zIndex=i+1; var d=document.createElement('div'); d.className='pg__dim'; p.appendChild(d); });
+  function tops(){ pages.forEach(function(p){ p.style.setProperty('--pgtop',Math.min(0,innerHeight-p.offsetHeight)+'px'); }); dims(); }
+  function dims(){ for(var i=0;i<pages.length-1;i++){ var t=pages[i+1].getBoundingClientRect().top; var k=Math.max(0,Math.min(1,1-t/innerHeight)); pages[i].style.setProperty('--dim',(k*.35).toFixed(3)); } }
+  var q=0; addEventListener('scroll',function(){ if(!q){ q=requestAnimationFrame(function(){ q=0; dims(); }); } },{passive:true});
+  addEventListener('resize',tops);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(tops); pages.forEach(function(p){ ro.observe(p); }); }
+  tops();
+})();
 </script>
 </body>
 </html>
