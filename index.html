@@ -385,6 +385,7 @@ html body .about.pg{align-content:center!important}
 @media (prefers-reduced-motion:reduce){.pg__dim{display:none}}
 html body .pg-work{padding-top:56px}
 html body .pg-work > .work-head{margin-top:0!important}
+@media (max-width:640px){html body .hero .hero__content{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 html body .pg-cat{display:flex;flex-direction:column;justify-content:center;padding:64px 0 40px;box-sizing:border-box}
 html body .pg-cat > *:not(.pg__dim){width:100%;box-sizing:border-box}
 html body .pg-cat > .work-head{margin:0 auto 22px!important}
@@ -392,6 +393,8 @@ html body .pg-cat--case > .fts{margin:0!important}
 .wrow{--side:48px;position:relative}
 .wrow__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side);padding:0 var(--side);scrollbar-width:none;overscroll-behavior-x:contain}
 .wrow__track::-webkit-scrollbar{display:none}
+html body .wrow .wrow__track > section.fts{margin:0!important}
+.wrow__track{align-items:flex-start}
 html body .wrow__track > section{flex:0 0 min(860px,74vw)!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;scroll-snap-align:start}
 html body .wrow__track > section > *{max-width:none!important;margin:0!important;width:100%!important}
 .wrow__nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
@@ -1144,7 +1147,8 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
     <button type="button" class="svc-all" data-dw="r-pricing" aria-haspopup="dialog">See every price <span aria-hidden="true">&rarr;</span></button>
   </section>
 
-  <div class="pg-cat pg-cat--case"><span id="case-study" aria-hidden="true"></span><div class="vwrap pl4__head work-head"><h2>Work</h2></div><section class="fts fts--cards" aria-label="Case study">
+  <div class="pg-cat"><span id="case-study" aria-hidden="true"></span><div class="vwrap pl4__head work-head"><h2>Venue consulting</h2></div><div class="wrow" aria-label="Venue consulting, scroll sideways">
+      <div class="wrow__track" tabindex="0"><section class="fts fts--cards" aria-label="Case study">
     <div class="ft">
       <button type="button" class="ft__media" data-dw="r-margolis" aria-haspopup="dialog">
         <span class="ft__name">Margolis</span>
@@ -1153,7 +1157,9 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">Read the story</em></span>
       </button>
     </div>
-  </section></div>
+  </section><section class="fts fts--cards" aria-label="Fabrika"><div class="ft"><a class="ft__media" href="https://margolis.events/fabrika" target="_blank" rel="noopener"><span class="ft__name">Fabrika</span><video muted loop playsinline preload="none" poster="assets/venue-fabrika-poster.jpg"><source src="assets/venue-fabrika.mp4" type="video/mp4"></video><span class="ft__stat stat2"><span>Bookings, celebrity afterparties and the systems behind them</span></span><span class="ft__pill"><em class="ft__pill-shut">See the venue &nearr;</em></span></a></div></section><section class="fts fts--cards" aria-label="The Patio"><div class="ft"><a class="ft__media" href="https://margolis.events/patio" target="_blank" rel="noopener"><span class="ft__name">The Patio</span><video muted loop playsinline preload="none" poster="assets/venue-patio-poster.jpg"><source src="assets/venue-patio.mp4" type="video/mp4"></video><span class="ft__stat stat2"><span>Bookings and ticketing for the open-air bar</span></span><span class="ft__pill"><em class="ft__pill-shut">See the venue &nearr;</em></span></a></div></section><section class="fts fts--cards" aria-label="Percy Sound Lounge"><div class="ft"><div class="ft__media"><span class="ft__name">Percy Sound Lounge</span><img src="assets/venue-percy.webp" alt="Percy&rsquo;s 70s-inspired sound lounge with orange armchairs and Altec Lansing speakers" loading="lazy"><span class="ft__stat stat2"><span>Booking events around its vintage Altec Lansing sound system</span></span></div></div></section></div>
+      <div class="wrow__nav"><button type="button" class="wrow__btn" data-dir="-1" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wrow__count">1 / 4</span><button type="button" class="wrow__btn" data-dir="1" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div></div>
 <div class="pg-cat" id="web-design"><div class="vwrap pl4__head work-head"><h2>Websites</h2></div><div class="wrow" aria-label="Websites, scroll sideways">
       <div class="wrow__track" tabindex="0"><section class="webfeat" aria-label="Web design">
     <button type="button" class="webfeat__media" data-dw="r-site-margolis" aria-haspopup="dialog">
@@ -1220,7 +1226,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">2 Chainz Birthday Party</span>
-          <img src="assets/poster-2-chainz.jpg" alt="2 Chainz Birthday Party" loading="lazy">
+          <video muted loop playsinline preload="none" poster="assets/poster-2-chainz.jpg"><source src="assets/video-2-chainz.mp4" type="video/mp4"></video>
           <span class="ft__stat stat2"><span>~800 guests</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1229,7 +1235,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">Leon Thomas Afterparty</span>
-          <img src="assets/poster-leon.jpg" alt="Leon Thomas Afterparty" loading="lazy">
+          <video muted loop playsinline preload="none" poster="assets/poster-leon.jpg"><source src="assets/video-leon-thomas.mp4" type="video/mp4"></video>
           <span class="ft__stat stat2"><span>Sold out</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1238,7 +1244,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">KWN Official Afterparty</span>
-          <img src="assets/poster-kwn.jpg" alt="KWN Official Afterparty" loading="lazy">
+          <video muted loop playsinline preload="none" poster="assets/poster-kwn.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
           <span class="ft__stat stat2"><span>~700 guests across two venues</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1247,7 +1253,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">Giveon&rsquo;s Band Jam</span>
-          <img src="assets/poster-giveon.jpg" alt="Giveon’s Band Jam" loading="lazy">
+          <video muted loop playsinline preload="none" poster="assets/poster-giveon.jpg"><source src="assets/video-giveon-sweet-thang.mp4" type="video/mp4"></video>
           <span class="ft__stat stat2"><span>Two events, one night</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1256,7 +1262,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">Girls Who Get It</span>
-          <img src="assets/poster-gwgi.jpg" alt="Girls Who Get It" loading="lazy">
+          <video muted loop playsinline preload="none" poster="assets/poster-gwgi.jpg"><source src="assets/video-gwgi.mp4" type="video/mp4"></video>
           <span class="ft__stat stat2"><span>850 guests</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1265,7 +1271,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">Sample and Sounds 011</span>
-          <img src="assets/poster-sas.jpg" alt="Sample and Sounds 011" loading="lazy">
+          <video muted loop playsinline preload="none" poster="assets/poster-sas.jpg"><source src="assets/video-sample-and-sounds.mp4" type="video/mp4"></video>
           <span class="ft__stat stat2"><span>Moved the booth for the camera</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1274,7 +1280,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">Part of Me</span>
-          <img src="assets/pitch-part-of-me.webp" alt="Part of Me" loading="lazy">
+          <img src="assets/pitch-part-of-me.webp" alt="The Part of Me pitch cover, a hand-drawn bird logo on torn paper" loading="lazy">
           <span class="ft__stat stat2"><span>3&times; the guests, and in the black</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
@@ -1283,7 +1289,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
           <span class="ft__name">Green Flag Project</span>
-          <img src="assets/film-30.webp" alt="Green Flag Project" loading="lazy">
+          <img src="assets/film-30.webp" alt="A coupe glass held against a green satin dress" loading="lazy">
           <span class="ft__stat stat2"><span>Community &middot; Philadelphia</span></span>
           <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
         </button>
