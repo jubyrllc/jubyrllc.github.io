@@ -374,6 +374,8 @@ html body section#services .v4__grid .v4__t{font-size:clamp(10px,.99vw,15.3px)!i
 .pg{position:sticky;top:var(--pgtop,0px);background-color:#fff!important}
 html body .testimonials.pg{background-color:#14110f!important}
 .pg:not(.endcta){min-height:100vh;min-height:100svh}
+html body .pg.pg--last{position:relative!important;top:0!important}
+html body main > .endcta{position:relative;background:#fff}
 html body #services.pg,html body #reviews.pg{display:flex!important;flex-direction:column!important;justify-content:center!important}
 html body #services.pg > .svc-all{align-self:center!important}
 html body #services.pg > *:not(.svc-all):not(.pg__dim),html body #reviews.pg > *:not(.pg__dim){width:100%;box-sizing:border-box}
@@ -381,6 +383,25 @@ html body .about.pg{align-content:center!important}
 .pg + .pg,.pg ~ .pg{box-shadow:0 -18px 40px rgba(0,0,0,.16)}
 .pg__dim{position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:5}
 @media (prefers-reduced-motion:reduce){.pg__dim{display:none}}
+html body .pg-work{padding-top:56px}
+html body .pg-work > .work-head{margin-top:0!important}
+html body .pg-cat{display:flex;flex-direction:column;justify-content:center;padding:64px 0 40px;box-sizing:border-box}
+html body .pg-cat > *:not(.pg__dim){width:100%;box-sizing:border-box}
+html body .pg-cat > .work-head{margin:0 auto 22px!important}
+html body .pg-cat--case > .fts{margin:0!important}
+.wrow{--side:48px;position:relative}
+.wrow__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side);padding:0 var(--side);scrollbar-width:none;overscroll-behavior-x:contain}
+.wrow__track::-webkit-scrollbar{display:none}
+html body .wrow__track > section{flex:0 0 min(860px,74vw)!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;scroll-snap-align:start}
+html body .wrow__track > section > *{max-width:none!important;margin:0!important;width:100%!important}
+.wrow__nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.wrow__btn{width:34px;height:34px;border:1px solid #111;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;color:#111}
+.wrow__btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrow__btn:disabled{opacity:.25;cursor:default}
+.wrow__count{font-family:var(--mono);font-size:11px;letter-spacing:.12em;min-width:56px;text-align:center}
+.wrow__allcard{display:flex!important;flex-direction:column;justify-content:flex-end;gap:10px;background:#111!important;color:#fff;text-decoration:none;padding:28px;box-sizing:border-box;height:100%}
+.wrow__alltx{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+@media (max-width:860px){.wrow{--side:20px}html body .wrow__track > section{flex-basis:86vw!important}.wrow__btn{width:30px;height:30px}html body .pg-cat{padding:56px 0 28px}}
 </style>
 <style>
 /* ===== clean pass mockup (2026-12-09) =====
@@ -1123,9 +1144,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
     <button type="button" class="svc-all" data-dw="r-pricing" aria-haspopup="dialog">See every price <span aria-hidden="true">&rarr;</span></button>
   </section>
 
-  <span id="case-study" aria-hidden="true" style="display:block;position:relative;top:40px;height:0"></span>
-  <div class="vwrap pl4__head work-head"><h2>Work</h2></div>
-<section class="fts fts--cards" aria-label="Case study">
+  <div class="pg-cat pg-cat--case"><span id="case-study" aria-hidden="true"></span><div class="vwrap pl4__head work-head"><h2>Work</h2></div><section class="fts fts--cards" aria-label="Case study">
     <div class="ft">
       <button type="button" class="ft__media" data-dw="r-margolis" aria-haspopup="dialog">
         <span class="ft__name">Margolis</span>
@@ -1134,9 +1153,9 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">Read the story</em></span>
       </button>
     </div>
-  </section>
-<span id="web-design" aria-hidden="true" style="display:block;position:relative;top:40px;height:0"></span>
-  <section class="webfeat" aria-label="Web design">
+  </section></div>
+<div class="pg-cat" id="web-design"><div class="vwrap pl4__head work-head"><h2>Websites</h2></div><div class="wrow" aria-label="Websites, scroll sideways">
+      <div class="wrow__track" tabindex="0"><section class="webfeat" aria-label="Web design">
     <button type="button" class="webfeat__media" data-dw="r-site-margolis" aria-haspopup="dialog">
       <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>margolis.events</em></span>
       <span class="webfeat__name webfeat__kind">Margolis website</span>
@@ -1144,8 +1163,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
       <span class="webfeat__res stat2"><span>+110% web traffic since relaunch</span></span>
         <img src="assets/home-web-margolis-hero.jpg" alt="The margolis.events home page: an espresso martini on a copper table among the plants" loading="lazy">
     </button>
-  </section>
-<section class="webfeat" aria-label="Margolis tickets">
+  </section><section class="webfeat" aria-label="Margolis tickets">
     <button type="button" class="webfeat__media" data-dw="r-tool-tix" aria-haspopup="dialog">
       <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>margolis.events/tickets</em></span>
       <span class="webfeat__name webfeat__kind">Margolis tickets</span>
@@ -1153,8 +1171,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="webfeat__visit">What it does</span>
       <video class="webfeat__vid" autoplay muted loop playsinline preload="metadata" poster="assets/home-margolis-tix-poster.jpg" aria-hidden="true"><source src="assets/home-margolis-tix.mp4" type="video/mp4"></video>
     </button>
-  </section>
-<section class="webfeat webfeat--light" aria-label="Web design, Part of Me">
+  </section><section class="webfeat webfeat--light" aria-label="Web design, Part of Me">
     <button type="button" class="webfeat__media" data-dw="r-site-pom" aria-haspopup="dialog">
       <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>partofmephilly.com</em></span>
       <span class="webfeat__name webfeat__kind">Part of Me</span>
@@ -1162,8 +1179,35 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="webfeat__visit">What it does</span>
       <img src="assets/home-web-partofme.jpg" alt="The Part of Me logo, a hand-drawn face over the wordmark, with please enter written underneath" loading="lazy">
     </button>
-  </section>
-<section class="fts fts--cards" aria-label="Event production">
+  </section><section class="webfeat" aria-label="gwgiphilly.com">
+      <a class="webfeat__media" href="https://gwgiphilly.com" target="_blank" rel="noopener">
+        <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>gwgiphilly.com</em></span>
+        <span class="webfeat__name webfeat__kind">GWGI</span>
+        <span class="webfeat__res stat2"><span>Find your next GWGI: dates, lineups, and tickets</span></span>
+        <span class="webfeat__visit">Visit the site</span>
+        <img src="assets/home-site-gwgi.jpg" alt="A group of guests at Girls Who Get It" loading="lazy">
+      </a>
+    </section><section class="webfeat" aria-label="Margolis pizza">
+      <button type="button" class="webfeat__media" data-dw="r-tool-pizza" aria-haspopup="dialog">
+        <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>margolis.events/pizza</em></span>
+        <span class="webfeat__name webfeat__kind">Margolis pizza</span>
+        <span class="webfeat__res stat2"><span>Scan to order, pick up at the bar</span></span>
+        <span class="webfeat__visit">What it does</span>
+        <img src="assets/home-site-pizza.jpg" alt="The Margolis lounge with its bookshelves" loading="lazy">
+      </button>
+    </section><section class="webfeat" aria-label="QR guest menu">
+      <button type="button" class="webfeat__media" data-dw="r-tool-menu" aria-haspopup="dialog">
+        <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>margolis.events/menu</em></span>
+        <span class="webfeat__name webfeat__kind">Margolis menu</span>
+        <span class="webfeat__res stat2"><span>The menu for right now: brunch, late night, and game day</span></span>
+        <span class="webfeat__visit">What it does</span>
+        <img src="assets/home-site-menu.jpg" alt="A salt-rimmed cocktail among the plants" loading="lazy">
+      </button>
+    </section></div>
+      <div class="wrow__nav"><button type="button" class="wrow__btn" data-dir="-1" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wrow__count">1 / 6</span><button type="button" class="wrow__btn" data-dir="1" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div></div>
+<div class="pg-cat" id="events"><div class="vwrap pl4__head work-head"><h2>Event production</h2></div><div class="wrow" aria-label="Event production, scroll sideways">
+      <div class="wrow__track" tabindex="0"><section class="fts fts--cards" aria-label="Event production">
     <div class="ft">
       <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
         <span class="ft__name">Event production</span>
@@ -1172,9 +1216,83 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
       </button>
     </div>
-  </section>
-<section class="allwork" aria-label="Everything Jubyr has built">
-    <div class="allwork__cards"><section class="fts fts--cards" aria-label="Staff app">
+  </section><section class="fts fts--cards" aria-label="2 Chainz Birthday Party">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">2 Chainz Birthday Party</span>
+          <img src="assets/poster-2-chainz.jpg" alt="2 Chainz Birthday Party" loading="lazy">
+          <span class="ft__stat stat2"><span>~800 guests</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="Leon Thomas Afterparty">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">Leon Thomas Afterparty</span>
+          <img src="assets/poster-leon.jpg" alt="Leon Thomas Afterparty" loading="lazy">
+          <span class="ft__stat stat2"><span>Sold out</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="KWN Official Afterparty">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">KWN Official Afterparty</span>
+          <img src="assets/poster-kwn.jpg" alt="KWN Official Afterparty" loading="lazy">
+          <span class="ft__stat stat2"><span>~700 guests across two venues</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="Giveon’s Band Jam">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">Giveon&rsquo;s Band Jam</span>
+          <img src="assets/poster-giveon.jpg" alt="Giveon’s Band Jam" loading="lazy">
+          <span class="ft__stat stat2"><span>Two events, one night</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="Girls Who Get It">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">Girls Who Get It</span>
+          <img src="assets/poster-gwgi.jpg" alt="Girls Who Get It" loading="lazy">
+          <span class="ft__stat stat2"><span>850 guests</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="Sample and Sounds 011">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">Sample and Sounds 011</span>
+          <img src="assets/poster-sas.jpg" alt="Sample and Sounds 011" loading="lazy">
+          <span class="ft__stat stat2"><span>Moved the booth for the camera</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="Part of Me">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">Part of Me</span>
+          <img src="assets/pitch-part-of-me.webp" alt="Part of Me" loading="lazy">
+          <span class="ft__stat stat2"><span>3&times; the guests, and in the black</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section><section class="fts fts--cards" aria-label="Green Flag Project">
+      <div class="ft">
+        <button type="button" class="ft__media" data-dw="r-work" aria-haspopup="dialog">
+          <span class="ft__name">Green Flag Project</span>
+          <img src="assets/film-30.webp" alt="Green Flag Project" loading="lazy">
+          <span class="ft__stat stat2"><span>Community &middot; Philadelphia</span></span>
+          <span class="ft__pill"><em class="ft__pill-shut">See the events</em></span>
+        </button>
+      </div>
+    </section></div>
+      <div class="wrow__nav"><button type="button" class="wrow__btn" data-dir="-1" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wrow__count">1 / 9</span><button type="button" class="wrow__btn" data-dir="1" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div></div>
+<div class="pg-cat" id="software"><div class="vwrap pl4__head work-head"><h2>Software</h2></div><div class="wrow" aria-label="Software, scroll sideways">
+      <div class="wrow__track" tabindex="0"><section class="fts fts--cards" aria-label="Staff app">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-staff" aria-haspopup="dialog">
           <span class="ft__name">Staff app</span>
@@ -1183,8 +1301,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Checkout + payroll">
+    </section><section class="fts fts--cards" aria-label="Checkout + payroll">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-checkout" aria-haspopup="dialog">
           <span class="ft__name">Checkout + payroll</span>
@@ -1193,8 +1310,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Sales Tracker">
+    </section><section class="fts fts--cards" aria-label="Sales Tracker">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-sales" aria-haspopup="dialog">
           <span class="ft__name">Sales Tracker</span>
@@ -1203,8 +1319,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Margolis Line">
+    </section><section class="fts fts--cards" aria-label="Margolis Line">
     <div class="ft">
       <button type="button" class="ft__media" data-dw="r-tool-line" aria-haspopup="dialog">
         <span class="ft__name">Margolis Line</span>
@@ -1213,8 +1328,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
       </button>
     </div>
-  </section>
-    <section class="fts fts--cards" aria-label="Online event booking">
+  </section><section class="fts fts--cards" aria-label="Online event booking">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-book" aria-haspopup="dialog">
           <span class="ft__name">Online event booking</span>
@@ -1223,8 +1337,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Cost Book">
+    </section><section class="fts fts--cards" aria-label="Cost Book">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-cogs" aria-haspopup="dialog">
           <span class="ft__name">Cost Book</span>
@@ -1233,8 +1346,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Register rebuild">
+    </section><section class="fts fts--cards" aria-label="Register rebuild">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-register" aria-haspopup="dialog">
           <span class="ft__name">Register rebuild</span>
@@ -1243,8 +1355,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Guest Book">
+    </section><section class="fts fts--cards" aria-label="Guest Book">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-guest" aria-haspopup="dialog">
           <span class="ft__name">Guest Book</span>
@@ -1253,8 +1364,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Social scheduler">
+    </section><section class="fts fts--cards" aria-label="Social scheduler">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-social" aria-haspopup="dialog">
           <span class="ft__name">Social scheduler</span>
@@ -1263,8 +1373,7 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="fts fts--cards" aria-label="Daily Desk">
+    </section><section class="fts fts--cards" aria-label="Daily Desk">
       <div class="ft">
         <button type="button" class="ft__media" data-dw="r-tool-desk" aria-haspopup="dialog">
           <span class="ft__name">Daily Desk</span>
@@ -1273,37 +1382,11 @@ html body .ft__l{font-size:14px;line-height:1.6;color:#555;margin:0}
         <span class="ft__pill"><em class="ft__pill-shut">What it does</em></span>
         </button>
       </div>
-    </section>
-    <section class="webfeat" aria-label="gwgiphilly.com">
-      <a class="webfeat__media" href="https://gwgiphilly.com" target="_blank" rel="noopener">
-        <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>gwgiphilly.com</em></span>
-        <span class="webfeat__name webfeat__kind">GWGI</span>
-        <span class="webfeat__res stat2"><span>Find your next GWGI: dates, lineups, and tickets</span></span>
-        <span class="webfeat__visit">Visit the site</span>
-        <img src="assets/home-site-gwgi.jpg" alt="A group of guests at Girls Who Get It" loading="lazy">
-      </a>
-    </section>
-    <section class="webfeat" aria-label="Margolis pizza">
-      <button type="button" class="webfeat__media" data-dw="r-tool-pizza" aria-haspopup="dialog">
-        <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>margolis.events/pizza</em></span>
-        <span class="webfeat__name webfeat__kind">Margolis pizza</span>
-        <span class="webfeat__res stat2"><span>Scan to order, pick up at the bar</span></span>
-        <span class="webfeat__visit">What it does</span>
-        <img src="assets/home-site-pizza.jpg" alt="The Margolis lounge with its bookshelves" loading="lazy">
-      </button>
-    </section>
-    <section class="webfeat" aria-label="QR guest menu">
-      <button type="button" class="webfeat__media" data-dw="r-tool-menu" aria-haspopup="dialog">
-        <span class="webfeat__bar" aria-hidden="true"><i></i><i></i><i></i><em>margolis.events/menu</em></span>
-        <span class="webfeat__name webfeat__kind">Margolis menu</span>
-        <span class="webfeat__res stat2"><span>The menu for right now: brunch, late night, and game day</span></span>
-        <span class="webfeat__visit">What it does</span>
-        <img src="assets/home-site-menu.jpg" alt="A salt-rimmed cocktail among the plants" loading="lazy">
-      </button>
-    </section>
-    </div>
-  </section>
-
+    </section><section class="fts fts--cards wrow__all" aria-label="See all the software">
+      <div class="ft"><a class="ft__media wrow__allcard" href="/software"><span class="ft__name">See all the software</span><span class="wrow__alltx">Night Sheet, Door, Couch Map, Money, Phone and more &rarr;</span></a></div>
+    </section></div>
+      <div class="wrow__nav"><button type="button" class="wrow__btn" data-dir="-1" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wrow__count">1 / 11</span><button type="button" class="wrow__btn" data-dir="1" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div></div>
 <section class="testimonials testimonials--photo reveal" id="reviews">
     <img class="testimonials__bg" src="assets/bg-windowsill.jpg" alt="" loading="lazy">
     <div class="testimonials__head">
@@ -2123,9 +2206,10 @@ addEventListener('load',place);addEventListener('resize',place);if(document.font
 (function(){
   var main=document.querySelector('main'); if(!main||!window.CSS||!CSS.supports('position','sticky')) return;
   var cs=document.getElementById('case-study'), rv=main.querySelector('.testimonials');
-  if(cs&&rv){ var w=document.createElement('div'); w.className='pg-work'; main.insertBefore(w,cs); while(w.nextSibling&&w.nextSibling!==rv) w.appendChild(w.nextSibling); }
-  var pages=[main.querySelector('.hero'),document.getElementById('services'),main.querySelector('.pg-work'),rv,main.querySelector('.about'),main.querySelector('.endcta')].filter(Boolean);
+  
+  var pages=[main.querySelector('.hero'),document.getElementById('services')].concat([].slice.call(main.querySelectorAll('.pg-cat'))).concat([rv,main.querySelector('.about')]).filter(Boolean);
   pages.forEach(function(p,i){ p.classList.add('pg'); p.style.zIndex=i+1; var d=document.createElement('div'); d.className='pg__dim'; p.appendChild(d); });
+  var last=pages[pages.length-1]; last.classList.add('pg--last'); var ec=main.querySelector('.endcta'); if(ec){ ec.style.zIndex=pages.length+1; }
   function tops(){ pages.forEach(function(p){ p.style.setProperty('--pgtop',Math.min(0,innerHeight-p.offsetHeight)+'px'); }); dims(); }
   function dims(){ for(var i=0;i<pages.length-1;i++){ var t=pages[i+1].getBoundingClientRect().top; var k=Math.max(0,Math.min(1,1-t/innerHeight)); pages[i].style.setProperty('--dim',(k*.35).toFixed(3)); } }
   var q=0; addEventListener('scroll',function(){ if(!q){ q=requestAnimationFrame(function(){ q=0; dims(); }); } },{passive:true});
@@ -2133,6 +2217,15 @@ addEventListener('load',place);addEventListener('resize',place);if(document.font
   if(window.ResizeObserver){ var ro=new ResizeObserver(tops); pages.forEach(function(p){ ro.observe(p); }); }
   tops();
 })();
+</script>
+<script>
+document.querySelectorAll('.wrow').forEach(function(r){
+  var t=r.querySelector('.wrow__track'),c=r.querySelector('.wrow__count'),bs=r.querySelectorAll('.wrow__btn'),n=t.children.length;
+  function step(){var k=t.children[1];return k?k.offsetLeft-t.children[0].offsetLeft:t.clientWidth;}
+  function upd(){var i=Math.round(t.scrollLeft/step());c.textContent=Math.min(n,i+1)+' / '+n;bs[0].disabled=t.scrollLeft<4;bs[1].disabled=t.scrollLeft>=t.scrollWidth-t.clientWidth-4;}
+  bs.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*(+b.dataset.dir),behavior:'smooth'});});});
+  t.addEventListener('scroll',function(){requestAnimationFrame(upd);},{passive:true});addEventListener('resize',upd);t.scrollLeft=0;upd();
+});
 </script>
 </body>
 </html>
