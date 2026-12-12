@@ -405,6 +405,8 @@ html body .wrow__track > section > *{max-width:none!important;margin:0!important
 .wrow__count{font-family:var(--mono);font-size:11px;letter-spacing:.12em;min-width:56px;text-align:center}
 .wrow__allcard{display:flex!important;flex-direction:column;justify-content:flex-end;gap:10px;background:#111!important;color:#fff;text-decoration:none;padding:28px;box-sizing:border-box;height:100%}
 .wrow__alltx{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+/* The see-all card has no photo, so it took the height of its one line. Stretch it to the row's card height. */
+html body .wrow__all{align-self:stretch}html body .wrow__all .ft{height:100%}html body .wrow__all .wrow__allcard{height:100%;padding:28px!important}
 @media (max-width:860px){.wrow{--side:20px}html body .wrow__track > section{flex-basis:86vw!important}.wrow__btn{width:30px;height:30px}html body .pg-cat{padding:56px 0 28px}}
 </style>
 <style>
