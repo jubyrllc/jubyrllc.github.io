@@ -17,17 +17,18 @@
   var MAP = {
     "#margolis":    ["/host-a-public-event.html", ""],
     "#public":      ["/host-a-public-event.html", ""],
-    "#patio":       ["/patio-host-a-public-event.html", ""],
+    "#patio":       ["/host-a-public-event.html?venue=patio", ""],
     "#private":     ["/private-events.html", ""],
     "#privateinfo": ["/private-events.html", ""],
-    "#fabrika":     ["/fabrika-host-a-public-event.html", ""],
-    "#fabrikainfo": ["/fabrika-host-a-public-event.html", ""],
+    "#fabrika":     ["/host-a-public-event.html?venue=fabrika", ""],
+    "#fabrikainfo": ["/host-a-public-event.html?venue=fabrika", ""],
     "#media":       ["/photo-gallery.html", ""],
     "#couches":     ["/", "#reserveCouch"],
     "#couchinfo":   ["/", "#reserveCouch"]
   };
   var dest = MAP[(location.hash || "").toLowerCase()] || ["/host-a-public-event.html", ""];
-  location.replace("https://margolis.events" + dest[0] + location.search + dest[1]);
+  var q = location.search ? (dest[0].indexOf("?") > -1 ? "&" + location.search.slice(1) : location.search) : "";
+  location.replace("https://margolis.events" + dest[0] + q + dest[1]);
 })();
 </script>
 </head>
