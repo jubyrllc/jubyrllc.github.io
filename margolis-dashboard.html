@@ -381,6 +381,8 @@
         <div class="djd-topbar">
           <span class="djd-hello" id="hello"><span class="djd-avatar" id="djdAvatar" hidden></span><span id="helloText"></span></span>
           <span style="display:flex;gap:18px;align-items:center">
+            <!-- Ruby, 2026-12-15: the host media pack, always one tap away. -->
+            <a class="djd-logout" href="https://margolis.events/media" target="_blank" rel="noopener" style="text-decoration:none">Media Pack</a>
             <button type="button" class="djd-logout" id="profileEditToggle">Account</button>
             <button class="djd-logout" id="logout">Log out</button>
           </span>
@@ -1689,7 +1691,8 @@
           <div class="ifield" data-req><label>Event flyer <span class="req">*</span></label>
             <input type="file" data-f="flyer" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-pill="Upload flyer">
             ${s.flyerFile.value?`<p class="help">On file: ${esc(s.flyerFile.value)}</p>`:""}
-            <p class="help">JPG or PNG, 4:5 portrait (1080×1350), up to 10 MB. <strong>No AI flyers.</strong> Due 14 days out.</p></div>
+            <p class="help">JPG or PNG, 4:5 portrait (1080×1350), up to 10 MB. <strong>No AI flyers.</strong> Due 14 days out.</p>
+            <p class="help">Post it with our slides, reels and photos: <a href="https://margolis.events/media" target="_blank" rel="noopener" style="color:var(--maroon);text-decoration:none;font-weight:600">Media Pack</a></p></div>
           <div class="intake__nav"><button type="button" class="btn btn--green" data-save="flyer" data-i="${i}">Upload flyer <span class="arw" aria-hidden="true">&gt;</span></button></div>
           `)}
         </div>
