@@ -482,6 +482,13 @@
               </div>
               <div class="ft-row" id="dreqQuoteRow"><div id="dreqQuote"></div></div>
             </div>
+            <!-- The venue's terms, ticked per request (2026-12-15). Unticked
+                 again whenever the venue, a date, the times or the food plan
+                 change, because each of those moves the figure agreed to. -->
+            <div class="ft-card">
+              <div class="ft-head">Terms</div>
+              <label class="ft-row ft-check"><input type="checkbox" id="dreqAgree" data-req><span id="dreqAgreeText"></span></label>
+            </div>
             <p class="djd-err" id="dreqErr" style="margin:0"></p>
             <div class="intake__nav dreq-go"><button type="button" class="btn btn--green" id="dreqSubmit">Submit request</button></div>
           </div>
@@ -927,13 +934,16 @@
       const dates = [...new Set((payload.dates||[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d) && d>=today))].sort();
       if(!(payload.eventName||"").trim()) throw "Add an event name.";
       if(!dates.length) throw "Add at least one upcoming date.";
+      if(payload.agreeTerms!==true) throw "Agree to the terms to send this.";
       if(!s.dateRequests) s.dateRequests = [];
       const req = {
         id:"dreq-demo-"+Date.now(), eventName:payload.eventName, eventDescription:payload.eventDescription||"",
         venue:payload.venue||"Margolis (inside)", startTime:payload.startTime||"", endTime:payload.endTime||"",
         foodService:payload.foodService||"", coverCharge:payload.coverCharge||"", guestCount:payload.guestCount||"",
         createdAt:new Date().toISOString(),
-        dates:dates.map(d=>({date:d, status:"pending", bookingId:null, reviewedAt:null})),
+        termsAgreedAt:new Date().toISOString(),
+        dates:dates.map(d=>({date:d, status:"pending", bookingId:null, reviewedAt:null,
+          agreedMin:((payload.quote||{})[d]||{}).min||null, minLabel:((payload.quote||{})[d]||{}).label||""})),
       };
       s.dateRequests.unshift(req);
       demoSave(s); return {ok:true, request:req};
@@ -1804,7 +1814,7 @@
     </div>`).join("");
     box.querySelectorAll("[data-dreq-date]").forEach(el=>el.addEventListener("input", ()=>{
       dreqDateRows[+el.dataset.dreqDate] = el.value;
-      updateDreqQuote();
+      updateDreqQuote(); dreqUnagree();
     }));
     box.querySelectorAll("[data-dreq-rm]").forEach(b=>b.addEventListener("click", ()=>{
       dreqDateRows.splice(+b.dataset.dreqRm, 1);
@@ -1866,6 +1876,7 @@
     box.innerHTML = `<div class="dq"><div class="dq__h">Bar minimum for each date</div>${rows}
       <p class="dq__note">${isMargolis ? "Kitchen open adds $500 on top of the bar minimum. On a Friday or Saturday late night, the kitchen is a $500 fee you pay us instead." : "From the room's own minimums."}${start ? "" : " Add your start and end time for the exact figure."} Confirmed in writing when we approve each date.</p></div>`;
   }
+  function dreqDay(dt){ return new Date(dt + "T12:00:00").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"}); }
   function dreqStatusPill(status){
     if(status==="approved") return `<span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)">Approved</span>`;
     if(status==="declined") return `<span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#A03A2E">Declined</span>`;
@@ -1882,7 +1893,7 @@
         </div>
         <div class="evt__body" style="display:block">
           <ul class="djd-check">
-            ${r.dates.map(d=>`<li class="${d.status==="approved"?"done":""}"><span class="mk">${d.status==="approved"?ICO.check:d.status==="declined"?ICO.x:"&#8226;"}</span>${esc(d.date)} · ${dreqStatusPill(d.status)}</li>`).join("")}
+            ${r.dates.map(d=>`<li class="${d.status==="approved"?"done":""}"><span class="mk">${d.status==="approved"?ICO.check:d.status==="declined"?ICO.x:"&#8226;"}</span>${esc(dreqDay(d.date))}${d.agreedMin?` · ${DREQ_MONEY(d.agreedMin)} minimum${d.kitchenFee?` + ${DREQ_MONEY(d.kitchenFee)} kitchen fee`:""}`:""} · ${dreqStatusPill(d.status)}</li>`).join("")}
           </ul>
         </div>
       </div>`).join("");
@@ -1895,6 +1906,30 @@
   function updateDreqVenueNote(){
     const checked = document.querySelector('input[name="dreqVenue"]:checked');
     document.getElementById("dreqVenueNote").textContent = checked ? (DREQ_VENUE_NOTES[checked.value]||"") : "";
+    const v = checked ? checked.value : "Margolis (inside)";
+    const t = DREQ_TERMS[v] || DREQ_TERMS["Margolis (inside)"];
+    const at = document.getElementById("dreqAgreeText");
+    if(at) at.innerHTML = `I agree to the <a href="${t.url}" target="_blank" rel="noopener">${t.name} host terms</a> and the minimum for each date above.`;
+  }
+  /* The full terms live on each venue's own booking page; this links to
+     them rather than keeping a second copy here. */
+  const DREQ_TERMS = {
+    "Margolis (inside)": {name:"Margolis", url:"https://margolis.events/host-a-public-event"},
+    "The Patio": {name:"Patio", url:"https://margolis.events/host-a-public-event?venue=patio"},
+    "Fabrika": {name:"Fabrika", url:"https://margolis.events/host-a-public-event?venue=fabrika"},
+  };
+  function dreqUnagree(){
+    const b = document.getElementById("dreqAgree");
+    if(b && b.checked){ b.checked = false; b.dispatchEvent(new Event("change", {bubbles:true})); }
+  }
+  /* What was quoted for each date, as sent with the request. */
+  function dreqQuoteMap(venue, start, end, kitchen){
+    const out = {}; let err = "";
+    dreqDateRows.filter(Boolean).forEach(dt => {
+      const q = dreqQuoteOne(venue, dt, start, end, kitchen);
+      if(q.err) err = err || q.err; else out[dt] = {min:q.min, label:q.label};
+    });
+    return {quote:out, err};
   }
   let PAST_PARTIES = null;
   async function loadPastParties(){
@@ -1923,13 +1958,14 @@
     document.getElementById("dreqCover").value = p ? p.coverCharge : "";
     document.getElementById("dreqGuests").value = p ? p.guestCount : "";
     updateDreqVenueNote();
+    updateDreqQuote(); dreqUnagree();
   }
   function bindDreqForm(){
     renderDreqDates();
     updateDreqVenueNote();
     loadPastParties();
-    document.querySelectorAll('input[name="dreqVenue"]').forEach(r=>r.addEventListener("change", ()=>{ updateDreqVenueNote(); updateDreqQuote(); }));
-    ["dreqStart","dreqEnd","dreqFood"].forEach(id=>{ const el=document.getElementById(id); if(el){ el.addEventListener("input", updateDreqQuote); el.addEventListener("change", updateDreqQuote); } });
+    document.querySelectorAll('input[name="dreqVenue"]').forEach(r=>r.addEventListener("change", ()=>{ updateDreqVenueNote(); updateDreqQuote(); dreqUnagree(); }));
+    ["dreqStart","dreqEnd","dreqFood"].forEach(id=>{ const el=document.getElementById(id); if(el){ el.addEventListener("input", ()=>{ updateDreqQuote(); dreqUnagree(); }); el.addEventListener("change", ()=>{ updateDreqQuote(); dreqUnagree(); }); } });
     document.getElementById("dreqParty").addEventListener("change", e=>{
       if(e.target.value==="new"){ applyPartyFields(null); return; }
       const p = (PAST_PARTIES||[])[+e.target.value];
@@ -1953,15 +1989,19 @@
       const dates = dreqDateRows.filter(Boolean);
       if(!eventName){ errEl2.textContent = "Add an event name."; return; }
       if(!dates.length){ errEl2.textContent = "Add at least one upcoming date."; return; }
+      const qm = dreqQuoteMap(venue, startTime, endTime, foodService === "Kitchen service");
+      if(qm.err){ errEl2.textContent = qm.err; return; }
+      if(!document.getElementById("dreqAgree").checked){ errEl2.textContent = "Tick the box to agree to the terms."; return; }
       const btn = document.getElementById("dreqSubmit");
       btn.disabled = true; const orig = btn.textContent; btn.textContent = "Submitting…";
       try{
-        const out = await api(DASH_URL, {action:"requestDates", eventName, eventDescription, venue, startTime, endTime, foodService, coverCharge, guestCount, dates});
+        const out = await api(DASH_URL, {action:"requestDates", eventName, eventDescription, venue, startTime, endTime, foodService, coverCharge, guestCount, dates, agreeTerms:true, quote:qm.quote});
         DATE_REQUESTS.unshift(out.request);
         document.getElementById("dreqParty").value = "new";
         applyPartyFields(null);
         dreqDateRows = [""];
         renderDreqDates();
+        dreqUnagree(); updateDreqQuote();
         renderDateRequests();
         document.getElementById("dateReqBox").open = false;
       }catch(e){
