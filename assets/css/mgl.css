@@ -2809,7 +2809,7 @@ a:focus-visible, button:focus-visible, input:focus-visible{
    (sampled from the real Patio wordmark, assets/logos/patio.png),
    applied via a class on <body> — no component CSS is duplicated.
    ============================================================ */
-body.venue-patio{ --maroon:#ED6057; --maroon-deep:#C7473F; }
+body.venue-patio{ --maroon:#64732B; --maroon-deep:#546024; --mp-tint:#EEF1E3; }  /* green, 2026-12-15 */
 /* Patio's active-venue underline in the nav switcher uses the same
    greenery accent as the coldgate's Patio hover (#AFC755) instead of
    Patio's coral --maroon — Ruby, 2026-08-13: "the line under the Patio
