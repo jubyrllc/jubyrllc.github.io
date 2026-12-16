@@ -55,6 +55,7 @@ textarea:focus{outline:none;border-color:#777}
 pre.raw{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font:14px/1.55 var(--hn);color:var(--ink);margin:0}
 /* invite phone + link card previews */
 .phone{background:#000;border-radius:18px;border:1px solid #2a2a2a}
+.phone.white{background:#FAF8F4}.phone.white .art{color:#141210}
 .mainprev{padding:22px 18px;font-family:var(--hn)}
 .mainprev .k{color:var(--accent);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
 .mainprev .h{font-size:34px;font-weight:700;line-height:1.02;margin:8px 0 10px;white-space:pre-wrap}
@@ -111,20 +112,19 @@ const SECTIONS = [
      ["details","Details","TUESDAY, DECEMBER 29\n9 PM TO 12 AM\nMARGOLIS, 9 W WILDEY ST\n$10 · 21+"],
      ["link","Link (post)","LINK IN BIO"],["link2","Link (story)","JUBYR.COM/PHILLYREUNION"]]},
   ...[
-   "It’s been over a decade since we were all in the same city, on the same block, in the same room.",
-   "We’d be fools to think we could ever get everybody back in one place again.",
-   "We can never go back to being kids, back to being young, back to being nothing but potential.",
-   "But for one night, we can talk about what life used to be. Catch up on how it is. Look around a room and know the faces looking back.",
-   "Sometimes it feels like you all are all the love we’ve ever known. Being an adult is hard. But when we run into each other, no matter how long it’s been, it feels like family.",
-   "Some of us are famous now. Some of us never found the happiness we were looking for. Some of us will never call Philly home again.",
-   "But if you find yourself here, if you find yourself home, please come by. We deserve a night together.",
-   "A night to feel like kids again. We miss you all dearly, and we hope to see you soon.",
-   "Maybe we never spoke.\nMaybe we passed each other\na hundred times.\n\nIf you were here then,\nyou were part of what\nmade those years ours.\nYou’re part of us, too.\n\nCome through and\nbring your old crew.\n\nIf someone came to mind\nwhile you were reading this,\nsend it to them."
+   "It’s been over a decade since we were all\nin the same city,\non the same block,\nin the same room.",
+   "We can never go back to being kids,\nback to being young,\nback to being nothing but potential.",
+   "But for one night, we can talk about what life used to be. Catch up on how it is. Look around the room and know the faces looking back.",
+   "Sometimes it feels like you all are all the love we’ve ever known.\n\nNo matter how long it’s been, running into you still feels like family.",
+   "But if you find yourself here,\nif you find yourself home,\ncome through. Bring your crew.\n\nWe deserve a night together.",
+   "Maybe we never spoke.\nMaybe we passed each other a hundred times.\n\nIf you were here then,\nyou helped make those years ours.\nYou’re part of us, too."
   ].map((t, i) => ({id:"s" + (i + 2), title:"Slide " + (i + 2), n:i + 2, dl:[[`slide-${String(i + 2).padStart(2, "0")}.jpg`, "slide " + (i + 2)]], art:"body", fields:[["text","Text",t]]})),
-  {id:"s11", title:"Slide 11 · Memorial", n:11, dl:[["slide-11.jpg","slide 11"]], art:"mem",
+  {id:"s8", title:"Slide 8 · Memorial", n:8, dl:[["slide-08.jpg","slide 8"]], art:"mem",
    fields:[["h","Heading","IN LOVING MEMORY OF"],["names","Names","Mieka Pitone\nRohan Marley\nHector Montilla\nCleo Kelley\nJames Hibble"]]},
-  {id:"s12", title:"Slide 12 · Closing", n:12, dl:[["slide-12.jpg","slide 12"]], art:"close",
+  {id:"s9", title:"Slide 9 · Closing", n:9, dl:[["slide-09.jpg","slide 9"]], art:"close",
    fields:[["head","Big line","It’s a beautiful thing\nto be remembered."],["details","Details","CLASS OF 2012 TO 2017\nTUESDAY, DECEMBER 29  ·  9 PM TO 12 AM\nMARGOLIS, 9 W WILDEY ST, FISHTOWN\n$10  ·  21+"],["link","Link","LINK IN BIO"]]},
+  {id:"cap", title:"Caption closing (in the post caption, not on a slide)", art:"none",
+   fields:[["text","Caption","If someone came to mind while you were reading this, send it to them."]]},
   {group:"Invite page · jubyr.com/phillyreunion"},
   {id:"i1", title:"Opening screen", art:"cold",
    fields:[["poem","Poem","Once, we were kids\nwho got lost together.\nNow we are strangers, and\nwe want to see you again."],["sig","Under the poem","(Class of 2012-2017)"],["btn","Button","Enter the Reunion"]]},
@@ -138,7 +138,7 @@ const SECTIONS = [
      ["l1","Picture, big words","Once, we were kids\nwho got lost together."],["l2","Picture, orange line","The Philly Reunion  ·  Class of 2012 to 2017"],["l3","Picture, host line","Hosted by Ruby + Miles Johnston"]]}
 ];
 
-const KEY = "philly-pack-v1";
+const KEY = "philly-pack-v2";  /* v2: the final 9 slides (12-16); old edits were for the 12-slide draft */
 const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 const ORIG = {}, NOW = {};
 SECTIONS.forEach(s => s.fields && s.fields.forEach(([k, , v]) => { const id = s.id + "." + k; ORIG[id] = v; NOW[id] = saved[id] ?? v; }));
@@ -149,7 +149,7 @@ const v = (s, k) => NOW[s.id + "." + k];
 const el = (tag, cls, css, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; };
 const T = (css, text) => el("p", "t", css, text);
 const head = (n) => [T("left:80px;top:80px;font-size:22px;font-weight:500;letter-spacing:4px", "THE PHILLY REUNION"),
-                     T("right:80px;top:80px;font-size:22px;font-weight:500;letter-spacing:4px", `${n} / 12`)];
+                     T("right:80px;top:80px;font-size:22px;font-weight:500;letter-spacing:4px", `${n} / 9`)];
 function frame(w, h, bg, kids, after) {
   const f = el("div", "frame"); f.style.aspectRatio = `${w}/${h}`;
   const a = el("div", "art", `width:${w}px;height:${h}px`);
@@ -165,6 +165,7 @@ function fitBlock(p, maxW, maxH, size, lh) {
   while (s > 20 && (p.scrollWidth > maxW + 1 || p.offsetHeight > maxH)) { s -= 2; p.style.fontSize = s + "px"; p.style.lineHeight = Math.round(s * lh) + "px"; }
 }
 const DRAW = {
+  none() { return []; },
   flyer(s) {
     const parts = (H, off, link) => [
       T(`left:80px;top:${300 + off}px;font-size:40px;font-weight:700;letter-spacing:2px`, v(s, "k").toUpperCase()),
@@ -176,19 +177,21 @@ const DRAW = {
     return [frame(1080, 1350, "bg-slide-01.jpg", parts(1350, 0, "link")), frame(1080, 1920, "bg-story.jpg", parts(1920, 285, "link2"))];
   },
   body(s) {
-    const t = v(s, "text"), pre = t.includes("\n");
-    const p = T(`left:420px;width:${pre ? "auto" : "580px"};white-space:${pre ? "pre" : "pre-wrap"}`, t);
+    const t = v(s, "text");
+    /* One block per line Ruby typed, each balanced like the image script: no orphan words. */
+    const p = T("left:420px;width:580px;white-space:normal");
+    t.split("\n").forEach(seg => p.appendChild(el("span", "", "display:block;text-wrap:balance;min-height:1lh", seg)));
     return [frame(1080, 1350, s.dl[0][0].replace("slide", "bg-slide"), [...head(s.n), p], () => {
       fitBlock(p, 580, 1150, 46, 1.39); p.style.top = Math.round((1350 - p.offsetHeight) / 2) + "px"; })];
   },
   mem(s) {
-    return [frame(1080, 1350, "bg-slide-11.jpg", [...head(11),
+    return [frame(1080, 1350, "bg-slide-08.jpg", [...head(8),
       T("left:420px;top:470px;font-size:26px;font-weight:500;letter-spacing:4px", v(s, "h").toUpperCase()),
       T("left:420px;top:550px;font-size:48px;font-weight:300;line-height:70px", v(s, "names"))])];
   },
   close(s) {
     const hl = v(s, "head").split("\n").length, y = 430 + hl * 86 + 50, dl = v(s, "details").split("\n").length;
-    return [frame(1080, 1350, "bg-slide-12.jpg", [...head(12),
+    return [frame(1080, 1350, "bg-slide-09.jpg", [...head(9),
       T("left:80px;top:430px;font-size:66px;font-weight:700;line-height:86px;width:940px", v(s, "head")),
       T(`left:80px;top:${y}px;font-size:30px;line-height:46px;letter-spacing:1px;width:940px`, v(s, "details").toUpperCase()),
       T(`left:80px;top:${y + dl * 46 + 40}px;font-size:34px;font-weight:700;letter-spacing:1px`, v(s, "link").toUpperCase())])];
@@ -196,9 +199,9 @@ const DRAW = {
   cold(s) {
     const box = el("div", "", "position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px");
     box.appendChild(el("p", "", "margin:0;font-size:54px;font-weight:300;line-height:1.55;white-space:pre-wrap", v(s, "poem")));
-    box.appendChild(el("p", "", "margin:18px 0 0;font-size:34px;font-weight:300;font-style:italic;color:#bdb6a8", v(s, "sig")));
-    box.appendChild(el("p", "", "margin:60px 0 0;font-size:30px;border:1px solid #888;border-radius:999px;padding:16px 36px", v(s, "btn")));
-    const f = frame(1080, 1920, "bg-invite.jpg", [box]); f.classList.add("phone"); return [f];
+    box.appendChild(el("p", "", "margin:18px 0 0;font-size:34px;font-weight:300;font-style:italic;color:#8a847a", v(s, "sig")));
+    box.appendChild(el("p", "", "margin:60px 0 0;font-size:30px;letter-spacing:6px", v(s, "btn") + " →"));
+    const f = frame(1080, 1920, null, [box]); f.classList.add("phone", "white"); return [f];
   },
   main(s) {
     const d = el("div", "phone mainprev");
