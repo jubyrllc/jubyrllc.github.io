@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philly Reunion · Edit pack</title>
+<script src="assets/js/analytics.js?v=bad9abd2"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/jubyr-icon.png">
+<!-- Philly Reunion edit pack (Ruby 2026-12-15): every flyer, slide and
+     invite line in one place for Miles to read, rewrite and send back.
+     Each field redraws its preview as he types; nothing is saved on a
+     server, so "Copy my edits" / "Email Ruby" is how changes come back.
+     The finished images and raw text sit in assets/phillyreunion-pack/. -->
+<style>
+:root{--bg:#0b0b0b;--card:#141414;--line:#262626;--ink:#f3efe6;--muted:#8d877c;--accent:#FF8A3D;--cr:#F0ECD2;
+  --hn:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--hn);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px}
+header h1{font-size:clamp(30px,6vw,52px);font-weight:700;margin:0;line-height:1.05;letter-spacing:-.01em}
+header p{color:var(--muted);margin:10px 0 0}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:999px;padding:10px 16px;font-size:14px;color:var(--ink);background:none;cursor:pointer;font-family:inherit}
+.pill:hover{border-color:var(--ink)}
+.pill.solid{background:var(--ink);color:#111;border-color:var(--ink)}
+.pill svg{width:16px;height:16px;flex:none}
+h2.group{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:44px 0 14px;font-weight:500}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+@media (max-width:760px){.sec{grid-template-columns:1fr}}
+.sec h3{grid-column:1/-1;margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec h3 .acts{display:flex;gap:8px}
+.icon{width:34px;height:34px;border-radius:50%;border:1px solid #3a3a3a;display:inline-grid;place-items:center;color:var(--ink);background:none;cursor:pointer}
+.icon:hover{border-color:var(--ink)}
+.icon svg{width:16px;height:16px}
+.previews{display:flex;gap:12px;align-items:flex-start}
+.previews>*{flex:1;min-width:0}
+.frame{position:relative;width:100%;overflow:hidden;border-radius:6px;background:#000}
+.art{position:absolute;left:0;top:0;transform-origin:0 0;color:var(--cr);font-family:var(--hn)}
+.art .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{position:absolute;white-space:pre-wrap;margin:0}
+.fields{display:flex;flex-direction:column;gap:12px}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+textarea{width:100%;background:#0d0d0d;color:var(--ink);border:1px solid #2e2e2e;border-radius:8px;padding:10px 12px;font:15px/1.45 var(--hn);resize:vertical;min-height:44px}
+textarea:focus{outline:none;border-color:#777}
+.f.changed textarea{border-color:var(--accent)}
+.f .row{display:flex;justify-content:space-between;align-items:center}
+.reset{border:0;background:none;color:var(--accent);font:12px var(--hn);cursor:pointer;padding:0;visibility:hidden}
+.f.changed .reset{visibility:visible}
+.note textarea{border-style:dashed}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9}
+.bar .count{color:var(--muted);font-size:14px;margin-right:6px}
+@media (max-width:480px){.bar{gap:6px;padding:10px}.bar .pill{padding:9px 12px;font-size:13px}.bar .count{font-size:12px;margin:0}}
+pre.raw{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font:14px/1.55 var(--hn);color:var(--ink);margin:0}
+/* invite phone + link card previews */
+.phone{background:#000;border-radius:18px;border:1px solid #2a2a2a}
+.mainprev{padding:22px 18px;font-family:var(--hn)}
+.mainprev .k{color:var(--accent);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.mainprev .h{font-size:34px;font-weight:700;line-height:1.02;margin:8px 0 10px;white-space:pre-wrap}
+.mainprev .s{color:var(--muted);font-size:14px;white-space:pre-wrap}
+.mainprev dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px 0;border-top:1px solid #2a2a2a}
+.mainprev dl div{padding:10px 0;border-bottom:1px solid #2a2a2a}
+.mainprev dt{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.mainprev dd{margin:3px 0 0;font-size:14px;white-space:pre-wrap}
+.mainprev .b{background:var(--ink);color:#111;border-radius:999px;text-align:center;padding:12px;font-size:15px;font-weight:500}
+.mainprev .l{color:var(--muted);font-size:13px;margin:10px 0 18px}
+.mainprev .e{text-align:center;color:#bbb;font-size:20px;font-weight:300;margin:16px 0}
+.mainprev .m{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.mainprev .mn{text-align:center;font-size:16px;font-weight:300;white-space:pre-wrap;margin-top:6px}
+.card{border:1px solid #2a2a2a;border-radius:12px;overflow:hidden;background:#1b1b1b}
+.card .ct{padding:10px 12px}
+.card .ct b{display:block;font-size:14px}
+.card .ct span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.card .ct small{display:block;color:var(--muted);font-size:11px;margin-top:4px;text-transform:lowercase}
+.hint{color:var(--muted);font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Philly Reunion<br>edit pack</h1>
+  <p>Type over any line. The picture changes as you type. Then tap Copy my edits and send them to Ruby.</p>
+  <div class="dl">
+    <a class="pill" href="assets/phillyreunion-pack/phillyreunion-pack.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>All images</a>
+    <a class="pill" href="assets/phillyreunion-pack/philly-reunion-text.txt" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Raw text</a>
+    <a class="pill" href="https://jubyr.com/phillyreunion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live invite</a>
+  </div>
+</header>
+<div id="app"></div>
+<h2 class="group">All the text, as it reads now</h2>
+<pre class="raw" id="raw"></pre>
+</div>
+<div class="bar">
+  <span class="count" id="count">No edits yet</span>
+  <button class="pill solid" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Copy my edits</button>
+  <a class="pill" id="mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email Ruby</a>
+</div>
+
+<script>
+const IMG = "assets/phillyreunion-pack/";
+const DL = (f, t) => `<a class="icon" href="${IMG}${f}" download title="Download ${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></a>`;
+
+/* Every editable line. Each section lists its fields (key, label, text)
+   and how its preview is drawn. Text here matches the finished images. */
+const SECTIONS = [
+  {group:"Instagram"},
+  {id:"s1", title:"Slide 1 · Flyer", dl:[["slide-01.jpg","slide 1"],["flyer-feed-4x5.jpg","feed flyer"],["flyer-story-9x16.jpg","story flyer"]], art:"flyer",
+   fields:[["k","Top line","PHILLY REUNION"],["title","Big line","CLASS OF 2012 TO 2017"],["schools","Schools","MASTERMAN · CENTRAL · CAPA · PALUMBO · SLA + MORE"],
+     ["poem","Poem","ONCE, WE WERE KIDS\nWHO GOT LOST TOGETHER.\nNOW WE ARE STRANGERS, AND\nWE WANT TO SEE YOU AGAIN."],
+     ["details","Details","TUESDAY, DECEMBER 29\n9 PM TO 12 AM\nMARGOLIS, 9 W WILDEY ST\n$10 · 21+"],
+     ["link","Link (post)","LINK IN BIO"],["link2","Link (story)","JUBYR.COM/PHILLYREUNION"]]},
+  ...[
+   "It’s been over a decade since we were all in the same city, on the same block, in the same room.",
+   "We’d be fools to think we could ever get everybody back in one place again.",
+   "We can never go back to being kids, back to being young, back to being nothing but potential.",
+   "But for one night, we can talk about what life used to be. Catch up on how it is. Look around a room and know the faces looking back.",
+   "Sometimes it feels like you all are all the love we’ve ever known. Being an adult is hard. But when we run into each other, no matter how long it’s been, it feels like family.",
+   "Some of us are famous now. Some of us never found the happiness we were looking for. Some of us will never call Philly home again.",
+   "But if you find yourself here, if you find yourself home, please come by. We deserve a night together.",
+   "A night to feel like kids again. We miss you all dearly, and we hope to see you soon.",
+   "Maybe we never spoke.\nMaybe we passed each other\na hundred times.\n\nIf you were here then,\nyou were part of what\nmade those years ours.\nYou’re part of us, too.\n\nCome through and\nbring your old crew.\n\nIf someone came to mind\nwhile you were reading this,\nsend it to them."
+  ].map((t, i) => ({id:"s" + (i + 2), title:"Slide " + (i + 2), n:i + 2, dl:[[`slide-${String(i + 2).padStart(2, "0")}.jpg`, "slide " + (i + 2)]], art:"body", fields:[["text","Text",t]]})),
+  {id:"s11", title:"Slide 11 · Memorial", n:11, dl:[["slide-11.jpg","slide 11"]], art:"mem",
+   fields:[["h","Heading","IN LOVING MEMORY OF"],["names","Names","Mieka Pitone\nRohan Marley\nHector Montilla\nCleo Kelley\nJames Hibble"]]},
+  {id:"s12", title:"Slide 12 · Closing", n:12, dl:[["slide-12.jpg","slide 12"]], art:"close",
+   fields:[["head","Big line","It’s a beautiful thing\nto be remembered."],["details","Details","CLASS OF 2012 TO 2017\nTUESDAY, DECEMBER 29  ·  9 PM TO 12 AM\nMARGOLIS, 9 W WILDEY ST, FISHTOWN\n$10  ·  21+"],["link","Link","LINK IN BIO"]]},
+  {group:"Invite page · jubyr.com/phillyreunion"},
+  {id:"i1", title:"Opening screen", art:"cold",
+   fields:[["poem","Poem","Once, we were kids\nwho got lost together.\nNow we are strangers, and\nwe want to see you again."],["sig","Under the poem","(Class of 2012-2017)"],["btn","Button","Enter the Reunion"]]},
+  {id:"i2", title:"Main page", art:"main",
+   fields:[["k","Top line","The Philly Reunion"],["h","Headline","Class of\n2012 to 2017"],["sub","Under the headline","Every Philly school. One night. Masterman, Central, CAPA, Palumbo and SLA, and everyone else."],
+     ["when","When","Tuesday, December 29, 2026\n9 PM to 12 AM"],["where","Where","Margolis\n9 W Wildey St, Fishtown"],["entry","Entry","$10"],["host","Hosted by","Ruby + Miles Johnston"],
+     ["btn","Button","Get My Ticket · $10"],["link","Link under the button","Already in? See who's going"],["end","Under the photos","See you there."],
+     ["mh","Memorial heading","In loving memory of"],["mn","Memorial names","Mieka Pitone\nRohan Marley\nHector Montilla\nCleo Kelley\nJames Hibble"]]},
+  {id:"i3", title:"Link preview (when the link is texted)", art:"share",
+   fields:[["title","Title","Once, we were kids who got lost together."],["desc","Description","The Philly reunion · class of 2012 to 2017 · Tue, Dec 29 · 9 PM to 12 AM · Margolis, Fishtown · $10 · hosted by Ruby + Miles Johnston"],
+     ["l1","Picture, big words","Once, we were kids\nwho got lost together."],["l2","Picture, small line","The Philly Reunion  ·  Class of 2012 to 2017  ·  Hosted by Ruby + Miles Johnston"]]}
+];
+
+const KEY = "philly-pack-v1";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const ORIG = {}, NOW = {};
+SECTIONS.forEach(s => s.fields && s.fields.forEach(([k, , v]) => { const id = s.id + "." + k; ORIG[id] = v; NOW[id] = saved[id] ?? v; }));
+["note"].forEach(() => SECTIONS.forEach(s => { if (s.fields) { const id = s.id + ".note"; ORIG[id] = ""; NOW[id] = saved[id] ?? ""; } }));
+const v = (s, k) => NOW[s.id + "." + k];
+
+/* ---------- drawing (sizes copied from the image scripts) ---------- */
+const el = (tag, cls, css, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; };
+const T = (css, text) => el("p", "t", css, text);
+const head = (n) => [T("left:80px;top:80px;font-size:22px;font-weight:500;letter-spacing:4px", "THE PHILLY REUNION"),
+                     T("right:80px;top:80px;font-size:22px;font-weight:500;letter-spacing:4px", `${n} / 12`)];
+function frame(w, h, bg, kids, after) {
+  const f = el("div", "frame"); f.style.aspectRatio = `${w}/${h}`;
+  const a = el("div", "art", `width:${w}px;height:${h}px`);
+  if (bg) { const i = el("img", "bg"); i.src = IMG + bg; i.alt = ""; a.appendChild(i); }
+  kids.forEach(k => a.appendChild(k)); f.appendChild(a);
+  f._fit = () => { a.style.transform = `scale(${f.clientWidth / w})`; after && after(a); };
+  return f;
+}
+/* Shrink a block's font until it fits its box, like the image script does. */
+function fitBlock(p, maxW, maxH, size, lh) {
+  let s = size;
+  p.style.fontSize = s + "px"; p.style.lineHeight = Math.round(s * lh) + "px";
+  while (s > 20 && (p.scrollWidth > maxW + 1 || p.offsetHeight > maxH)) { s -= 2; p.style.fontSize = s + "px"; p.style.lineHeight = Math.round(s * lh) + "px"; }
+}
+const DRAW = {
+  flyer(s) {
+    const parts = (H, off, link) => [
+      T(`left:80px;top:${300 + off}px;font-size:40px;font-weight:700;letter-spacing:2px`, v(s, "k").toUpperCase()),
+      T(`left:80px;top:${352 + off}px;font-size:76px;font-weight:700;line-height:1.05;width:940px`, v(s, "title").toUpperCase()),
+      T(`left:82px;top:${452 + off}px;font-size:26px;letter-spacing:3px;width:930px`, v(s, "schools").toUpperCase()),
+      T(`left:420px;top:${620 + off}px;font-size:34px;line-height:48px;letter-spacing:1px;width:600px`, v(s, "poem").toUpperCase()),
+      T(`left:420px;top:${960 + off}px;font-size:34px;line-height:48px;letter-spacing:1px;width:600px`, v(s, "details").toUpperCase()),
+      T(`left:420px;top:${960 + off + v(s, "details").split("\n").length * 48 + 40}px;font-size:34px;font-weight:700;letter-spacing:1px;width:600px`, v(s, link).toUpperCase())];
+    return [frame(1080, 1350, "bg-slide-01.jpg", parts(1350, 0, "link")), frame(1080, 1920, "bg-story.jpg", parts(1920, 285, "link2"))];
+  },
+  body(s) {
+    const t = v(s, "text"), pre = t.includes("\n");
+    const p = T(`left:420px;width:${pre ? "auto" : "580px"};white-space:${pre ? "pre" : "pre-wrap"}`, t);
+    return [frame(1080, 1350, s.dl[0][0].replace("slide", "bg-slide"), [...head(s.n), p], () => {
+      fitBlock(p, 580, 1150, 46, 1.39); p.style.top = Math.round((1350 - p.offsetHeight) / 2) + "px"; })];
+  },
+  mem(s) {
+    return [frame(1080, 1350, "bg-slide-11.jpg", [...head(11),
+      T("left:420px;top:470px;font-size:26px;font-weight:500;letter-spacing:4px", v(s, "h").toUpperCase()),
+      T("left:420px;top:550px;font-size:48px;font-weight:300;line-height:70px", v(s, "names"))])];
+  },
+  close(s) {
+    const hl = v(s, "head").split("\n").length, y = 430 + hl * 86 + 50, dl = v(s, "details").split("\n").length;
+    return [frame(1080, 1350, "bg-slide-12.jpg", [...head(12),
+      T("left:80px;top:430px;font-size:66px;font-weight:700;line-height:86px;width:940px", v(s, "head")),
+      T(`left:80px;top:${y}px;font-size:30px;line-height:46px;letter-spacing:1px;width:940px`, v(s, "details").toUpperCase()),
+      T(`left:80px;top:${y + dl * 46 + 40}px;font-size:34px;font-weight:700;letter-spacing:1px`, v(s, "link").toUpperCase())])];
+  },
+  cold(s) {
+    const box = el("div", "", "position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px");
+    box.appendChild(el("p", "", "margin:0;font-size:54px;font-weight:300;line-height:1.55;white-space:pre-wrap", v(s, "poem")));
+    box.appendChild(el("p", "", "margin:18px 0 0;font-size:34px;font-weight:300;font-style:italic;color:#bdb6a8", v(s, "sig")));
+    box.appendChild(el("p", "", "margin:60px 0 0;font-size:30px;border:1px solid #888;border-radius:999px;padding:16px 36px", v(s, "btn")));
+    const f = frame(1080, 1920, "bg-invite.jpg", [box]); f.classList.add("phone"); return [f];
+  },
+  main(s) {
+    const d = el("div", "phone mainprev");
+    const add = (c, t) => d.appendChild(el("div", c, "", t));
+    add("k", v(s, "k")); add("h", v(s, "h")); add("s", v(s, "sub"));
+    const dl = el("dl"); [["When", "when"], ["Where", "where"], ["Entry", "entry"], ["Hosted by", "host"]].forEach(([a, k]) => {
+      const x = el("div"); x.appendChild(el("dt", "", "", a)); x.appendChild(el("dd", "", "", v(s, k))); dl.appendChild(x); });
+    d.appendChild(dl); add("b", v(s, "btn")); add("l", v(s, "link"));
+    const im = el("img", "", "width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block"); im.src = "https://margolis.events/assets/img/reunion-2010s/01.jpg"; im.alt = ""; d.appendChild(im);
+    add("e", v(s, "end")); add("m", v(s, "mh")); add("mn", v(s, "mn"));
+    return [d];
+  },
+  share(s) {
+    const c = el("div", "card");
+    const f = frame(1200, 630, "bg-share.jpg", [
+      el("p", "t", "left:0;right:0;top:200px;text-align:center;font-size:64px;font-weight:300;line-height:82px;color:#F4F0E6", v(s, "l1")),
+      el("p", "t", "left:0;right:0;top:398px;text-align:center;font-size:24px;color:#F08A4A", v(s, "l2"))]);
+    f.style.borderRadius = "0"; c.appendChild(f);
+    const ct = el("div", "ct"); ct.appendChild(el("b", "", "", v(s, "title"))); ct.appendChild(el("span", "", "", v(s, "desc"))); ct.appendChild(el("small", "", "", "jubyr.com"));
+    c.appendChild(ct); return [c];
+  }
+};
+
+/* ---------- page ---------- */
+const app = document.getElementById("app");
+const views = {};
+SECTIONS.forEach(s => {
+  if (s.group) { app.appendChild(el("h2", "group", "", s.group)); return; }
+  const sec = el("section", "sec"); sec.id = s.id;
+  const h = el("h3"); h.appendChild(el("span", "", "", s.title));
+  const acts = el("span", "acts"); acts.innerHTML = (s.dl || []).map(([f, t]) => DL(f, t)).join(""); h.appendChild(acts);
+  sec.appendChild(h);
+  const pv = el("div", "previews"); sec.appendChild(pv); views[s.id] = pv;
+  const fs = el("div", "fields");
+  [...s.fields, ["note", "Note for Ruby (optional)"]].forEach(([k, lab]) => {
+    const id = s.id + "." + k, f = el("div", "f" + (k === "note" ? " note" : ""));
+    const row = el("div", "row"); const l = el("label", "", "", lab); l.htmlFor = "f-" + id; row.appendChild(l);
+    const r = el("button", "reset", "", "Undo"); r.type = "button"; row.appendChild(r); f.appendChild(row);
+    const ta = el("textarea"); ta.id = "f-" + id; ta.value = NOW[id]; ta.rows = Math.max(1, NOW[id].split("\n").length);
+    if (k === "note") ta.placeholder = "Anything else about this one";
+    const set = val => { NOW[id] = val; f.classList.toggle("changed", k !== "note" && val !== ORIG[id]); save(); draw(s); };
+    ta.oninput = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; set(ta.value); };
+    r.onclick = () => { ta.value = ORIG[id]; ta.dispatchEvent(new Event("input")); };
+    f.classList.toggle("changed", k !== "note" && NOW[id] !== ORIG[id]);
+    f.appendChild(ta); fs.appendChild(f);
+  });
+  sec.appendChild(fs); app.appendChild(sec);
+});
+function draw(s) {
+  const pv = views[s.id]; pv.innerHTML = "";
+  const items = DRAW[s.art](s); items.forEach(i => pv.appendChild(i));
+  requestAnimationFrame(() => items.forEach(i => { i._fit && i._fit(); pv.querySelectorAll(".frame").forEach(f => RO.observe(f)); }));
+  summary();
+}
+const fitAll = () => document.querySelectorAll(".frame").forEach(f => f._fit && f._fit());
+/* Refit any preview whose box changes size (rotation, wrapping, fonts). */
+const RO = new ResizeObserver(es => es.forEach(e => e.target._fit && e.target._fit()));
+SECTIONS.filter(s => s.fields).forEach(draw);
+document.fonts && document.fonts.ready.then(fitAll);
+
+function save() { const o = {}; for (const id in NOW) if (NOW[id] !== ORIG[id]) o[id] = NOW[id]; localStorage.setItem(KEY, JSON.stringify(o)); }
+const label = id => { const [sid, k] = id.split("."); const s = SECTIONS.find(x => x.id === sid); const f = s.fields.find(x => x[0] === k); return s.title + " · " + (f ? f[1] : "Note"); };
+function edits() {
+  const out = [];
+  SECTIONS.filter(s => s.fields).forEach(s => {
+    s.fields.forEach(([k]) => { const id = s.id + "." + k; if (NOW[id] !== ORIG[id]) out.push(`[${label(id)}]\nWas:\n${ORIG[id]}\nNow:\n${NOW[id]}`); });
+    const n = NOW[s.id + ".note"]; if (n.trim()) out.push(`[${s.title} · Note]\n${n}`);
+  });
+  return out;
+}
+function summary() {
+  const e = edits();
+  document.getElementById("count").textContent = e.length ? `${e.length} edit${e.length > 1 ? "s" : ""}` : "No edits yet";
+  const body = e.length ? "Philly Reunion edits from Miles\n\n" + e.join("\n\n") : "";
+  document.getElementById("mail").href = "mailto:ruby@jubyr.com?subject=" + encodeURIComponent("Philly Reunion edits") + "&body=" + encodeURIComponent(body);
+  const raw = [];
+  SECTIONS.forEach(s => { if (s.group) raw.push("\n" + s.group.toUpperCase() + "\n"); else { raw.push(s.title.toUpperCase()); s.fields.forEach(([k, lab]) => raw.push(lab + ":\n" + NOW[s.id + "." + k])); raw.push(""); } });
+  document.getElementById("raw").textContent = raw.join("\n").trim();
+}
+document.getElementById("copy").onclick = async () => {
+  const e = edits(), b = document.getElementById("copy");
+  const text = e.length ? "Philly Reunion edits from Miles\n\n" + e.join("\n\n") : document.getElementById("raw").textContent;
+  try { await navigator.clipboard.writeText(text); } catch { const t = el("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const old = b.lastChild.textContent; b.lastChild.textContent = "Copied"; setTimeout(() => b.lastChild.textContent = old, 1600);
+};
+</script>
+</body>
+</html>
