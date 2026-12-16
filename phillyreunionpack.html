@@ -135,7 +135,7 @@ const SECTIONS = [
      ["mh","Memorial heading","In loving memory of"],["mn","Memorial names","Mieka Pitone\nRohan Marley\nHector Montilla\nCleo Kelley\nJames Hibble"]]},
   {id:"i3", title:"Link preview (when the link is texted)", art:"share",
    fields:[["title","Title","Once, we were kids who got lost together."],["desc","Description","The Philly reunion · class of 2012 to 2017 · Tue, Dec 29 · 9 PM to 12 AM · Margolis, Fishtown · $10 · hosted by Ruby + Miles Johnston"],
-     ["l1","Picture, big words","Once, we were kids\nwho got lost together."],["l2","Picture, small line","The Philly Reunion  ·  Class of 2012 to 2017  ·  Hosted by Ruby + Miles Johnston"]]}
+     ["l1","Picture, big words","Once, we were kids\nwho got lost together."],["l2","Picture, orange line","The Philly Reunion  ·  Class of 2012 to 2017"],["l3","Picture, host line","Hosted by Ruby + Miles Johnston"]]}
 ];
 
 const KEY = "philly-pack-v1";
@@ -214,8 +214,9 @@ const DRAW = {
   share(s) {
     const c = el("div", "card");
     const f = frame(1200, 630, "bg-share.jpg", [
-      el("p", "t", "left:0;right:0;top:200px;text-align:center;font-size:64px;font-weight:300;line-height:82px;color:#F4F0E6", v(s, "l1")),
-      el("p", "t", "left:0;right:0;top:398px;text-align:center;font-size:24px;color:#F08A4A", v(s, "l2"))]);
+      el("p", "t", "left:0;right:0;top:160px;text-align:center;font-size:64px;font-weight:300;line-height:82px;color:#F4F0E6", v(s, "l1")),
+      el("p", "t", "left:0;right:0;top:360px;text-align:center;font-size:26px;color:#F08A4A", v(s, "l2")),
+      el("p", "t", "left:0;right:0;top:410px;text-align:center;font-size:34px;font-weight:500;color:#F4F0E6", v(s, "l3"))]);
     f.style.borderRadius = "0"; c.appendChild(f);
     const ct = el("div", "ct"); ct.appendChild(el("b", "", "", v(s, "title"))); ct.appendChild(el("span", "", "", v(s, "desc"))); ct.appendChild(el("small", "", "", "jubyr.com"));
     c.appendChild(ct); return [c];
@@ -244,6 +245,7 @@ SECTIONS.forEach(s => {
     r.onclick = () => { ta.value = ORIG[id]; ta.dispatchEvent(new Event("input")); };
     f.classList.toggle("changed", k !== "note" && NOW[id] !== ORIG[id]);
     f.appendChild(ta); fs.appendChild(f);
+    requestAnimationFrame(() => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; });
   });
   sec.appendChild(fs); app.appendChild(sec);
 });
