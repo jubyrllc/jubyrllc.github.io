@@ -89,6 +89,9 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-0.01em}
 
 /* ---------- reading column ---------- */
 .djd-wrap{max-width:720px}
+/* Dashboard width on a wide screen (2026-12-18): the host half spreads to
+   two columns; the manager half keeps the reading width. */
+@media (min-width:960px){.djd-wrap{max-width:1160px}#mgrView{max-width:720px;margin-left:auto;margin-right:auto}}
 .mg-pad{padding-left:20px;padding-right:20px}
 .djd-note{color:var(--muted);font-size:14px;line-height:1.6}
 .djd-note strong{color:var(--ink);font-weight:600}

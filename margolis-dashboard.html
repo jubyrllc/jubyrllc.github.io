@@ -13,6 +13,42 @@
 <link rel="stylesheet" href="styles.css?v=e1b242bf">
 <style>
   .djd-wrap{max-width:680px;margin:0 auto}
+  /* Dashboard layout (2026-12-18). Phone: one column, ordered so what
+     needs doing comes before what is done. Wide: rating strip, then a
+     side column and a main column. */
+  .djd-dash{display:flex;flex-direction:column}
+  .djd-side,.djd-main{display:contents}
+  #lastEvent{order:1} #profilePanel{order:2} #w9Box{order:3} #djdErr{order:4}
+  #bookMore{order:5} #content{order:6} #cardBox{order:7} #payHistory{order:8}
+  #dateReqList{order:9} #dateReqBox{order:10}
+  @media (min-width:960px){
+    .djd-wrap{max-width:1160px}
+    #mgrView{max-width:680px;margin:0 auto}
+    .djd-dash{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:0 28px;align-items:start}
+    .djd-side,.djd-main{display:block;min-width:0}
+    .djd-side{position:sticky;top:96px}
+    .djd-side .djd-acts{flex-direction:column}
+    .djd-side .djd-act{text-align:center;justify-content:center}
+    .djd-main #content > .djd-section:first-child{margin-top:0}
+    .djd-side #lastEvent .djd-prof{margin-top:0}
+  }
+  /* The last event, compact (Ruby, 2026-12-18: "slightly minimized but
+     expandable ... show their overall sales and the rest of the details
+     only if they click"). Shut: name, date, met or short. Open: the lot. */
+  .djd-last summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+  .djd-last__k{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .djd-last__t{font-size:16px;overflow-wrap:anywhere}
+  .djd-last__d{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .djd-last__more{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:400}
+  .djd-last[open] .djd-last__more{display:none}
+  /* Open, in the narrow column: one stacked list. Name, date and verdict
+     are already on the summary line, so the row's own copies hide. */
+  .djd-last .djd-ns li{grid-template-columns:minmax(0,1fr);border-bottom:0;padding-top:0}
+  .djd-last .djd-ns__t,.djd-last .djd-ns__v,.djd-last .djd-ns__n + .djd-ns__d,.djd-last .djd-ns__d:empty{display:none}
+  .djd-last .djd-ns__n{text-align:left;font-size:22px;margin-bottom:6px}
+  .djd-last .djd-ns__n::after{content:"net bar sales";display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .djd-last .djd-ns__m{text-align:left;white-space:normal}
+  .djd-side > * + *{margin-top:14px}
   .djd-err{color:#A03A2E;font-size:14px;margin:14px 0;display:none}
   .djd-err.show{display:block}
   .djd-err--inline{margin:10px 0 0}
@@ -109,6 +145,12 @@
   .djd-score--good.djd-score--rate{background:#EEF5E8}
   .djd-score--fair.djd-score--rate{background:#FFF4CC}
   .djd-score--under.djd-score--rate{background:#FBE9E6}
+  @media (max-width:560px){
+    .djd-scores.djd-scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .djd-score{padding:12px 10px}
+    .djd-score .djd-score__n{font-size:20px}
+    .djd-score__k{font-size:9px;letter-spacing:.06em}
+  }
   .djd-tally{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px}
   /* More nights + net sales (2026-10-22). The list is a grid of rows, not
      a table, so a phone wraps each night instead of scrolling sideways. */
@@ -323,7 +365,7 @@
   .djd-task--on{outline:2px solid var(--maroon,#6E2A38);outline-offset:4px;transition:outline-color .6s}
 </style>
 <link rel="stylesheet" href="assets/forms-tix.css?v=d3899d16">
-<link rel="stylesheet" href="margolis-dashboard-skin.css?v=dc457860">
+<link rel="stylesheet" href="margolis-dashboard-skin.css?v=5af10464">
 </head>
 <body>
 
@@ -416,12 +458,21 @@
         <!-- Last event first (Ruby, 2026-12-02): the first thing a DJ sees
              is their most recent night, open. Drawn by renderPayHistory
              from the same myNightSales row as the history list. -->
+        <!-- A dashboard, not a list (Ruby, 2026-12-18: "design it to truly
+             function as a dashboard ... im afraid the list view will make
+             some features go unnoticed"). The rating strip across the top,
+             then two columns on a wide screen: the side column (last event,
+             compact; card on file; the two booking buttons) and the main
+             column (upcoming nights, history, the date request). Every
+             section stays a short tile that opens in place. On a phone both
+             columns dissolve (display:contents) and CSS order sets one
+             column with the to-dos first. -->
+        <div id="dashTop"></div>
+        <div class="djd-dash">
+        <aside class="djd-side">
         <div id="lastEvent"></div>
-        <div id="profilePanel"></div>
-        <div class="djd-w9" id="w9Box" hidden></div>
         <!-- Card on file, kept on the profile (2026-12-02). -->
         <div id="cardBox" hidden></div>
-        <p class="djd-err" id="djdErr"></p>
         <!-- More nights (2026-10-22). Two doors onto forms that already
              exist: the date request below, and the residency application
              on margolis.events, opened signed in. No second form. -->
@@ -429,9 +480,14 @@
           <button type="button" class="djd-act" data-more-dates>+ Request more dates</button>
           <a class="djd-act" id="resApply" href="https://margolis.events/apply-for-a-residency" target="_blank" rel="noopener">Apply for a residency &#8599;</a>
         </div>
+        <div id="dateReqList"></div>
+        </aside>
+        <div class="djd-main">
+        <div id="profilePanel"></div>
+        <div class="djd-w9" id="w9Box" hidden></div>
+        <p class="djd-err" id="djdErr"></p>
         <div id="content"><p class="djd-note" style="margin-top:20px">Loading your nights&hellip;</p></div>
         <div id="payHistory"></div>
-        <div id="dateReqList"></div>
         <details class="djd-prof" id="dateReqBox" style="margin-top:18px">
           <summary>Request additional dates</summary>
           <!-- Ticket-site form look (2026-11-19): one card per section,
@@ -498,6 +554,8 @@
             <div class="intake__nav dreq-go"><button type="button" class="btn btn--green" id="dreqSubmit">Submit request</button></div>
           </div>
         </details>
+        </div><!-- /.djd-main -->
+        </div><!-- /.djd-dash -->
         </div><!-- /#hostView -->
       </div>
     </section>
@@ -2501,9 +2559,14 @@
     /* Their rating first (Ruby, 2026-12-18: "an overall average rating ...
        as one of the first things they see"): the score strip sits above
        the last event, once, and no longer inside the history below. */
-    if(lastEl) lastEl.innerHTML = scores + (last ? `<details class="djd-prof djd-last" open>
-      <summary>Your last event</summary>
-      <div class="djd-prof__body"><ul class="djd-ns"><li>${nsBody(last).replace('<details class="djd-ns__h">','<details class="djd-ns__h" open>')}</li></ul></div></details>` : "");
+    const topEl = document.getElementById("dashTop");
+    if(topEl) topEl.innerHTML = scores;
+    if(lastEl) lastEl.innerHTML = last ? `<details class="djd-prof djd-last">
+      <summary><span class="djd-last__k">Your last event</span>
+        <span class="djd-last__t">${esc(last.title)}</span><span class="djd-last__v">${nsVerdict(last)}</span>
+        <span class="djd-last__d">${esc(payDay(last.date))}</span><span></span>
+        <span class="djd-last__more">Sales + details &darr;</span></summary>
+      <div class="djd-prof__body"><ul class="djd-ns"><li>${nsBody(last).replace('<details class="djd-ns__h">','<details class="djd-ns__h" open>')}</li></ul></div></details>` : "";
     el.innerHTML = owe + `<details class="djd-prof" style="margin-top:18px">
       <summary>Previous Event History
         <span class="djd-pill">${rows.length} since Jan 2026${rated?` &middot; ${f.met} of ${rated} met`:``}</span></summary>
