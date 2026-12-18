@@ -104,6 +104,11 @@
   .djd-score--good .djd-score__n{color:#3F6B21}
   .djd-score--fair .djd-score__n{color:#8A6400}
   .djd-score--under .djd-score__n{color:#A03A2E}
+  /* Met-minimum rating (Ruby, 2026-12-18): 85-100% green, 70-85% yellow,
+     under 70% red. The tile itself is tinted so the band reads at a glance. */
+  .djd-score--good.djd-score--rate{background:#EEF5E8}
+  .djd-score--fair.djd-score--rate{background:#FFF4CC}
+  .djd-score--under.djd-score--rate{background:#FBE9E6}
   .djd-tally{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px}
   /* More nights + net sales (2026-10-22). The list is a grid of rows, not
      a table, so a phone wraps each night instead of scrolling sideways. */
@@ -2446,13 +2451,19 @@
     if(!rows.length){ el.innerHTML = owe; return; }
     const f = h.summary || {};
     const rated = (f.met||0) + (f.short||0);
+    /* Rating off the share of their nights that met minimum (Ruby,
+       2026-12-18): 85% and up green, 70% up to 85% yellow, under 70% red.
+       Banded on the exact share; the rounded figure is only for show. */
+    const metShare = rated ? f.met / rated : null;
+    const metPct = rated ? Math.round(100 * metShare) : null;
+    const metBand = !rated ? "none" : metShare >= .85 ? "good" : metShare >= .70 ? "fair" : "under";
     const scores = `<div class="djd-scores">
         <div class="djd-score"><div class="djd-score__n">${f.nights}</div>
           <div class="djd-score__k">Nights</div></div>
         <div class="djd-score"><div class="djd-score__n">${f.average!=null ? payWhole(f.average) : "&mdash;"}</div>
           <div class="djd-score__k">Average net</div></div>
-        <div class="djd-score djd-score--${rated ? (f.short ? "fair" : "good") : "none"}"><div class="djd-score__n">${rated ? `${f.met}/${rated}` : "&mdash;"}</div>
-          <div class="djd-score__k">Met minimum</div></div>
+        <div class="djd-score djd-score--rate djd-score--${metBand}" title="${rated ? `${f.met} of ${rated} nights met the bar minimum` : "No night with a minimum yet"}"><div class="djd-score__n">${rated ? `${metPct}%` : "&mdash;"}</div>
+          <div class="djd-score__k">Met minimum${rated ? ` &middot; ${f.met}/${rated}` : ""}</div></div>
       </div>`;
     const withLine = r => (r.with||[]).length ? ` <span>&middot; with ${esc(r.with.join(", "))}</span>` : "";
     /* Their check for the night, off the same submission the old Past
