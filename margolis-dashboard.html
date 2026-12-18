@@ -19,7 +19,7 @@
   .djd-dash{display:flex;flex-direction:column}
   .djd-side,.djd-main{display:contents}
   #lastEvent{order:1} #w9Box{order:3} #djdErr{order:4}
-  #bookMore{order:5} #content{order:6} #cardBox{order:7} #payHistory{order:8}
+  #bookMore{order:5} #content{order:6} #cardBox{order:7} #mediaBox{order:7} #payHistory{order:8}
   #dateReqList{order:9} #dateReqBox{order:10}
   @media (min-width:960px){
     .djd-wrap{max-width:1160px}
@@ -56,7 +56,12 @@
      card stay on the page. Unlocks the moment the last step saves
      (renderProfilePanel runs after every save). */
   .djd-locked #dashTop,.djd-locked #lastEvent,.djd-locked #bookMore,.djd-locked #dateReqList,
-  .djd-locked #content,.djd-locked #payHistory,.djd-locked #dateReqBox{display:none!important}
+  .djd-locked #content,.djd-locked #payHistory,.djd-locked #dateReqBox,.djd-locked #mediaBox{display:none!important}
+  .djd-side > #mediaBox.ft-card{margin-top:12px}
+  .djd-mp__thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 14px 0}
+  .djd-mp__thumbs img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#eee}
+  .djd-mp__list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 14px 0;padding:0}
+  .djd-mp__list li{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:#F1F1EC;color:var(--muted);padding:4px 9px;border-radius:999px}
   .djd-lock{display:flex;gap:14px;align-items:flex-start;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;margin:14px 0 0;background:#fff;color:var(--muted);font-size:14px;line-height:1.5}
   .djd-lock .ico{width:20px;height:20px;flex:none;margin-top:1px;color:var(--ink)}
   .djd-lock b{display:block;color:var(--ink);font-size:15px}
@@ -498,6 +503,23 @@
         <div id="lastEvent"></div>
         <!-- Card on file, kept on the profile (2026-12-02). -->
         <div id="cardBox" hidden></div>
+        <!-- Media Pack (Ruby, 2026-12-18: "add the media pack as a card
+             under card on file with a little preview of what it does").
+             What it holds is read off margolis.events/media; the three
+             thumbnails are files from that pack, linked, not copied. -->
+        <div id="mediaBox" class="djd-task ft ft-card djd-mp">
+          <h4 class="ft-head">Media Pack <span class="ft-n">Free</span></h4>
+          <a class="djd-mp__thumbs" href="https://margolis.events/media" target="_blank" rel="noopener" aria-label="Open the Media Pack">
+            <img loading="lazy" alt="" src="https://margolis.events/assets/media-pack/Slides/Style%201%20Band/03%20Live%20DJs.jpg">
+            <img loading="lazy" alt="" src="https://margolis.events/assets/media-pack/Slides/Style%201%20Band/07%20Reserve%20a%20Couch.jpg">
+            <img loading="lazy" alt="" src="https://margolis.events/assets/media-pack/Countdown/9%20Tonight.jpg">
+          </a>
+          <p class="djd-note">Margolis posts to share after your flyer. Tag @margolisphilly.</p>
+          <ul class="djd-mp__list">
+            <li>Logo</li><li>Slides</li><li>Stories</li><li>Countdown</li><li>Reels</li><li>Caption</li><li>Event photos</li>
+          </ul>
+          <div class="intake__nav"><a class="btn" href="https://margolis.events/media" target="_blank" rel="noopener" style="text-decoration:none">Open Media Pack <span class="arw" aria-hidden="true">&#8599;</span></a></div>
+        </div>
         <!-- More nights (2026-10-22). Two doors onto forms that already
              exist: the date request below, and the residency application
              on margolis.events, opened signed in. No second form. -->
