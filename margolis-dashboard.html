@@ -168,8 +168,10 @@
   .djd-score--good.djd-score--rate{background:#EEF5E8}
   .djd-score--fair.djd-score--rate{background:#FFF4CC}
   .djd-score--under.djd-score--rate{background:#FBE9E6}
+  .djd-score__n small{font-size:.5em;opacity:.6;margin-left:2px;letter-spacing:0}
   @media (max-width:560px){
     .djd-scores.djd-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .djd-score--all{grid-column:1/-1}
     .djd-score{padding:12px 10px}
     .djd-score .djd-score__n{font-size:20px}
     .djd-score__k{font-size:9px;letter-spacing:.06em}
@@ -2589,7 +2591,16 @@
     const vsBand = vsShare == null ? "none" : vsShare >= .85 ? "good" : vsShare >= .70 ? "fair" : "under";
     const vsAvg = n => payWhole(n / vsRows.length);
     /* Shown rounded DOWN: 99.95% reads 99%, never a 100% they did not reach. */
+    /* Overall score (Ruby, 2026-12-18: "some sort of combination of the
+       two"): half Met minimum, half Of minimum, out of 100. Of minimum is
+       capped at 100% here so one big night cannot cover for the misses.
+       Same bands. Both halves count the same nights, so both exist or
+       neither does. */
+    const allShare = (rated && vsShare != null) ? (metShare + Math.min(vsShare, 1)) / 2 : null;
+    const allBand = allShare == null ? "none" : allShare >= .85 ? "good" : allShare >= .70 ? "fair" : "under";
     const scores = `<div class="djd-scores">
+        <div class="djd-score djd-score--rate djd-score--all djd-score--${allBand}" title="${allShare != null ? `Half how often you met the minimum (${metPct}%), half your sales against it (${Math.min(100, Math.floor(100 * vsShare + 1e-9))}%)` : "No night with a minimum yet"}"><div class="djd-score__n">${allShare != null ? `${Math.floor(100 * allShare + 1e-9)}<small>/100</small>` : "&mdash;"}</div>
+          <div class="djd-score__k">Overall score</div></div>
         <div class="djd-score"><div class="djd-score__n">${f.nights}</div>
           <div class="djd-score__k">Nights</div></div>
         <div class="djd-score"><div class="djd-score__n">${f.average!=null ? payWhole(f.average) : "&mdash;"}</div>
