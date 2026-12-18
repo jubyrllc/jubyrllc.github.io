@@ -169,7 +169,7 @@
   .djd-score--fair.djd-score--rate{background:#FFF4CC}
   .djd-score--under.djd-score--rate{background:#FBE9E6}
   @media (max-width:560px){
-    .djd-scores.djd-scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .djd-scores.djd-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
     .djd-score{padding:12px 10px}
     .djd-score .djd-score__n{font-size:20px}
     .djd-score__k{font-size:9px;letter-spacing:.06em}
@@ -2578,6 +2578,17 @@
     const metShare = rated ? f.met / rated : null;
     const metPct = rated ? Math.round(100 * metShare) : null;
     const metBand = !rated ? "none" : metShare >= .85 ? "good" : metShare >= .70 ? "fair" : "under";
+    /* Sales against minimum (Ruby, 2026-12-18: "measure the average
+       sales for their event against the average sales target/minimum of
+       the events they've had so far"). The same nights as Met minimum,
+       the ones the server scored met or short, so both tiles count one
+       set. Average net over average minimum is total over total. */
+    const vsRows = rows.filter(r => r.met === true || r.met === false);
+    const vsNet = vsRows.reduce((t,r) => t + r.net, 0), vsMin = vsRows.reduce((t,r) => t + r.minimum, 0);
+    const vsShare = vsMin > 0 ? vsNet / vsMin : null;
+    const vsBand = vsShare == null ? "none" : vsShare >= .85 ? "good" : vsShare >= .70 ? "fair" : "under";
+    const vsAvg = n => payWhole(n / vsRows.length);
+    /* Shown rounded DOWN: 99.95% reads 99%, never a 100% they did not reach. */
     const scores = `<div class="djd-scores">
         <div class="djd-score"><div class="djd-score__n">${f.nights}</div>
           <div class="djd-score__k">Nights</div></div>
@@ -2585,6 +2596,8 @@
           <div class="djd-score__k">Average net</div></div>
         <div class="djd-score djd-score--rate djd-score--${metBand}" title="${rated ? `${f.met} of ${rated} nights met the bar minimum` : "No night with a minimum yet"}"><div class="djd-score__n">${rated ? `${metPct}%` : "&mdash;"}</div>
           <div class="djd-score__k">Met minimum${rated ? ` &middot; ${f.met}/${rated}` : ""}</div></div>
+        <div class="djd-score djd-score--rate djd-score--${vsBand}" title="${vsShare != null ? `Your average night: ${vsAvg(vsNet)} net against an average minimum of ${vsAvg(vsMin)}` : "No night with a minimum yet"}"><div class="djd-score__n">${vsShare != null ? `${Math.floor(100 * vsShare + 1e-9)}%` : "&mdash;"}</div>
+          <div class="djd-score__k">Of minimum${vsShare != null ? ` &middot; ${vsAvg(vsNet)} / ${vsAvg(vsMin)}` : ""}</div></div>
       </div>`;
     const withLine = r => (r.with||[]).length ? ` <span>&middot; with ${esc(r.with.join(", "))}</span>` : "";
     /* Their check for the night, off the same submission the old Past
