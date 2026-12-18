@@ -181,6 +181,7 @@
   .djd-tip__ok b{color:#A9D18E}
   .djd-tip__bad b{color:#F0A99E}
   .djd-tip__list .djd-tip__r b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+  .djd-tip__lead{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#f4f1ea}
   .djd-tip__p{margin:8px 0 0;color:#bdb6aa;font-size:12px}
   .djd-score__n small{font-size:.5em;opacity:.6;margin-left:2px;letter-spacing:0}
   @media (max-width:560px){
@@ -2655,6 +2656,16 @@
     const tRow = (l, r, cls) => `<div class="djd-tip__r${cls ? " " + cls : ""}"><span>${l}</span><b>${r}</b></div>`;
     const tHead = t => `<div class="djd-tip__h">${t}</div>`;
     const tNote = t => `<p class="djd-tip__p">${t}</p>`;
+    /* One plain sentence on top of every breakdown (Ruby, 2026-12-18:
+       "describe the formula in words for people that arent good at math"). */
+    const tLead = t => `<p class="djd-tip__lead">${t}</p>`;
+    const L = {
+      all: "Two scores, each counted as half. One is how often you met your minimum. The other is how close your sales came to your minimum on a typical night, never counted above 100%. Add the halves for a score out of 100.",
+      nights: "Every night you've had at Margolis since January, newest first.",
+      avg: "All your bar sales added together, then split evenly across your nights. A night with no sales figure is left out so it does not drag your average down.",
+      met: "Of your nights that had a minimum, how many reached it. One dollar short counts as a miss here.",
+      vs: "How your typical night's sales compare with your typical minimum. 100% means right on it, over 100% means above it. Unlike Met minimum, a night just short still counts most of the way.",
+    };
     const none = tNote("No night with a minimum yet.");
     const half = x => (Math.floor(500 * x + 1e-9) / 10).toFixed(1);
     const byDate = rows.slice().sort((x, y) => y.date.localeCompare(x.date));
@@ -2662,30 +2673,30 @@
     const tList = (rs, fn) => `<div class="djd-tip__list">${rs.slice(0, TIP_MAX).map(fn).join("")}</div>` + (rs.length > TIP_MAX ? tNote(`+${rs.length - TIP_MAX} earlier`) : "");
     SCORE_TIPS = {
       all: allShare == null ? tHead("Overall score") + none :
-        tHead("Overall score") +
+        tHead("Overall score") + tLead(L.all) +
         tRow("Met minimum", `${pct1(metShare)} &times; &frac12; = ${half(metShare)}`) +
         tRow(`Of minimum${vsShare > 1 ? " (capped at 100%)" : ""}`, `${pct1(Math.min(vsShare, 1))} &times; &frac12; = ${half(Math.min(vsShare, 1))}`) +
         tRow(`${half(metShare)} + ${half(Math.min(vsShare, 1))}, rounded down`, `${Math.floor(100 * allShare + 1e-9)} / 100`, "djd-tip__t") +
         tNote("85 and up green · 70 to 84 yellow · under 70 red"),
-      nights: tHead(`Your nights since Jan 2026 · ${rows.length}`) +
+      nights: tHead(`Your nights since Jan 2026 · ${rows.length}`) + tLead(L.nights) +
         tList(byDate, r => tRow(`${esc(tDay(r.date))}${r.cancelled ? " · cancelled" : ""}`, esc(r.title))),
       avg: f.average == null ? tHead("Average net") + tNote("No night with a sales figure yet.") :
-        tHead("Average net") +
+        tHead("Average net") + tLead(L.avg) +
         tRow("Net bar sales, all nights", payWhole(f.total)) +
         tRow("Nights with a figure", `&divide; ${f.counted}`) +
         tRow("Average net", payWhole(f.average), "djd-tip__t") +
         (f.counted < f.nights ? tNote(`${f.nights - f.counted} night${f.nights - f.counted === 1 ? "" : "s"} with no figure left out.`) : ""),
       met: !rated ? tHead("Met minimum") + none :
-        tHead("Met minimum") +
+        tHead("Met minimum") + tLead(L.met) +
         tList(byDate.filter(r => r.met === true || r.met === false), r => tRow(esc(tDay(r.date)), r.met ? `${ICO.check} met` : `${ICO.x} short ${payWhole(r.shortBy)}`, r.met ? "djd-tip__ok" : "djd-tip__bad")) +
         tRow(`${f.met} met &divide; ${rated} nights`, `${metPct}%`, "djd-tip__t"),
       vs: vsShare == null ? tHead("Of minimum") + none :
-        tHead("Of minimum") +
+        tHead("Of minimum") + tLead(L.vs) +
         tRow(`Net bar sales, ${vsRows.length} nights`, payWhole(vsNet)) +
         tRow("Minimums, same nights", payWhole(vsMin)) +
         tRow(`Average night`, `${vsAvg(vsNet)} vs ${vsAvg(vsMin)}`) +
         tRow(`${vsAvg(vsNet)} &divide; ${vsAvg(vsMin)}`, `${Math.floor(100 * vsShare + 1e-9)}%`, "djd-tip__t") +
-        tNote("A night just short still counts most of the way here."),
+        "",
     };
     const tile = (key, cls, n, k) => `<div class="djd-score${cls}" data-tip="${key}" tabindex="0"><div class="djd-score__n">${n}</div><div class="djd-score__k">${k}</div></div>`;
     const scores = `<div class="djd-scores">
