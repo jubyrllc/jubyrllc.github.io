@@ -18,7 +18,7 @@
      side column and a main column. */
   .djd-dash{display:flex;flex-direction:column}
   .djd-side,.djd-main{display:contents}
-  #lastEvent{order:1} #profilePanel{order:2} #w9Box{order:3} #djdErr{order:4}
+  #lastEvent{order:1} #w9Box{order:3} #djdErr{order:4}
   #bookMore{order:5} #content{order:6} #cardBox{order:7} #payHistory{order:8}
   #dateReqList{order:9} #dateReqBox{order:10}
   @media (min-width:960px){
@@ -52,6 +52,21 @@
   .djd-last .djd-ns__n::after{content:"net bar sales";display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:2px}
   .djd-last .djd-ns__m{text-align:left;white-space:normal}
   .djd-side > * + *{margin-top:14px}
+  /* Locked until the profile is 100%: only the steps, the W-9 and the
+     card stay on the page. Unlocks the moment the last step saves
+     (renderProfilePanel runs after every save). */
+  .djd-locked #dashTop,.djd-locked #lastEvent,.djd-locked #bookMore,.djd-locked #dateReqList,
+  .djd-locked #content,.djd-locked #payHistory,.djd-locked #dateReqBox{display:none!important}
+  .djd-lock{display:flex;gap:14px;align-items:flex-start;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;margin:14px 0 0;background:#fff;color:var(--muted);font-size:14px;line-height:1.5}
+  .djd-lock .ico{width:20px;height:20px;flex:none;margin-top:1px;color:var(--ink)}
+  .djd-lock b{display:block;color:var(--ink);font-size:15px}
+  .djd-steps li{align-items:center;padding:10px 12px;border-radius:10px;margin:0 0 6px}
+  .djd-steps li.done{background:#EEF5E8}
+  .djd-steps li.todo{background:#FFF4CC;color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 #8A6400}
+  .djd-steps li.todo .mk{color:#8A6400}
+  .djd-steps__l{flex:1;min-width:0}
+  .djd-steps__ok{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#3F6B21;font-weight:400}
+  .djd-steps__go{flex:none;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:999px;background:var(--green);color:#fff;padding:7px 12px;cursor:pointer}
   .djd-err{color:#A03A2E;font-size:14px;margin:14px 0;display:none}
   .djd-err.show{display:block}
   .djd-err--inline{margin:10px 0 0}
@@ -470,6 +485,13 @@
              section stays a short tile that opens in place. On a phone both
              columns dissolve (display:contents) and CSS order sets one
              column with the to-dos first. -->
+        <!-- Steps first, and the rest locked until they are done (Ruby,
+             2026-12-18: "whatever they haven't completed ... highlighted.
+             dont allow them to open it or see any other details until all
+             the steps are complete"). The steps are the server's checklist
+             (dj_host_checklist), the one list profilePercent counts. -->
+        <div id="lockNote" hidden></div>
+        <div id="profilePanel"></div>
         <div id="dashTop"></div>
         <div class="djd-dash">
         <aside class="djd-side">
@@ -486,7 +508,6 @@
         <div id="dateReqList"></div>
         </aside>
         <div class="djd-main">
-        <div id="profilePanel"></div>
         <div class="djd-w9" id="w9Box" hidden></div>
         <p class="djd-err" id="djdErr"></p>
         <div id="content"><p class="djd-note" style="margin-top:20px">Loading your nights&hellip;</p></div>
@@ -1317,6 +1338,14 @@
     bar.querySelector(".djd-next__go").textContent = (n.verb || "Open") + " \u2192";
   }
   let LAST_ACCOUNT = null;
+  /* A step's button goes straight to its form (one listener, survives
+     every re-render of the panel). */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-step]"); if(!b) return;
+    e.preventDefault();
+    const it = ((LAST_ACCOUNT||{}).hostChecklist||[]).find(i => i.key === b.dataset.step);
+    if(it) goToItem(it);
+  });
   /* Opens the panel on one item and focuses its first field. Items only
      the sign-in page's profile step asks (type, genres) go there. */
   function goToItem(it, instant){
@@ -1357,8 +1386,15 @@
     const claim = account.claimedResidency;
     /* The server's list (dj_host_checklist() in margolis-dj-core.php),
        the same one profilePercent is counted from. Never re-derived here. */
-    const items = (account.hostChecklist||[]).map(i => [!!i.done, esc(i.label)]);
+    const steps = account.hostChecklist||[];
     renderNextBar(account);
+    LAST_ACCOUNT = account;
+    const locked = !complete && !account.isManager && !account.isGuest;
+    document.getElementById("hostView").classList.toggle("djd-locked", locked);
+    const lockEl = document.getElementById("lockNote");
+    lockEl.hidden = !locked;
+    lockEl.innerHTML = locked ? `<div class="djd-lock">${ICO.lock}<div><b>Your dashboard unlocks at 100%.</b>
+      Your rating, sales, upcoming nights and history open once every step below is done. ${steps.filter(i=>i.done).length} of ${steps.length} done.</div></div>` : "";
     const el = document.getElementById("profilePanel");
     const editBtn = document.getElementById("profileEditToggle");
     /* Always shown (Ruby, 2026-11-05): it used to appear only at 100%,
@@ -1371,7 +1407,9 @@
         : `Profile completion <span class="djd-bar"><i style="width:${p}%"></i></span> <span style="font-family:'IBM Plex Mono',monospace;font-size:13px">${p}%</span>`}</summary>
       <div class="djd-prof__body">
         ${!complete?`<p class="djd-note" style="margin:0 0 14px"><strong>All payouts are held until this hits 100%.</strong> We need your W9 to file taxes.</p>`:""}
-        ${editing?`<ul class="djd-check">${items.filter(([done])=>!done || profileEditMode).map(([done,label])=>`<li class="${done?"done":""}"><span class="mk">${done?ICO.check:"&#8226;"}</span>${label}</li>`).join("")}</ul>`:""}
+        ${editing?`<ul class="djd-check djd-steps">${steps.map(i=>`<li class="${i.done?"done":"todo"}"><span class="mk">${i.done?ICO.check:"&#8226;"}</span><span class="djd-steps__l">${esc(i.label)}</span>${i.done
+          ? `<span class="djd-steps__ok">Done</span>`
+          : (VIEW_AS ? "" : `<button type="button" class="djd-steps__go" data-step="${esc(i.key)}">${esc(i.verb||"Open")} &rarr;</button>`)}</li>`).join("")}</ul>`:""}
         ${claim?`<p class="djd-note" style="margin:0 0 4px"><strong>Residency:</strong> ${
           claim.status==="locked"
             ? `${esc(claim.title)}: <span style="color:var(--green)">locked in</span>`
