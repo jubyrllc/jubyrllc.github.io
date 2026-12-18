@@ -35,11 +35,14 @@
   /* The last event, compact (Ruby, 2026-12-18: "slightly minimized but
      expandable ... show their overall sales and the rest of the details
      only if they click"). Shut: name, date, met or short. Open: the lot. */
-  .djd-last summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-  .djd-last__k{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .djd-prof.djd-last summary{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+  .djd-last__row{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .djd-last__meta{display:flex;align-items:center;gap:12px;line-height:1}
+  .djd-last__meta .djd-band,.djd-last__meta > span{line-height:1}
+  .djd-last__k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:400}
   .djd-last__t{font-size:16px;overflow-wrap:anywhere}
   .djd-last__d{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
-  .djd-last__more{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:400}
+  .djd-last__more{line-height:1;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:400}
   .djd-last[open] .djd-last__more{display:none}
   /* Open, in the narrow column: one stacked list. Name, date and verdict
      are already on the summary line, so the row's own copies hide. */
@@ -2563,9 +2566,9 @@
     if(topEl) topEl.innerHTML = scores;
     if(lastEl) lastEl.innerHTML = last ? `<details class="djd-prof djd-last">
       <summary><span class="djd-last__k">Your last event</span>
-        <span class="djd-last__t">${esc(last.title)}</span><span class="djd-last__v">${nsVerdict(last)}</span>
-        <span class="djd-last__d">${esc(payDay(last.date))}</span><span></span>
-        <span class="djd-last__more">Sales + details &darr;</span></summary>
+        <span class="djd-last__t">${esc(last.title)}</span>
+        <span class="djd-last__row"><span class="djd-last__meta">${nsVerdict(last)}<span class="djd-last__d">${esc(payDay(last.date))}</span></span>
+        <span class="djd-last__more">Sales + details &darr;</span></span></summary>
       <div class="djd-prof__body"><ul class="djd-ns"><li>${nsBody(last).replace('<details class="djd-ns__h">','<details class="djd-ns__h" open>')}</li></ul></div></details>` : "";
     el.innerHTML = owe + `<details class="djd-prof" style="margin-top:18px">
       <summary>Previous Event History
