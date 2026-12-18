@@ -168,6 +168,20 @@
   .djd-score--good.djd-score--rate{background:#EEF5E8}
   .djd-score--fair.djd-score--rate{background:#FFF4CC}
   .djd-score--under.djd-score--rate{background:#FBE9E6}
+  .djd-score[data-tip]{cursor:help;outline:none}
+  .djd-score[data-tip]:focus-visible{box-shadow:inset 0 0 0 2px var(--green)}
+  .djd-tip{position:fixed;z-index:60;background:#1b1a18;color:#f4f1ea;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
+  .djd-tip__h{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#bdb6aa;margin:0 0 8px}
+  .djd-tip__r{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+  .djd-tip__r span{color:#d9d3c8;min-width:0}
+  .djd-tip__r b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
+  .djd-tip__r .ico{width:13px;height:13px}
+  .djd-tip__t{border-top:1px solid rgba(255,255,255,.18);margin-top:6px;padding-top:8px}
+  .djd-tip__t b{font-weight:700;color:#fff}
+  .djd-tip__ok b{color:#A9D18E}
+  .djd-tip__bad b{color:#F0A99E}
+  .djd-tip__list .djd-tip__r b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+  .djd-tip__p{margin:8px 0 0;color:#bdb6aa;font-size:12px}
   .djd-score__n small{font-size:.5em;opacity:.6;margin-left:2px;letter-spacing:0}
   @media (max-width:560px){
     .djd-scores.djd-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2524,6 +2538,36 @@
      the page somebody came for does not appear. */
   const payMoney = n => "$" + (Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
   const payWhole = n => "$" + Math.round(Number(n)||0).toLocaleString("en-US");
+  /* The rating strip's hover box: one floating element, filled from
+     SCORE_TIPS (set by renderPayHistory). Hover or keyboard focus opens it;
+     a tap toggles it on a phone; a tap anywhere else closes it. */
+  let SCORE_TIPS = {};
+  const scoreTip = (() => {
+    let box = null, on = null;
+    const hide = () => { if(box) box.hidden = true; on = null; };
+    const show = el => {
+      const html = SCORE_TIPS[el.dataset.tip]; if(!html) return hide();
+      if(!box){ box = document.createElement("div"); box.className = "djd-tip"; box.setAttribute("role", "tooltip"); document.body.appendChild(box); }
+      box.innerHTML = html; box.hidden = false; on = el;
+      const r = el.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
+      box.style.width = w + "px";
+      box.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + "px";
+      const below = r.bottom + 8, h = box.offsetHeight;
+      box.style.top = (below + h > innerHeight - 8 && r.top - h - 8 > 8 ? r.top - h - 8 : below) + "px";
+    };
+    const touch = () => matchMedia("(hover:none)").matches;
+    document.addEventListener("mouseover", e => { if(touch()) return; const t = e.target.closest("[data-tip]"); if(t && t !== on) show(t); else if(!t && on && !(box && box.contains(e.target))) hide(); });
+    /* A tap focuses the tile before its click lands, so focus opens the
+       box only from the keyboard; the click decides for a pointer. */
+    let pointer = false, downOn = null;
+    document.addEventListener("pointerdown", () => { pointer = true; downOn = on; }, true);
+    document.addEventListener("keydown", () => { pointer = false; }, true);
+    document.addEventListener("focusin", e => { const t = e.target.closest("[data-tip]"); if(t && !pointer) show(t); });
+    document.addEventListener("focusout", e => { if(e.target.closest("[data-tip]")) hide(); });
+    document.addEventListener("click", e => { const t = e.target.closest("[data-tip]"); if(t){ if(downOn === t && touch()) hide(); else show(t); } else if(!(box && box.contains(e.target))) hide(); });
+    addEventListener("scroll", hide, {passive:true}); addEventListener("resize", hide);
+    return {hide};
+  })();
   function payDay(d){
     try{ return new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"}); }
     catch(e){ return d; }
@@ -2598,17 +2642,56 @@
        neither does. */
     const allShare = (rated && vsShare != null) ? (metShare + Math.min(vsShare, 1)) / 2 : null;
     const allBand = allShare == null ? "none" : allShare >= .85 ? "good" : allShare >= .70 ? "fair" : "under";
+    /* Hover breakdowns (Ruby, 2026-12-18: "upon hover, break down how
+       each calculates. when you hover over nights, show previous dates").
+       Each tile carries data-tip; the box is one floating element drawn by
+       scoreTip() below, so the strip's rounded clipping never cuts it off.
+       A tap opens it on a phone. Every number here is one already on the
+       tile or on the server's rows: nothing new is counted. */
+    const tDay = d => { const x = new Date(d + "T12:00:00"); return x.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric", year: x.getFullYear() === new Date().getFullYear() ? undefined : "numeric"}); };
+    const pct1 = x => (Math.floor(1000 * x + 1e-9) / 10).toLocaleString("en-US") + "%";
+    const tRow = (l, r, cls) => `<div class="djd-tip__r${cls ? " " + cls : ""}"><span>${l}</span><b>${r}</b></div>`;
+    const tHead = t => `<div class="djd-tip__h">${t}</div>`;
+    const tNote = t => `<p class="djd-tip__p">${t}</p>`;
+    const none = tNote("No night with a minimum yet.");
+    const half = x => (Math.floor(500 * x + 1e-9) / 10).toFixed(1);
+    const byDate = rows.slice().sort((x, y) => y.date.localeCompare(x.date));
+    const TIP_MAX = 15;
+    const tList = (rs, fn) => `<div class="djd-tip__list">${rs.slice(0, TIP_MAX).map(fn).join("")}</div>` + (rs.length > TIP_MAX ? tNote(`+${rs.length - TIP_MAX} earlier`) : "");
+    SCORE_TIPS = {
+      all: allShare == null ? tHead("Overall score") + none :
+        tHead("Overall score") +
+        tRow("Met minimum", `${pct1(metShare)} &times; &frac12; = ${half(metShare)}`) +
+        tRow(`Of minimum${vsShare > 1 ? " (capped at 100%)" : ""}`, `${pct1(Math.min(vsShare, 1))} &times; &frac12; = ${half(Math.min(vsShare, 1))}`) +
+        tRow(`${half(metShare)} + ${half(Math.min(vsShare, 1))}, rounded down`, `${Math.floor(100 * allShare + 1e-9)} / 100`, "djd-tip__t") +
+        tNote("85 and up green · 70 to 84 yellow · under 70 red"),
+      nights: tHead(`Your nights since Jan 2026 · ${rows.length}`) +
+        tList(byDate, r => tRow(`${esc(tDay(r.date))}${r.cancelled ? " · cancelled" : ""}`, esc(r.title))),
+      avg: f.average == null ? tHead("Average net") + tNote("No night with a sales figure yet.") :
+        tHead("Average net") +
+        tRow("Net bar sales, all nights", payWhole(f.total)) +
+        tRow("Nights with a figure", `&divide; ${f.counted}`) +
+        tRow("Average net", payWhole(f.average), "djd-tip__t") +
+        (f.counted < f.nights ? tNote(`${f.nights - f.counted} night${f.nights - f.counted === 1 ? "" : "s"} with no figure left out.`) : ""),
+      met: !rated ? tHead("Met minimum") + none :
+        tHead("Met minimum") +
+        tList(byDate.filter(r => r.met === true || r.met === false), r => tRow(esc(tDay(r.date)), r.met ? `${ICO.check} met` : `${ICO.x} short ${payWhole(r.shortBy)}`, r.met ? "djd-tip__ok" : "djd-tip__bad")) +
+        tRow(`${f.met} met &divide; ${rated} nights`, `${metPct}%`, "djd-tip__t"),
+      vs: vsShare == null ? tHead("Of minimum") + none :
+        tHead("Of minimum") +
+        tRow(`Net bar sales, ${vsRows.length} nights`, payWhole(vsNet)) +
+        tRow("Minimums, same nights", payWhole(vsMin)) +
+        tRow(`Average night`, `${vsAvg(vsNet)} vs ${vsAvg(vsMin)}`) +
+        tRow(`${vsAvg(vsNet)} &divide; ${vsAvg(vsMin)}`, `${Math.floor(100 * vsShare + 1e-9)}%`, "djd-tip__t") +
+        tNote("A night just short still counts most of the way here."),
+    };
+    const tile = (key, cls, n, k) => `<div class="djd-score${cls}" data-tip="${key}" tabindex="0"><div class="djd-score__n">${n}</div><div class="djd-score__k">${k}</div></div>`;
     const scores = `<div class="djd-scores">
-        <div class="djd-score djd-score--rate djd-score--all djd-score--${allBand}" title="${allShare != null ? `Half how often you met the minimum (${metPct}%), half your sales against it (${Math.min(100, Math.floor(100 * vsShare + 1e-9))}%)` : "No night with a minimum yet"}"><div class="djd-score__n">${allShare != null ? `${Math.floor(100 * allShare + 1e-9)}<small>/100</small>` : "&mdash;"}</div>
-          <div class="djd-score__k">Overall score</div></div>
-        <div class="djd-score"><div class="djd-score__n">${f.nights}</div>
-          <div class="djd-score__k">Nights</div></div>
-        <div class="djd-score"><div class="djd-score__n">${f.average!=null ? payWhole(f.average) : "&mdash;"}</div>
-          <div class="djd-score__k">Average net</div></div>
-        <div class="djd-score djd-score--rate djd-score--${metBand}" title="${rated ? `${f.met} of ${rated} nights met the bar minimum` : "No night with a minimum yet"}"><div class="djd-score__n">${rated ? `${metPct}%` : "&mdash;"}</div>
-          <div class="djd-score__k">Met minimum${rated ? ` &middot; ${f.met}/${rated}` : ""}</div></div>
-        <div class="djd-score djd-score--rate djd-score--${vsBand}" title="${vsShare != null ? `Your average night: ${vsAvg(vsNet)} net against an average minimum of ${vsAvg(vsMin)}` : "No night with a minimum yet"}"><div class="djd-score__n">${vsShare != null ? `${Math.floor(100 * vsShare + 1e-9)}%` : "&mdash;"}</div>
-          <div class="djd-score__k">Of minimum${vsShare != null ? ` &middot; ${vsAvg(vsNet)} / ${vsAvg(vsMin)}` : ""}</div></div>
+        ${tile("all", ` djd-score--rate djd-score--all djd-score--${allBand}`, allShare != null ? `${Math.floor(100 * allShare + 1e-9)}<small>/100</small>` : "&mdash;", "Overall score")}
+        ${tile("nights", "", f.nights, "Nights")}
+        ${tile("avg", "", f.average != null ? payWhole(f.average) : "&mdash;", "Average net")}
+        ${tile("met", ` djd-score--rate djd-score--${metBand}`, rated ? `${metPct}%` : "&mdash;", `Met minimum${rated ? ` &middot; ${f.met}/${rated}` : ""}`)}
+        ${tile("vs", ` djd-score--rate djd-score--${vsBand}`, vsShare != null ? `${Math.floor(100 * vsShare + 1e-9)}%` : "&mdash;", `Of minimum${vsShare != null ? ` &middot; ${vsAvg(vsNet)} / ${vsAvg(vsMin)}` : ""}`)}
       </div>`;
     const withLine = r => (r.with||[]).length ? ` <span>&middot; with ${esc(r.with.join(", "))}</span>` : "";
     /* Their check for the night, off the same submission the old Past
