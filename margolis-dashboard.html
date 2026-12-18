@@ -182,6 +182,9 @@
   .djd-tip__bad b{color:#F0A99E}
   .djd-tip__list .djd-tip__r b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
   .djd-tip__lead{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#f4f1ea}
+  .djd-tip__key{display:flex;gap:14px;margin:8px 0 0;color:#d9d3c8;font-size:12px}
+  .djd-tip__key span{display:inline-flex;align-items:center;gap:6px}
+  .djd-tip__key i{width:9px;height:9px;border-radius:50%;display:inline-block}
   .djd-tip__p{margin:8px 0 0;color:#bdb6aa;font-size:12px}
   .djd-score__n small{font-size:.5em;opacity:.6;margin-left:2px;letter-spacing:0}
   @media (max-width:560px){
@@ -2677,7 +2680,7 @@
         tRow("Met minimum", `${pct1(metShare)} &times; &frac12; = ${half(metShare)}`) +
         tRow(`Of minimum${vsShare > 1 ? " (capped at 100%)" : ""}`, `${pct1(Math.min(vsShare, 1))} &times; &frac12; = ${half(Math.min(vsShare, 1))}`) +
         tRow(`${half(metShare)} + ${half(Math.min(vsShare, 1))}, rounded down`, `${Math.floor(100 * allShare + 1e-9)} / 100`, "djd-tip__t") +
-        tNote("85 and up green · 70 to 84 yellow · under 70 red"),
+        `<div class="djd-tip__key"><span><i style="background:#7FB069"></i>85+</span><span><i style="background:#E2B93B"></i>70 to 84</span><span><i style="background:#E07A6B"></i>under 70</span></div>`,
       nights: tHead(`Your nights since Jan 2026 · ${rows.length}`) + tLead(L.nights) +
         tList(byDate, r => tRow(`${esc(tDay(r.date))}${r.cancelled ? " · cancelled" : ""}`, esc(r.title))),
       avg: f.average == null ? tHead("Average net") + tNote("No night with a sales figure yet.") :
