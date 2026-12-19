@@ -585,8 +585,8 @@
             <div class="ft-card">
               <div class="ft-head">The night <span class="ft-n">Optional</span></div>
               <div class="ft-row ft-pair">
-                <div class="ifield"><label>Usual start time</label><input type="time" id="dreqStart"></div>
-                <div class="ifield"><label>Usual end time</label><input type="time" id="dreqEnd"></div>
+                <div class="ifield"><label>Usual start time</label><select id="dreqStart" data-half></select></div>
+                <div class="ifield"><label>Usual end time</label><select id="dreqEnd" data-half></select></div>
               </div>
               <div class="ft-row ft-pair3" id="dreqOpsWrap">
                 <div class="ifield"><label>Food plan</label>
@@ -2094,12 +2094,25 @@
       wrap.hidden = true;
     }
   }
+  /* Half-hour times only (Ruby, 2026-12-19: "every single booking form,
+     just do 30 minute intervals"). Evening first; an odd saved time is
+     added so it still shows. */
+  function halfSet(id, v){
+    const el = document.getElementById(id); if(!el) return;
+    const toM = x => { const m = /^(\d{2}):(\d{2})/.exec(x || ""); return m ? (+m[1]) * 60 + (+m[2]) : -1; };
+    const p2 = n => String(n).padStart(2, "0");
+    const mins = []; for(let t = 0; t < 1440; t += 30) mins.push(t);
+    const cur = toM(v); if(cur >= 0 && !mins.includes(cur)) mins.push(cur);
+    const ord = t => t < 720 ? t + 1440 : t; mins.sort((a, b) => ord(a) - ord(b));
+    el.innerHTML = `<option value="">Pick a time</option>` + mins.map(t => `<option value="${p2(Math.floor(t / 60))}:${p2(t % 60)}">${(Math.floor(t / 60) + 11) % 12 + 1}:${p2(t % 60)} ${t < 720 ? "AM" : "PM"}</option>`).join("");
+    el.value = cur >= 0 ? `${p2(Math.floor(cur / 60))}:${p2(cur % 60)}` : "";
+  }
   function applyPartyFields(p){
     document.getElementById("dreqName").value = p ? p.eventName : "";
     document.getElementById("dreqDesc").value = p ? p.eventDescription : "";
     document.querySelector(`input[name="dreqVenue"][value="${p ? p.venue : "Margolis (inside)"}"]`).checked = true;
-    document.getElementById("dreqStart").value = p ? p.startTime : "";
-    document.getElementById("dreqEnd").value = p ? p.endTime : "";
+    halfSet("dreqStart", p ? p.startTime : "");
+    halfSet("dreqEnd", p ? p.endTime : "");
     document.getElementById("dreqFood").value = p ? (p.foodService||"") : "";
     document.getElementById("dreqCover").value = p ? p.coverCharge : "";
     document.getElementById("dreqGuests").value = p ? p.guestCount : "";
@@ -2111,6 +2124,7 @@
     updateDreqVenueNote();
     loadPastParties();
     document.querySelectorAll('input[name="dreqVenue"]').forEach(r=>r.addEventListener("change", ()=>{ updateDreqVenueNote(); updateDreqQuote(); dreqUnagree(); }));
+    halfSet("dreqStart", ""); halfSet("dreqEnd", "");
     ["dreqStart","dreqEnd","dreqFood"].forEach(id=>{ const el=document.getElementById(id); if(el){ el.addEventListener("input", ()=>{ updateDreqQuote(); dreqUnagree(); }); el.addEventListener("change", ()=>{ updateDreqQuote(); dreqUnagree(); }); } });
     document.getElementById("dreqParty").addEventListener("change", e=>{
       if(e.target.value==="new"){ applyPartyFields(null); return; }
