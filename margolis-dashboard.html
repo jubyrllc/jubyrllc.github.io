@@ -1325,6 +1325,7 @@
       if(!window.Square) await new Promise((res, rej)=>{ const sc=document.createElement("script"); sc.src="https://web.squarecdn.com/v1/square.js"; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); });
       card = await window.Square.payments(cfg.applicationId, cfg.locationId).card();
       await card.attach("#profCardTarget");
+      if(window.mglScanCard) mglScanCard(card, "#profCardTarget");
     }catch(e){ fail("The card form could not load. Try again in a moment."); btn.disabled = false; btn.innerHTML = 'Try again <span class="arw" aria-hidden="true">&gt;</span>'; btn.addEventListener("click", ()=> startProfileCard(account, btn), {once:true}); return; }
     /* Grey until the authorization is ticked (form standard). */
     const consent = document.getElementById("cardConsent");
@@ -5547,6 +5548,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
   };
 })();
 </script>
+<script src="https://margolis.events/assets/js/scan-card.js?v=1" defer></script>
 <script src="https://jubyr.tools/assets/js/flyer-crop.js?v=2"></script>
 <script src="https://jubyr.tools/assets/js/face-crop.js?v=1"></script>
 <script src="https://jubyr.tools/assets/js/date-pop.js?v=1"></script>
