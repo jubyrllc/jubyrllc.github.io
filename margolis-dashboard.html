@@ -2317,7 +2317,16 @@
   /* The DJs the server read off a just-uploaded flyer go into this
      night's Lineup draft (not saved): the host checks them and presses
      Submit lineup. Names already in the draft are skipped. */
-  function takeFlyerDjs(ev, djs){
+  function takeFlyerDjs(ev, djs, saved){
+    /* A night with no lineup: the server already saved the flyer's DJs
+       (2026-12-28), so the draft starts from what is on file. */
+    if(saved){
+      const k = keyOf(ev);
+      lineupDraft[k] = lineupArr((ev.submission||{}).lineup?.value).slice();
+      flyerNote[k] = `Lineup saved from your flyer: ${saved}. Fix anything that\u2019s off.`;
+      activeTab[k] = "lineup";
+      return;
+    }
     if(!Array.isArray(djs) || !djs.length) return;
     const k = keyOf(ev);
     const key = n => String(n||"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -2474,7 +2483,7 @@
       openEditPart.delete(keyOf(ev) + "|" + kind);
       openCards.add(keyOf(ev));
       if(kind==="lineup") delete flyerNote[keyOf(ev)];
-      if(kind==="flyer") takeFlyerDjs(ev, out.flyerDjs);
+      if(kind==="flyer") takeFlyerDjs(ev, out.flyerDjs, out.lineupSaved);
       render();
     }catch(e){
       btn.disabled = false; btn.innerHTML = orig;
