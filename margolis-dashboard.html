@@ -703,7 +703,7 @@
         <tr><td>Friday or Saturday, ending by 9 PM</td><td>$2,000</td></tr>
         <tr><td>Friday or Saturday, 9 PM to 2 AM</td><td>$5,000</td></tr>
         <tr><td>Kitchen service</td><td>+ $500</td></tr>
-        <tr><td>Event running over four hours</td><td>+ $500</td></tr>
+        <tr><td>Each hour over four, kitchen included</td><td>+ $1,000</td></tr>
       </tbody>
     </table></div>
     <p>On a 9 PM to 2 AM night the kitchen takes last orders at 11 PM.</p>
@@ -931,6 +931,13 @@
   // Enabled by localStorage["margolis-dj-demo"]="1"; state persists in
   // localStorage so the login page and this page share one demo account.
   const DEMO = localStorage.getItem("margolis-dj-demo") === "1";
+  // A Posh link also asks for the scanner PIN they make there (Ruby, 2026-12-29).
+  const isPosh = u => /^https?:\/\/([a-z0-9-]+\.)*posh\.vip(\/|$)/i.test(String(u||"").trim());
+  document.addEventListener("input", e=>{
+    if(!e.target.matches || !e.target.matches('[data-f="ticket"]')) return;
+    const box = e.target.closest("[data-pane]").querySelector("[data-poshpin]");
+    if(box) box.hidden = !isPosh(e.target.value);
+  });
   function demoState(){ try{ return JSON.parse(localStorage.getItem("margolis-dj-demo-state"))||{}; }catch(e){ return {}; } }
   function demoSave(s){ localStorage.setItem("margolis-dj-demo-state", JSON.stringify(s)); }
   function demoSeedEvents(s){
@@ -1082,7 +1089,7 @@
     if(payload.action==="saveLineup"){ const ev=findEv(); const sub=ensureSub(ev); sub.lineup={value:payload.lineup,status:"pending"}; demoSave(s); return {ok:true, submission:sub}; }
     if(payload.action==="saveNoPresale"){ const ev=findEv(); const sub=ensureSub(ev); sub.ticketLink={value:"",status:"pending",noPresale:true}; demoSave(s); return {ok:true, submission:sub}; }
     if(payload.action==="saveListing"){ const ev=findEv(); ev.listing={short:payload.short, long:payload.long, by:"host"}; demoSave(s); return {ok:true, listing:ev.listing}; }
-    if(payload.action==="saveTicketLink"){ const ev=findEv(); const sub=ensureSub(ev); sub.ticketLink={value:payload.ticketLink,status:"pending"}; demoSave(s); return {ok:true, submission:sub}; }
+    if(payload.action==="saveTicketLink"){ const ev=findEv(); const sub=ensureSub(ev); sub.ticketLink={value:payload.ticketLink,status:"pending"}; sub.scanPin=payload.scanPin||""; demoSave(s); return {ok:true, submission:sub}; }
     if(payload.action==="saveFlyer"){ const ev=findEv(); const sub=ensureSub(ev); sub.flyerFile={value:payload.fileName||"flyer.png",status:"pending"}; demoSave(s); /* demo stand-in for the DJs the server reads off the flyer */ return {ok:true, submission:sub, flyerDjs:[{name:"DJ Aura",instagram:"djaura",known:true},{name:"Kingspy",instagram:"kingspy",known:true},{name:"Nova Reign",instagram:"",known:false}]}; }
     if(payload.action==="saveRsvp"){ const ev=findEv(); const sub=ensureSub(ev); if(payload.rsvpFree) sub.rsvpFree=payload.rsvpFree; if(payload.rsvpSold) sub.rsvpSold=payload.rsvpSold; demoSave(s); return {ok:true, submission:sub}; }
     if(payload.action==="partnerInvite"){ return {ok:true, scope:payload.scope, url:"https://jubyr.com/margolis-dashboard?join=demo0000000000000" + (payload.scope==="series"?"a":"n")}; }
@@ -1877,6 +1884,9 @@
           <div class="ifield"><label>Ticket link <span class="req">*</span></label>
             <input type="url" data-req data-f="ticket" placeholder="https://posh.vip/e/your-event" value="${esc(s.ticketLink.value)}">
             <p class="help">Once approved, guests go here instead of the waitlist, and the waitlist gets emailed.</p></div>
+          <div class="ifield" data-poshpin ${isPosh(s.ticketLink.value)?"":"hidden"}><label>Posh scanner PIN</label>
+            <input type="text" data-f="scanpin" maxlength="20" autocomplete="off" autocapitalize="characters" value="${esc(s.scanPin||"")}">
+            <p class="help">So our door can scan your tickets. On Posh: Event Details, Team &amp; Tracking, + Add Ticket Scanner Pin.</p></div>
           <div class="intake__nav"><button type="button" class="btn btn--green" data-save="ticket" data-i="${i}">Submit link <span class="arw" aria-hidden="true">&gt;</span></button></div>
           <div class="ifield">${s.ticketLink.noPresale?`<p class="help"><strong>No presale</strong> on file: door only.</p>`:""}
             <button type="button" class="djd-readmore" data-save="nopresale" data-i="${i}">No presale &middot; door only</button></div>
@@ -1997,34 +2007,50 @@
      own host pages. A quote, not a contract: the confirmation sets it. */
   const DREQ_MONEY = n => "$" + Number(n).toLocaleString("en-US");
   function dreqMins(t){ const m = /^(\d{1,2}):(\d{2})/.exec(t||""); return m ? (+m[1])*60 + (+m[2]) : null; }
+  /* Sunday to Thursday is over by midnight: $500 for each hour later, $1,000 for each hour
+     longer than four (Ruby, 2026-12-29), weeknightAdd() in script.js */
+  function dreqWeek(start, end){
+    let s = dreqMins(start), e = dreqMins(end);
+    if(s === null || e === null) return {add:0, longer:0, label:""};
+    if(s < 360) s += 1440;
+    while(e <= s) e += 1440;
+    const later = Math.max(0, Math.ceil((s + Math.min(e - s, 240) - 1440)/60 - .001)), longer = Math.max(0, Math.ceil((e - s)/60 - 4.001));
+    const say = (n, t, each) => n ? `, ${n === 1 ? "one hour" : n + " hours"} ${t} (+${DREQ_MONEY(n * each)})` : "";
+    return {add: later*500 + longer*1000, longer, label: say(later, "past midnight", 500) + say(longer, "longer", 1000)};
+  }
   function dreqQuoteOne(venue, date, start, end, kitchen){
     const d = new Date(date + "T12:00:00"), dow = d.getDay();
     const fri = dow === 5, sat = dow === 6, wknd = fri || sat;
     if(venue.indexOf("Fabrika") === 0){
-      return {min: sat ? 9000 : fri ? 7000 : 5000, label: "Fabrika food and beverage minimum"};
+      const week = wknd ? {add:0, label:""} : dreqWeek(start, end);
+      const f0 = dreqMins(start), f1 = dreqMins(end), fr = f0 === null || f1 === null ? 0 : ((f1 - f0 + 1440) % 1440)/60;
+      const three = !wknd && fr > 0 && fr < 3.01;   // three hours is 80%, Sunday to Thursday
+      return {min: (sat ? 9000 : fri ? 7000 : three ? 4000 : 5000) + week.add, label: "Fabrika food and beverage minimum" + (three ? ", three hours (-20%)" : "") + week.label};
     }
     if(venue.indexOf("Patio") >= 0){
       if(sat) return {min: 2500, label: "Patio minimum, kitchen included"};
       if(fri) return {min: 2000, label: "Patio minimum, kitchen included"};
       if(kitchen) return {min: 2000, label: "Patio minimum with the kitchen open"};
-      return {min: (dow === 0 || dow === 4) ? 1500 : 1000, label: dow === 0 || dow === 4 ? "Patio minimum" : "Patio minimum, one bartender ($1,500 with two)"};
+      return {min: 1500, label: "Patio minimum"};
     }
     if(dow === 1) return {err: "Mondays are not bookable at Margolis (a standing residency)."};
     const s = dreqMins(start), e0 = dreqMins(end);
-    let late = false, long = false;
+    let late = false, run = 0;
     if(s !== null){
       let e = e0; if(e !== null && e <= s) e += 1440;
       late = wknd && (s >= 21*60 || (e !== null && e > 21*60));
-      long = !late && e !== null && (e - s) / 60 > 4.001;
+      if(e !== null) run = (e - s) / 60;
     }
     if(late && ((document.getElementById("dreqFood")||{}).value || "") === "Outside catering") return {err: "Outside catering isn't available on a Friday or Saturday late night."};
     if(late) return {min: 5000, label: "Friday/Saturday late night", kitchenFee: kitchen ? 500 : 0};
-    let min = wknd ? 2000 : 1500;
-    if(long) min += 500;
+    /* three hours is 80%, never under $1,500; each hour past four is $1,000 with
+       the kitchen included (Ruby, 2026-12-29), the same as computeMinimum() */
+    const over = Math.max(0, Math.ceil(run - 4.001)), week = wknd ? {add:over*1000, label:over ? `, ${over === 1 ? "one extra hour" : over + " extra hours"} (+${DREQ_MONEY(over*1000)})` : ""} : dreqWeek(start, end), short = run > 0 && run < 3.01 && wknd;
+    let min = (short ? 1600 : wknd ? 2000 : 1500) + week.add;
     /* open then anyway (Ruby, 2026-12-29), the same as computeMinimum() */
-    const included = kitchen && wknd && s !== null && s >= 17*60 && e0 !== null && e0 > s && e0 <= 21*60;
+    const included = kitchen && (over > 0 || wknd && s !== null && s >= 17*60 && e0 !== null && e0 > s && e0 <= 21*60);
     if(kitchen && !included) min += 500;
-    return {min, label: (wknd ? "Friday/Saturday, finishing by 9 PM" : "Sunday to Thursday") + (long ? ", over four hours (+$500)" : "") + (included ? ", kitchen included" : kitchen ?", kitchen open (+$500)" : "")};
+    return {min, label: (wknd ? "Friday/Saturday, finishing by 9 PM" : "Sunday to Thursday") + (short ? ", 3 hours" : "") + week.label + (included ? ", kitchen included" : kitchen ?", kitchen open (+$500)" : "")};
   }
   function updateDreqQuote(){
     const box = document.getElementById("dreqQuote");
@@ -2401,7 +2427,7 @@
     if(kind==="ticket"){
       const v = card.querySelector('[data-f="ticket"]').value.trim();
       if(!/^https?:\/\//i.test(v)) return showErr("Please paste the full link, starting with http.");
-      payload = Object.assign({action:"saveTicketLink", ticketLink:v}, base);
+      payload = Object.assign({action:"saveTicketLink", ticketLink:v, scanPin:isPosh(v) ? card.querySelector('[data-f="scanpin"]').value.trim() : ""}, base);
     }
     if(kind==="listing"){
       const d = lsDraft[keyOf(ev)] || {short:"", long:""};
