@@ -2006,11 +2006,14 @@
       late = wknd && (s >= 21*60 || (e !== null && e > 21*60));
       long = !late && e !== null && (e - s) / 60 > 4.001;
     }
+    if(late && ((document.getElementById("dreqFood")||{}).value || "") === "Outside catering") return {err: "Outside catering isn't available on a Friday or Saturday late night."};
     if(late) return {min: 5000, label: "Friday/Saturday late night", kitchenFee: kitchen ? 500 : 0};
     let min = wknd ? 2000 : 1500;
     if(long) min += 500;
-    if(kitchen) min += 500;
-    return {min, label: (wknd ? "Friday/Saturday, finishing by 9 PM" : "Sunday to Thursday") + (long ? ", over four hours (+$500)" : "") + (kitchen ? ", kitchen open (+$500)" : "")};
+    /* open then anyway (Ruby, 2026-12-29), the same as computeMinimum() */
+    const included = kitchen && wknd && s !== null && s >= 17*60 && e0 !== null && e0 > s && e0 <= 21*60;
+    if(kitchen && !included) min += 500;
+    return {min, label: (wknd ? "Friday/Saturday, finishing by 9 PM" : "Sunday to Thursday") + (long ? ", over four hours (+$500)" : "") + (included ? ", kitchen included" : kitchen ?", kitchen open (+$500)" : "")};
   }
   function updateDreqQuote(){
     const box = document.getElementById("dreqQuote");
@@ -2030,7 +2033,7 @@
     }).join("");
     const isMargolis = venue.indexOf("Patio") < 0 && venue.indexOf("Fabrika") !== 0;
     box.innerHTML = `<div class="dq"><div class="dq__h">Bar minimum for each date</div>${rows}
-      <p class="dq__note">${isMargolis ? "Kitchen open adds $500 on top of the bar minimum. On a Friday or Saturday late night, the kitchen is a $500 fee you pay us instead." : "From the room's own minimums."}${start ? "" : " Add your start and end time for the exact figure."} Confirmed in writing when we approve each date.</p></div>`;
+      <p class="dq__note">${isMargolis ? "Kitchen open adds $500 on top of the bar minimum, or nothing on a Friday or Saturday from 5 to 9 PM. On a Friday or Saturday late night, the kitchen is a $500 fee you pay us instead." : "From the room's own minimums."}${start ? "" : " Add your start and end time for the exact figure."} Confirmed in writing when we approve each date.</p></div>`;
   }
   function dreqDay(dt){ return new Date(dt + "T12:00:00").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"}); }
   function dreqStatusPill(status){
