@@ -4317,7 +4317,7 @@
      assets/js/residency-admin.js; change both. */
   const RA_DAYS = [["tue","Tuesday"],["wed","Wednesday"],["thu","Thursday"],["fri","Friday"],["sat","Saturday"],["sun","Sunday"]];
   const RA_WEEKS = [["1","First"],["2","Second"],["3","Third"],["L","Last"]];
-  const RA_CADENCE = [["monthly","Every month"],["bimonthly","Every other month"],["quarterly","Once a season"],["weekly","Every week"],["biweekly","Every other week"]];
+  const RA_CADENCE = [["monthly","Every month"],["bimonthly","Every other month"],["quarterly","Every 3 months"],["weekly","Every week"],["biweekly","Every other week"]];
   const raWeekly = c => c === "weekly" || c === "biweekly";
   const raDate = d => { const [y,m,dd] = d.split("-").map(Number);
     return new Date(y, m-1, dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); };
