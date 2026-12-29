@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<!-- The link is jubyr.com/w9#t=<token>. What follows the # never leaves the
+     browser on its own: not to a server log, not as a referrer. No analytics
+     on this page, on purpose. -->
+<meta name="referrer" content="no-referrer">
+<title>W-9 · Jubyr LLC</title>
+<link rel="icon" type="image/png" href="/assets/jubyr-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=b2c429d9">
+<link rel="stylesheet" href="/assets/forms-tix.css?v=d3899d16">
+<link rel="stylesheet" href="/assets/w9/w9-form.css?v=f6d3484a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jubyr LLC">
+<meta property="og:title" content="Your W-9">
+<meta property="og:description" content="Fill it in and sign it here. About a minute.">
+<meta property="og:image" content="https://jubyr.com/assets/og-default.jpg?v=3">
+<style>
+  body{background:#F4F4EF}
+  .ft{min-height:100vh;min-height:100dvh}
+  .ft-intro h1{overflow-wrap:anywhere}
+  .w9-row{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-top:1px solid var(--ft-line)}
+  .w9-row .ft-btn:disabled{opacity:.4;cursor:default}
+  .w9-done svg{width:20px;height:20px}
+  /* The form sits beside its live copy when there is room for both. */
+  @media (min-width:1000px){ .ft-col.is-wide{max-width:980px} }
+</style>
+</head>
+<body>
+<main class="ft">
+  <div class="ft-col" id="col">
+    <div class="ft-top"><a href="/"><img src="/assets/jubyr-logo.png?v=2" alt="Jubyr LLC"></a><span class="ft-top__tag">W-9</span></div>
+
+    <div class="ft-intro">
+      <h1 id="title">Your W-9</h1>
+      <p class="ft-sub" id="sub" role="status">Loading&hellip;</p>
+    </div>
+
+    <p class="ft-err" id="err" role="alert" hidden></p>
+    <button type="button" class="ft-btn" id="retry" style="justify-self:start" hidden>Try again</button>
+
+    <div class="ft-card ft-done w9-done" id="have" hidden>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h2 id="haveHead" tabindex="-1" style="outline:0">We have your W-9.</h2>
+      <p id="haveNote">Nothing else to do.</p>
+      <button type="button" class="ft-btn ghost" id="again">Send a corrected one</button>
+    </div>
+
+    <div id="w9Box" hidden>
+      <div class="ft-card">
+        <div class="ft-head">Fill in and sign <span class="ft-n">About a minute</span></div>
+        <div id="w9Fill"></div>
+        <details class="w9f-rare" id="own"><summary>I already have a signed W-9</summary>
+          <div class="ifield"><label for="file">PDF or clear photo, 10 MB max</label>
+            <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" data-pill="Upload W-9"></div>
+          <div class="w9-row"><button type="button" class="ft-btn" id="send" disabled>Send my W-9</button></div>
+        </details>
+      </div>
+    </div>
+
+    <p class="ft-foot">Questions? <a href="mailto:ruby@jubyr.com">ruby@jubyr.com</a></p>
+  </div>
+</main>
+
+<script src="/assets/w9/w9-form.js?v=6227b41b"></script>
+<script>
+(function(){
+  "use strict";
+  /* One list, one token per person: jubyr.tools/w9. This page is the front of
+     it; w9-api.php keeps the file and marks the row received. */
+  var API = "https://jubyr.tools/w9-api.php";
+  var $ = function(id){ return document.getElementById(id); };
+  var T = (/(?:^#|&)t=([a-f0-9]{24})(?:&|$)/.exec(location.hash) || [])[1] || "";
+  var OFFLINE = "Couldn't connect. Check your connection and try again.";
+
+  async function post(body){
+    var r, d = {};
+    try{ r = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}); }
+    catch(e){ throw {msg:OFFLINE, again:true}; }
+    try{ d = await r.json(); }catch(e){}
+    if(!r.ok || !d.ok) throw {msg:d.error || "Something went wrong. Try again.", again:r.status !== 404};
+    return d;
+  }
+  function say(m){ $("err").textContent = m || ""; $("err").hidden = !m; }
+  function wide(on){ $("col").classList.toggle("is-wide", on); }
+
+  async function start(){
+    say(""); $("retry").hidden = true;
+    if(!T) return stop({msg:"This link isn't complete. Open it again from the message it came in, or ask Ruby for a new one."});
+    $("sub").textContent = "Loading\u2026";
+    var who;
+    try{ who = await post({action:"info", t:T}); }catch(e){ return stop(e); }
+    var P = who.payers || [], J = P.indexOf("Jubyr LLC") > -1, B = P.indexOf("Baly LLC") > -1;
+    $("title").textContent = "W-9 for " + who.name;
+    $("sub").textContent = "For your 1099 from " + [J && "Jubyr LLC", B && "Baly LLC (Margolis)"].filter(Boolean).join(" and ") + ".";
+    if(who.received) $("have").hidden = false; else open(who);
+    $("again").onclick = function(){ $("have").hidden = true; open(who); };
+  }
+  function stop(e){
+    $("sub").textContent = "We couldn't open this one.";
+    say(e.msg); $("retry").hidden = !e.again;
+  }
+  $("retry").onclick = start;
+
+  function open(who){
+    $("w9Box").hidden = false; wide(true);
+    if(!window.W9Form){ $("own").open = true; return; }
+    W9Form.mount($("w9Fill"), {
+      /* "Trina Edwards (Bayonetta)" on the list is Trina Edwards to the IRS */
+      name: String(who.name || "").replace(/\s*\([^)]*\)/g, "").trim(),
+      onSave: function(fileB64, sign){
+        return post({action:"upload", t:T, fileB64:fileB64, sign:sign}).catch(function(e){ throw e.msg; });
+      },
+      onDone: function(){ $("own").remove(); $("w9Box").querySelector(".ft-head").textContent = "Done"; wide(false); }
+    });
+  }
+
+  /* The backup: a W-9 they already signed. */
+  $("file").onchange = function(){
+    var f = this.files[0], bad = !f ? "" : f.size > 10 * 1024 * 1024 ? "That file is over 10 MB."
+      : !/\.(pdf|jpe?g|png)$/i.test(f.name) ? "It needs to be a PDF, or a JPG or PNG photo." : "";
+    say(bad); $("send").disabled = !f || !!bad;
+  };
+  $("send").onclick = async function(){
+    var b = this, f = $("file").files[0]; if(!f) return;
+    b.disabled = true; b.textContent = "Sending\u2026"; say("");
+    try{
+      var b64 = await new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(",")[1] || ""); }; r.onerror = function(){ no({msg:"Couldn't read that file. Try again."}); }; r.readAsDataURL(f); });
+      await post({action:"upload", t:T, fileB64:b64});
+      $("w9Box").remove(); wide(false);
+      $("again").remove(); $("have").hidden = false; $("haveHead").focus();
+      window.scrollTo(0, 0);
+    }catch(e){ say(e.msg); $("err").scrollIntoView({block:"center"}); b.disabled = false; }
+    b.textContent = "Send my W-9";
+  };
+
+  /* A second link opened in the same tab */
+  window.addEventListener("hashchange", function(){ location.reload(); });
+  start();
+})();
+</script>
+<script src="https://jubyr.tools/assets/js/upload-pill.js?v=1" defer></script>
+</body>
+</html>
