@@ -408,6 +408,7 @@
   .djd-task--on{outline:2px solid var(--maroon,#6E2A38);outline-offset:4px;transition:outline-color .6s}
 </style>
 <link rel="stylesheet" href="assets/forms-tix.css?v=d3899d16">
+<link rel="stylesheet" href="assets/w9/w9-form.css">
 <link rel="stylesheet" href="margolis-dashboard-skin.css?v=0177974b">
 </head>
 <body>
@@ -461,7 +462,7 @@
 
   <main id="top">
     <section class="box">
-      <div class="sechead sechead--photo sechead--band" style="background-image: linear-gradient(rgba(12,12,12,0.12), rgba(12,12,12,0.3)), url('assets/media/margolis/photo-25.jpg')">
+      <div class="sechead sechead--photo sechead--band" id="roomPhoto" style="background-image: linear-gradient(rgba(12,12,12,0.12), rgba(12,12,12,0.3)), url('assets/media/margolis/photo-25.jpg')">
         <span class="tag" id="secTag">DJs &amp; hosts</span>
         <h2 id="secTitle">Your nights.</h2>
         <p id="secSub">Lineup, flyer, and ticket link: one place per event.</p>
@@ -742,12 +743,13 @@
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__bottom">
-      <span class="status"><span class="dot" aria-hidden="true"></span> Margolis DJ &amp; host dashboard · Jubyr LLC</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span> <span id="footRoom">Margolis</span> DJ &amp; host dashboard · Jubyr LLC</span>
       <span class="footer__legal">&copy; 2026 Jubyr LLC &middot; <a href="mailto:ruby@margolisphilly.com" style="color:inherit">ruby@margolisphilly.com</a></span>
     </div>
   </div>
 </footer>
 
+<script src="assets/w9/w9-form.js"></script>
 <script>
   const burger = document.querySelector('.nav__burger');
   const menu = document.getElementById('mobilemenu');
@@ -997,7 +999,7 @@
         ["genres","Genres and venues you play","Genres","Pick","/margolis-login?do=genres", (a.genres||[]).length>0||(a.venues||[]).length>0],
         ["payout","Payout info: checks payable to + Zelle","Payout","Add","#task-payout", !!(a.payableTo&&a.zelle)],
         ["agreements","The agreement stack, signed","Agreements","Sign","#task-agreements", !!a.agreementsSigned],
-        ["w9","W-9 on file","W-9","Upload","#w9Box", !!a.hasW9],
+        ["w9","W-9 on file","W-9","Fill in","#w9Box", !!a.hasW9],
         ["nights","How your nights work","Nights","Agree","#task-nights", !!a.nightsAck],
       ].map(([key,label,short,verb,target,done])=>({key,label,short,verb,target,done}));
     }
@@ -1198,7 +1200,6 @@
   // ---------- W9 upload (gates payouts, not bookings) ----------
   // A plain file upload, same pattern as flyers and profile photos — no
   // third-party filing service, just a completed form in Ruby's files.
-  const IRS_W9_URL = "https://www.irs.gov/pub/irs-pdf/fw9.pdf";
   /* ---------- guest list (Ruby, 2026-10-22) ----------
      "a recurring list, of people who they let in for free on certain
      nights ... up to 10 people ... only valid on nights that they are the
@@ -1247,19 +1248,27 @@
   function renderW9(account){
     const box = document.getElementById("w9Box");
     box.hidden = false;
-    if(account.hasW9){ box.hidden = true; box.innerHTML = ""; return; }
+    if(account.hasW9){ if(box.querySelector(".w9f-done")) return; box.hidden = true; box.innerHTML = ""; return; }
     box.className = "djd-w9 djd-w9--warn";
-    /* One section card (ticket-site form look, 2026-11-19). */
-    box.innerHTML = `<div class="djd-task ft ft-card" data-gate>
+    /* Fill it in here (Ruby, 2026-12-28): typed answers land on the IRS's own
+       form, signed typed + drawn, saved as the PDF (assets/w9/w9-form.js).
+       Uploading a finished one stays as the backup. Drawn once per visit, so
+       a save elsewhere on the page never wipes a half-filled form. */
+    if(box.querySelector("#w9Fill")) return;
+    box.innerHTML = `<div class="djd-task ft ft-card">
       <h4 class="ft-head">W-9 <span class="ft-n">Missing</span></h4>
-      <div class="djd-w9 djd-w9--warn"><strong>Your W9 is missing.</strong> Your door charge is not paid until your
-      profile is set up and your W9 is on file: we can't properly file our taxes without it.</div>
-      <p class="djd-note">Fill out the IRS's own
-      <a href="${IRS_W9_URL}" target="_blank" rel="noopener">blank W9 form</a> (most PDF readers let
-      you type directly into it and sign), then upload the completed form here.</p>
+      <p class="djd-note" style="margin:14px!important">We can't pay you without it. Takes about a minute.</p>
+      <div id="w9Fill"></div>
+      <details class="w9f-rare" id="w9Have" data-gate><summary>I already have a signed W-9</summary>
       <div class="ifield" data-req><input type="file" id="w9File" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" data-pill="Upload W-9"></div>
       <div class="intake__nav"><button type="button" class="btn btn--green" id="w9Upload">Upload my W9 <span class="arw" aria-hidden="true">&gt;</span></button></div>
-      </div>`;
+      </details></div>`;
+    if(window.W9Form) W9Form.mount(document.getElementById("w9Fill"), {
+      name: account.name || "", under: ".mgx-bar,.mgx-sub",
+      onSave: (fileB64, sign) => api(AUTH_URL, {action:"saveW9", fileB64, sign}),
+      onDone: out => { clearErr(); document.getElementById("w9Have").remove(); box.querySelector(".djd-note").remove(); box.querySelector(".ft-n").textContent = "On file"; renderProfilePanel(out.account); }
+    });
+    else document.getElementById("w9Have").open = true;
     document.getElementById("w9Upload").addEventListener("click", async ()=>{
       const input = document.getElementById("w9File");
       const file = input.files && input.files[0];
@@ -2545,6 +2554,7 @@
   document.getElementById("logout").addEventListener("click", ()=>{
     localStorage.removeItem("margolis-dj-token");
     localStorage.removeItem("margolis-mgr-token");
+    localStorage.removeItem(ROOM_KEY);
     location.href = "/margolis-login";
   });
 
@@ -2885,6 +2895,25 @@
     document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
   }
 
+  /* The page wears the room of their next night (Ruby, 2026-12-28): a
+     Fabrika host sees Fabrika, not Margolis. The last room is remembered so
+     the right one is up before the nights load. */
+  const ROOM_KEY = "margolis-dj-room";
+  const ROOMS = {
+    "Margolis":  {url:"https://margolis.events/margolis", photo:"assets/media/margolis/photo-25.jpg"},
+    "Fabrika":   {url:"https://margolis.events/fabrika", photo:"assets/media/hosts/fabrika.jpg"},
+    "The Patio": {url:"https://margolis.events/patio", photo:"assets/media/hosts/patio.jpg"},
+  };
+  function wearRoom(name){
+    const r = ROOMS[name]; if(!r) return;
+    const mark = document.querySelector(".mgx-bar__mark");
+    mark.textContent = name; mark.href = r.url;
+    document.getElementById("footRoom").textContent = name;
+    document.getElementById("roomPhoto").style.backgroundImage = `linear-gradient(rgba(12,12,12,0.12), rgba(12,12,12,0.3)), url('${r.photo}')`;
+    if(!VIEW_AS) document.title = "Your Nights · " + name;
+  }
+  if(!VIEW_AS){ try{ wearRoom(localStorage.getItem(ROOM_KEY)); }catch(e){} }
+
   (async function init(){
     if(DESK_HANDOFF) await DESK_HANDOFF;
     if(!TOKEN){ location.href = "/margolis-login"; return; }
@@ -2930,7 +2959,12 @@
       EVENTS = out.events || [];
       ARCHIVE = out.archive || [];
       DATE_REQUESTS = out.dateRequests || [];
-      if(EVENTS.length) openCards.add(keyOf(EVENTS[0]));
+      if(EVENTS.length){
+        openCards.add(keyOf(EVENTS[0]));
+        const room = me.account.isManager && !VIEW_AS ? "Margolis" : EVENTS[0].venue || "Margolis";
+        wearRoom(room);
+        if(!VIEW_AS){ try{ localStorage.setItem(ROOM_KEY, room); }catch(e){} }
+      }
       render();
       startDoorPoll();
       renderDateRequests();
