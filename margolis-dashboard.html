@@ -4320,7 +4320,7 @@
   const RA_CADENCE = [["monthly","Every month"],["bimonthly","Every other month"],["quarterly","Every 3 months"],["weekly","Every week"],["biweekly","Every other week"]];
   const raWeekly = c => c === "weekly" || c === "biweekly";
   const raDate = d => { const [y,m,dd] = d.split("-").map(Number);
-    return new Date(y, m-1, dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); };
+    return new Date(y, m-1, dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"}); };
 
   function offeredLine(t){
     return `<p class="mgr-meta" style="margin-top:8px"><b>You offered:</b> ${esc(t.slotWords)} &middot; ${esc(t.shape)} &middot; ${esc(t.hoursWords)} &middot; $${Number(t.minimum).toLocaleString("en-US")} min &middot; ${t.dateCount} night${t.dateCount===1?"":"s"}</p>
@@ -4363,7 +4363,6 @@
 
   function renderResidencyApps(){
     const apps = M.resApps || [];
-    const year = M.resAppYear || 2027;
     const c = M.resAppCnt || {};
     const pending = apps.filter(a => a.status === "pending");
     const scope = M.resAppScope || "pending";
@@ -4374,8 +4373,8 @@
     const chip = (k, label, n) => `<button type="button" class="mgr-chip${(M.resAppScope||"pending")===k?" mgr-chip--dark":""}" data-act="resappscope" data-scope="${k}">${label}${n?" "+n:""}</button>`;
 
     let h = (window.ResidencyInvites ? window.ResidencyInvites.html() : "") + `<div class="mgr-card">
-      <h3>${year} residency applications</h3>
-      <div class="mgr-meta">Hosts pick a first night, hours and how often on <a class="mgr-link" href="https://margolis.events/apply-for-a-residency" target="_blank" rel="noopener">margolis.events/apply-for-a-residency</a>.
+      <h3>Residency applications</h3>
+      <div class="mgr-meta">Hosts apply on the <a class="mgr-link" href="https://margolis.events/margolis?venue=margolis&amp;type=residency#bookUs" target="_blank" rel="noopener">Margolis booking card</a>. No call is booked, so you reach out.
       <b>Nothing reaches the public site until you confirm it.</b></div>
       ${resDeadlineLine(pending.length)}
       <div class="mgr-chips" style="margin-top:10px">
@@ -4400,7 +4399,7 @@
          a seasonal one, and it is the number she is actually deciding. */
       const dateList = (a.dates||[]).map(d => {
         const [y,m,dd] = d.split("-").map(Number);
-        return new Date(y, m-1, dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+        return new Date(y, m-1, dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
       });
       const badge = a.status === "confirmed" ? `<span class="mgr-chip mgr-chip--ok">Confirmed</span>`
                   : a.status === "declined"  ? `<span class="mgr-chip mgr-chip--bad">Declined</span>`
@@ -4425,7 +4424,7 @@
           ${(a.details||[]).map(([k,v])=>`<p class="mgr-meta" style="margin-top:6px"><b>${esc(k)}:</b> ${
             /^https?:\/\//.test(v)?`<a class="mgr-link" href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</p>`).join("")}
           <p style="margin-top:10px;white-space:pre-wrap">${esc(a.about||"")}</p>
-          <p class="mgr-meta" style="margin-top:8px"><b>${dateList.length} night${dateList.length===1?"":"s"} in ${year}:</b> ${dateList.join(" &middot; ")}</p>
+          <p class="mgr-meta" style="margin-top:8px"><b>${dateList.length} night${dateList.length===1?"":"s"}:</b> ${dateList.join(" &middot; ")}</p>
           ${a.note?`<p class="mgr-meta" style="margin-top:6px"><b>Your note:</b> ${esc(a.note)}</p>`:""}
           ${a.counterTerms && a.status === "countered" ? offeredLine(a.counterTerms) : ""}
           ${M.resAppCounter === a.id ? counterForm(a) : ""}
@@ -5080,7 +5079,7 @@ Repeating nights get an end date, one-offs are deleted. Everything before ${from
         const mailEl = card.querySelector("[data-resapp-email]");
         const a = (M.resApps||[]).find(x => x.id === id);
         if(decision === "confirm" && a){
-          if(!confirm(`Confirm ${a.name} on the ${a.slotWords.toLowerCase()}, ${a.dateCount} night${a.dateCount===1?"":"s"} in ${M.resAppYear}?\n\nThis publishes them to margolis.events.`)) return;
+          if(!confirm(`Confirm ${a.name} on the ${a.slotWords.toLowerCase()}, ${a.dateCount} night${a.dateCount===1?"":"s"}?\n\nThis publishes them to margolis.events.`)) return;
         }
         if(decision === "decline" && a && !confirm(`Decline ${a.name}?`)) return;
         if(decision === "accept" && a && a.counterTerms){
