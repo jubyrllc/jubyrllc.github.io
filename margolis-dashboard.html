@@ -2022,9 +2022,10 @@
     const d = new Date(date + "T12:00:00"), dow = d.getDay();
     const fri = dow === 5, sat = dow === 6, wknd = fri || sat;
     if(venue.indexOf("Fabrika") === 0){
-      const week = wknd ? {add:0, label:""} : dreqWeek(start, end);
+      const week = wknd || dreqMins(end) <= 900 && dreqMins(end) > dreqMins(start) ? {add:0, label:""} : dreqWeek(start, end);
       const f0 = dreqMins(start), f1 = dreqMins(end), fr = f0 === null || f1 === null ? 0 : ((f1 - f0 + 1440) % 1440)/60;
-      const three = fr > 0 && fr < 3.01 && (!wknd || (f1 > f0 && f1 <= 1260)), base = sat ? 9000 : fri ? 7000 : 5000;   // three hours is 80%; Friday or Saturday only when it is over by 9 PM
+      const three = fr > 0 && fr < 3.01 && (!wknd || (f1 > f0 && f1 <= 1260)), byThree = f0 !== null && f1 !== null && f1 > f0 && f1 <= 900, base = byThree ? 5000 : sat ? 9000 : fri ? 7000 : 5000;   // over by 3 PM is $5,000 any day (Ruby, 2026-12-29)
+        // three hours is 80%; Friday or Saturday only when it is over by 9 PM
       return {min: (three ? base * .8 : base) + week.add, label: "Fabrika food and beverage minimum" + (three ? ", three hours (-20%)" : "") + week.label};
     }
     if(venue.indexOf("Patio") >= 0){
