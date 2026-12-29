@@ -1,0 +1,37 @@
+/* w9-form.js. Colors and fields come from the page's own .ft form styles. */
+#w9Box .ft-card{overflow:clip}  /* hidden would stop the form sticking */
+#w9Fill{container-type:inline-size}
+.w9f{display:grid;gap:0;min-width:0}
+.w9f-view{position:sticky;top:var(--w9-top,0px);z-index:5;min-width:0;background:#fff;border-bottom:1px solid var(--ft-line,#DDDDD3);overflow:hidden}
+.w9f-view canvas{display:block;width:100%}
+.w9f-in{min-width:0}
+.w9f-in input,.w9f-in select,.w9f-pad{scroll-margin:calc(var(--w9-top,0px) + 110px) 0 90px}
+.w9f-opt{color:var(--ft-muted,#5D5D56);font-weight:400}
+.w9f-csz{display:grid;grid-template-columns:minmax(0,1fr) 84px 100px;gap:8px}
+.w9f-csz label{display:block;margin:0 0 6px;font:500 14px/1.35 var(--sans)}
+.w9f .ft-check{display:flex!important;gap:10px;font-weight:400!important;font-size:14px!important}
+.w9f .ft-check input{flex:none;width:18px!important;height:18px;min-height:0!important;margin:1px 0 0}
+.w9f .w9f-need{padding:12px 14px 0}
+.w9f .w9f-need:empty{display:none}
+.w9f-rare{border-top:1px solid var(--ft-line,#DDDDD3)}
+.w9f-rare summary{padding:13px 14px;cursor:pointer;font-size:14px;color:var(--ft-muted,#5D5D56)}
+.w9f-cert{font-size:13px;line-height:1.5}
+.w9f-cert p,.w9f-cert ol{margin:0;max-width:none}
+.w9f-cert ol{padding-left:20px;list-style:decimal}
+.w9f-cert .is-cut{text-decoration:line-through}
+.w9f-pad{position:relative;height:150px;border:1px solid var(--ft-line,#DDDDD3);border-radius:8px;background:#fff}
+.w9f-pad canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.w9f-pad::after{content:"";position:absolute;left:34px;right:16px;bottom:36px;border-bottom:1px solid #B9B9AE;pointer-events:none}
+.w9f-pad i{position:absolute;left:16px;bottom:36px;font-style:normal;color:#8A8A82;pointer-events:none}
+.w9f-pad.is-off{opacity:.4;pointer-events:none}
+.w9f-clear{position:absolute;right:8px;top:8px;min-height:32px;padding:0 12px;border:1px solid var(--ft-line,#DDDDD3);border-radius:999px;background:#fff;font:500 13px/1 var(--sans);cursor:pointer}
+.w9f-err{margin:0;padding:0 14px;color:var(--ft-bad,#A3261F);font-size:14px}
+.w9f-end{display:flex;flex-wrap:wrap;gap:8px;padding:14px 14px 6px}
+.w9f-end .ft-btn:disabled{opacity:.4;cursor:default}
+.w9f .w9f-safe{padding:0 14px 16px}
+.w9f-done{padding:20px 14px;display:grid;gap:8px;justify-items:start;outline:0}
+.w9f-done p{margin:0}
+@container (min-width:700px){
+  .w9f{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .w9f-view{align-self:start;border-bottom:0;border-right:1px solid var(--ft-line,#DDDDD3)}
+}
