@@ -2024,8 +2024,8 @@
     if(venue.indexOf("Fabrika") === 0){
       const week = wknd ? {add:0, label:""} : dreqWeek(start, end);
       const f0 = dreqMins(start), f1 = dreqMins(end), fr = f0 === null || f1 === null ? 0 : ((f1 - f0 + 1440) % 1440)/60;
-      const three = !wknd && fr > 0 && fr < 3.01;   // three hours is 80%, Sunday to Thursday
-      return {min: (sat ? 9000 : fri ? 7000 : three ? 4000 : 5000) + week.add, label: "Fabrika food and beverage minimum" + (three ? ", three hours (-20%)" : "") + week.label};
+      const three = fr > 0 && fr < 3.01 && (!wknd || (f1 > f0 && f1 <= 1260)), base = sat ? 9000 : fri ? 7000 : 5000;   // three hours is 80%; Friday or Saturday only when it is over by 9 PM
+      return {min: (three ? base * .8 : base) + week.add, label: "Fabrika food and beverage minimum" + (three ? ", three hours (-20%)" : "") + week.label};
     }
     if(venue.indexOf("Patio") >= 0){
       if(sat) return {min: 2500, label: "Patio minimum, kitchen included"};
