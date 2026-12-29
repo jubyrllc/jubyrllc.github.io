@@ -1808,12 +1808,22 @@
     return statusLine(part, rejectedMsg) + formHtml;
   }
 
+  /* Fabrika nights only, the last step (Ruby, 2026-12-29): the map itself
+     lives at margolis.events/bottlesheet, this is the way in. */
+  const mapCount = n => n + (n===1 ? " section" : " sections");
+  function mapPane(m){
+    return `<p class="evt__status"><strong>${m.booked ? mapCount(m.booked) + " so far." : "No sections yet."}</strong> Add each one as it sells: host, party size, bottles.</p>
+      <p class="help">${m.sent ? "Sent to Fabrika. Changed something? Press Send update on the map." : "Send it 24 hours before."} Keep updating it until doors.</p>
+      <div class="intake__nav"><a class="btn btn--green" href="${esc(m.url)}" target="_blank" rel="noopener">${m.booked ? "Update" : "Start"} my section map <span class="arw" aria-hidden="true">&gt;</span></a></div>`;
+  }
+
   function eventCard(ev, i, archived){
     const s = ev.submission || {lineup:{value:"",status:""}, flyerFile:{value:"",status:""}, ticketLink:{value:"",status:""}, rsvpFree:"", rsvpSold:"", partners:[], fullyApproved:false};
     const k = keyOf(ev);
     if(!archived && !(k in lineupDraft)) lineupDraft[k] = lineupArr(s.lineup.value).slice();
     const tab = activeTab[k] || (lsDone(ev) ? "lineup" : "listing");
-    const chips = [`<span class="stchip stchip--${lsDone(ev)?"approved":"none"}">Descriptions · ${lsDone(ev)?"live":"missing"}</span>`, stchip("Lineup", s.lineup.status), stchip("Flyer", s.flyerFile.status), stchip(s.ticketLink.noPresale?"No presale":"Ticket link", s.ticketLink.status)].join("");
+    const chips = [`<span class="stchip stchip--${lsDone(ev)?"approved":"none"}">Descriptions · ${lsDone(ev)?"live":"missing"}</span>`, stchip("Lineup", s.lineup.status), stchip("Flyer", s.flyerFile.status), stchip(s.ticketLink.noPresale?"No presale":"Ticket link", s.ticketLink.status),
+      ev.sectionMap ? `<span class="stchip stchip--${ev.sectionMap.booked?"approved":"none"}">Section map · ${ev.sectionMap.booked?mapCount(ev.sectionMap.booked):"empty"}</span>` : ""].join("");
     const withLine = (ev.withNames||[]).length ? `<span class="evt__date" style="width:100%;color:var(--green)">With ${esc(ev.withNames.join(" + "))}</span>` : "";
     return `<div class="evt ${archived?"arch":""} ${openCards.has(k)?"open":""}" data-k="${esc(k)}" data-i="${i}">
       <div class="evt__head" ${archived?"":`data-toggle="${esc(k)}"`}>
@@ -1832,7 +1842,7 @@
       </div>
       ${archived?"":`<div class="evt__body">
         <div class="evt__tabs">
-          ${[["listing","1 · Descriptions"],["lineup","2 · Lineup"],["flyer","3 · Flyer"],["ticket","4 · Ticket link"],["partners","5 · Co-hosts"],["guests","6 · Guest list"]].map(([tk,label])=>
+          ${[["listing","1 · Descriptions"],["lineup","2 · Lineup"],["flyer","3 · Flyer"],["ticket","4 · Ticket link"],["partners","5 · Co-hosts"],["guests","6 · Guest list"]].concat(ev.sectionMap?[["map","7 · Section map"]]:[]).map(([tk,label])=>
             `<button type="button" class="evt__tab ${tab===tk?"on":""}" data-tab="${tk}" data-k="${esc(k)}">${label}</button>`).join("")}
         </div>
         <div class="evt__pane ft ${tab==="listing"?"on":""}" data-gate data-pane="listing">${listingPane(ev, i, k)}</div>
@@ -1895,6 +1905,7 @@
           `}
         </div>
         <div class="evt__pane ft ${tab==="guests"?"on":""}" data-gate data-pane="guests">${guestPane(ev, s, i, k)}</div>
+        ${ev.sectionMap?`<div class="evt__pane ft ${tab==="map"?"on":""}" data-pane="map">${mapPane(ev.sectionMap)}</div>`:""}
       </div>`}
     </div>`;
   }
