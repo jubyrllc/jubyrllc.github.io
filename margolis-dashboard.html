@@ -724,7 +724,7 @@
     <span class="mgmodal__kicker">Event terms</span>
     <h3 id="policyTermsTitle">The terms.</h3>
     <dl class="mgmodal__terms">
-      <div><dt>Mondays</dt><dd>Not available. A standing weekly residency</dd></div>
+      <div><dt>Mondays</dt><dd>Until 7 PM. The weekly residency follows</dd></div>
       <div><dt>Minimum due</dt><dd>In full by the end of the event</dd></div>
       <div><dt>Under the minimum</dt><dd>You cover the difference, and no percentage is paid</dd></div>
       <div><dt>Sales counted</dt><dd>After discounts. Tax, gratuity, refunds and comps excluded</dd></div>
@@ -2033,8 +2033,8 @@
       if(kitchen) return {min: 2000, label: "Patio minimum with the kitchen open"};
       return {min: 1500, label: "Patio minimum"};
     }
-    if(dow === 1) return {err: "Mondays are not bookable at Margolis (a standing residency)."};
     const s = dreqMins(start), e0 = dreqMins(end);
+    if(dow === 1 && s !== null && e0 !== null && (e0 <= s || e0 > 19*60)) return {err: "Mondays at Margolis end by 7 PM."};
     let late = false, run = 0;
     if(s !== null){
       let e = e0; if(e !== null && e <= s) e += 1440;
