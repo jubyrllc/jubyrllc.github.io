@@ -74,7 +74,7 @@
         + '<div class="ifield"><span class="ifield__lbl" id="w9-draw">Draw your signature</span><div class="w9f-pad"><canvas data-pad aria-labelledby="w9-draw" role="img"></canvas><i aria-hidden="true">x</i><button type="button" class="w9f-clear" data-clear hidden>Clear</button></div>'
         + '<label class="ft-check"><input type="checkbox" data-wb="nodraw"' + (V.nodraw ? " checked" : "") + "><span>I can't draw it. Use my typed name.</span></label></div>"
         + '<p class="w9f-err" role="alert" data-err></p>'
-        + '<p class="help w9f-need" data-need></p><div class="w9f-end"><button type="button" class="ft-btn" data-save disabled>Sign and save my W-9</button><button type="button" class="ft-btn ghost" data-see disabled>See the full form</button></div>'
+        + '<p class="help w9f-need" data-need></p><div class="w9f-end"><button type="button" class="ft-btn" data-save disabled>Sign and send my W-9</button><button type="button" class="ft-btn ghost" data-see disabled>See the full form</button></div>'
         + '<p class="help w9f-safe">Saved as the official IRS form in our private files. Only used for taxes and payouts.</p>';
       pad(); gate();
     }
@@ -254,7 +254,7 @@
           /* The host page may draw new sections above once this is on file: stay on the confirmation. */
           [0, 400, 1200].forEach(function(t){ setTimeout(function(){ if(el.firstChild) el.firstChild.scrollIntoView({ block:"center", behavior:"instant" }); }, t); });
         }catch(x){
-          busy = false; b.textContent = "Sign and save my W-9"; gate();
+          busy = false; b.textContent = "Sign and send my W-9"; gate();
           if(x !== "auth") rest.querySelector("[data-err]").textContent = typeof x === "string" ? x : "Couldn't save it. Check your connection and try again.";
         }
       }
